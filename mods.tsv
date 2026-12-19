@@ -15,7 +15,6 @@ both	FluxNetworks-1.20.1-7.2.1.15.jar	https://edge.forgecdn.net/files/5234/697/F
 both	framework-forge-1.20.1-0.8.0.jar	https://edge.forgecdn.net/files/7573/740/framework-forge-1.20.1-0.8.0.jar	27347879f8760a7bc0b4bd71977abc50e498811c
 both	guideme-20.1.15.jar	https://cdn.modrinth.com/data/Ck4E7v7R/versions/i7Tp1AHw/guideme-20.1.15.jar	3d432fc99cefcfd17a12635d2d220f09a069f1c7
 both	industrial-foregoing-1.20.1-3.5.28.jar	https://cdn.modrinth.com/data/lWxpUd04/versions/5AvbNHYU/industrial-foregoing-1.20.1-3.5.28.jar	8d52593b26fe960aa1e1cfeeeb996b7f6d362099
-both	jei-1.20.1-forge-15.75.0.244.jar	https://cdn.modrinth.com/data/u6dRKJwZ/versions/8v3RFqan/jei-1.20.1-forge-15.75.0.244.jar	b937806f542099faf1b8df9b88ab425158a55183
 both	JiangFox_CnUrban1.2.6.jar	https://edge.forgecdn.net/files/10075/951/JiangFox_CnUrban1.2.6.jar	6dd5b27a12dce36e23777bae843be8f715dbe9b2
 both	JINZAI_Street_props-Forge-1.20.1-1.1.2.jar	https://edge.forgecdn.net/files/9026/347/JINZAI_Street_props-Forge-1.20.1-1.1.2.jar	ce4f407bcff61c096f6e22d3eff36e410350cb23
 both	JINZAI_Trafficlights-Forge-1.20.1-2.1.50.jar	https://cdn.modrinth.com/data/BaphJDBB/versions/1bG8YidA/JINZAI_Trafficlights-Forge-1.20.1-2.1.50.jar	0117504239e7f96d7ac5a136a370665c80ec5218
@@ -28,7 +27,6 @@ both	mcw-doors-1.1.5-mc1.20.1forge.jar	https://cdn.modrinth.com/data/kNxa8z3e/ve
 both	mcw-mcwwindows-2.4.2-mc1.20.1forge.jar	https://cdn.modrinth.com/data/C7I0BCni/versions/SSIlzrPf/mcw-mcwwindows-2.4.2-mc1.20.1forge.jar	214da89b2153d496343bde8626283975e358edbd
 both	Mekanism-1.20.1-10.4.16.80.jar	https://cdn.modrinth.com/data/Ce6I4WUE/versions/uxe1WQp4/Mekanism-1.20.1-10.4.16.80.jar	b7f12ae710888b01746507a0aa8cb375f5897158
 both	MekanismGenerators-1.20.1-10.4.16.80.jar	https://cdn.modrinth.com/data/OFVYKsAk/versions/Th4Czz4N/MekanismGenerators-1.20.1-10.4.16.80.jar	53fa707fd204ca1dd099a08995c2197145ff9a36
-both	mezz_config-1.20.1-forge-0.7.5.jar	https://cdn.modrinth.com/data/7tEfOcA7/versions/dZht77ga/mezz_config-1.20.1-forge-0.7.5.jar	6138cde023d781e9d5a3aab0bef32e0c83e0849e
 both	morejs-forge-1.20.1-0.10.1.jar	https://cdn.modrinth.com/data/mo64mR1W/versions/KsTniWUD/morejs-forge-1.20.1-0.10.1.jar	c460ca3e95e40894c78fd327c5ba73c7da83f6d3
 both	MTR-forge-4.0.5+1.20.1.jar	https://cdn.modrinth.com/data/XKPAmI6u/versions/R05lh1Ys/MTR-forge-4.0.5%2B1.20.1.jar	5209416ccc9105d6175f4a0498d5eb6e0db714a8
 resourcepack	MTR4-China-HSR-Pack1-1.1.zip	https://cdn.modrinth.com/data/eKfFn6Cc/versions/cYLCsGR0/pack.zip	f1c24324976627a4f90ba00b1e211df3253ad2ca
@@ -47,3 +45,4 @@ both	thermal_foundation-1.20.1-11.0.6.70.jar	https://cdn.modrinth.com/data/Xvg6q
 both	titanium-1.20.1-3.8.37.jar	https://cdn.modrinth.com/data/1Ro7m06l/versions/Hiz07O4L/titanium-1.20.1-3.8.37.jar	eaf9d82e05d42c507b60e68e6d4622b5afeef392
 both	waystones-forge-1.20.1-14.1.21.jar	https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar	61952fb248a9689fe46d5ffb223fcc41e31fef1a
 client	caramelChat-mc1.20.1-forge-1.2.2.jar	https://cdn.modrinth.com/data/M4vJe1FJ/versions/xyB6Pr5e/caramelChat-mc1.20.1-forge-1.2.2.jar	96b6382284fc59259214e840776626fe8ddb93c7
+both	emi-1.1.24+1.20.1+forge.jar	https://cdn.modrinth.com/data/fRiHVvU7/versions/Axuu9I9R/emi-1.1.24%2B1.20.1%2Bforge.jar	ea320200878e4a49196760234a22da763671520a

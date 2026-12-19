@@ -24,7 +24,7 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 | macaws-bridges | 3.1.2 | mcw-bridges-3.1.2-mc1.20.1forge.jar | 0.7MB |
 | macaws-doors | 1.1.5 | mcw-doors-1.1.5-mc1.20.1forge.jar | 1.2MB |
 | macaws-windows | 2.4.2 | mcw-mcwwindows-2.4.2-mc1.20.1forge.jar | 1.3MB |
-| jei | 15.75.0.244 | jei-1.20.1-forge-15.75.0.244.jar | 6.3MB |
+| emi | 1.1.24+1.20.1+forge | emi-1.1.24+1.20.1+forge.jar | 1.1MB |
 | journeymap | 1.20.1-6.0.9+forge | journeymap-forge-1.20.1-6.0.9.jar | 4.2MB |
 | sophisticated-storage | 1.20.1-1.5.31.2279 | sophisticatedstorage-1.20.1-1.5.31.2279.jar | 2.0MB |
 | sophisticated-backpacks | 1.20.1-3.26.27.2293 | sophisticatedbackpacks-1.20.1-3.26.27.2293.jar | 1.3MB |
@@ -37,7 +37,6 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 | titanium | 1.20.1-3.8.37 | titanium-1.20.1-3.8.37.jar | 0.6MB |
 | patchouli | 1.20.1-85-forge | Patchouli-1.20.1-85-FORGE.jar | 0.6MB |
 | architectury-api | 9.2.14+forge | architectury-9.2.14-forge.jar | 0.6MB |
-| mezzconfig | 0.7.5 | mezz_config-1.20.1-forge-0.7.5.jar | 0.4MB |
 | sophisticated-core | 1.20.1-1.5.49.2538 | sophisticatedcore-1.20.1-1.5.49.2538.jar | 1.7MB |
 | balm | 7.3.44+forge-1.20.1 | balm-forge-1.20.1-7.3.44.jar | 0.5MB |
 
@@ -63,7 +62,7 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 - Botany Pots → Bookshelf / Industrial Foregoing → Titanium
 - PneumaticCraft → Patchouli / JINZAI系 → Architectury API
 - Sophisticated Storage/Backpacks → Sophisticated Core
-- Waystones → Balm / JEI（server・client両方、レシピ自動配置用）→ Mezz Config（clientのみ）
+- Waystones → Balm / EMI（server・client両方、レシピ自動配置用、依存MODなし）
 - Refurbished Furniture → Framework
 - JourneyMap → Common Networking（jar-in-jar内蔵）
 - GeckoLib / Citadel は必須依存のMODが無かったため不採用
@@ -76,8 +75,8 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 - Immersive Vehicles: Ultimate Car Mod採用のため除外。
 
 ## 配置
-- server/mods: 42 jar（JEI含む）
-- client/mods: 45 jar（server分＋JourneyMap・Mezz Config・caramelChat）
+- server/mods: 42 jar（EMI含む）
+- client/mods: 44 jar（server分＋JourneyMap・caramelChat）
 - client/resourcepacks: 3 zip（約81MB）
 - zip化は合計約450MBと大きいため見送り。フォルダごとMacへコピーする。
 
@@ -125,5 +124,5 @@ server/client両方に追加（scalar001氏、CurseForge公式CDN edge.forgecdn.
 | caramelChat（日本語IME入力） | 1.2.2 | caramelChat-mc1.20.1-forge-1.2.2.jar | Modrinth公式（client専用） |
 
 - CocoaInput-lib使用。macOS（Intel / Apple Silicon）対応、クライアント専用（serverには入れない）。
-- チャット・看板・金床・JEI検索欄などで日本語入力が効く。プレイ中はIMEがロックされ誤入力を防ぐ。
+- チャット・看板・金床・EMI検索欄などで日本語入力が効く（caramelChatはJEI検索欄に非対応のため、レシピ表示をJEIからEMIへ置き換えた）。プレイ中はIMEがロックされ誤入力を防ぐ。
 - macOS 14（Sonoma）以降は入力ツールチップの影響で文字欠け・クラッシュの報告あり。公式の対処（FeatureFlagsで無効化＋再起動）が必要な場合がある。

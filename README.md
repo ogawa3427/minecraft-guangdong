@@ -21,7 +21,7 @@ cd minecraft-guangdong
 
 これで以下が構築される（再実行可能、SHA-1 一致ファイルはスキップ）:
 
-- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 41 jar、kubejs、起動スクリプト、server.properties）
+- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 42 jar、kubejs、起動スクリプト、server.properties）
 - `client/` … スマホ/PC クライアント用（mods 44 jar、kubejs、resourcepacks 3件）
 
 URL の到達確認だけしたい場合:
@@ -97,8 +97,8 @@ KubeJS スクリプトエラー（`server/kubejs/logs/`）が出たらログを�
 
 ## 日本語入力（caramelChat）
 
-JEIはサーバー側にも導入済み（レシピ自動配置が使える）。
-クライアント専用MOD caramelChat 1.2.2 を追加。Macの日本語IMEがチャット・看板・JEI検索欄でそのまま使える（プレイ中はIMEロック）。
+レシピ表示はEMI 1.1.24（server/client両方、レシピ自動配置が使える）。JEIはcaramelChatが検索欄に対応していないためEMIへ置き換えた。
+クライアント専用MOD caramelChat 1.2.2 を追加。Macの日本語IMEがチャット・看板・EMI検索欄でそのまま使える（プレイ中はIMEロック）。
 
-- 言語設定を日本語（ja_jp）にすると、JEI検索は日本語名でヒットする。英語名でも検索したい場合は表示名が英語のアイテムのみ英語でも当たる。
+- 言語設定を日本語（ja_jp）にすると、EMI検索は日本語名でヒットする。
 - macOS 14以降で文字欠けやクラッシュが出る場合は、caramelChat公式のInput Tooltip無効化手順を参照。
