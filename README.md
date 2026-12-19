@@ -21,8 +21,8 @@ cd minecraft-guangdong
 
 これで以下が構築される（再実行可能、SHA-1 一致ファイルはスキップ）:
 
-- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 39 jar、kubejs、起動スクリプト、server.properties）
-- `client/` … スマホ/PC クライアント用（mods 42 jar、kubejs、resourcepacks 3件）
+- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 42 jar、kubejs、起動スクリプト、server.properties）
+- `client/` … スマホ/PC クライアント用（mods 45 jar、kubejs、resourcepacks 3件）
 
 URL の到達確認だけしたい場合:
 
@@ -63,6 +63,19 @@ server/start.command   # 初回は Forge サーバーを自動インストール
 - 牛腩饭 = 卤牛肉 + 米饭
 - 例汤 = 豚骨スープ + ボウル
 - 两菜11元套餐 = 猪脚饭 + 烧鸭饭 + 例汤
+
+
+## 一括採掘・木こり
+
+- **FTB Ultimine**（一括採掘）: `（グレイヴ、1の左のキー）押しっぱなしで掘ると、
+  繋がった同種ブロック（鉱石の塊など）をまとめて採掘する。キーは設定→操作で変更可。
+  形状切替は Ultimineキー＋Shift＋マウスホイール（または↑↓キー）:
+  Shapeless（同種を追跡）/ Small Tunnel / Large Tunnel (3x3) /
+  Small Square (3x3) / Mining Tunnel / Escape Tunnel。
+  斧・クワ・シャベルの右クリック一括（皮むき・耕地化・道作り）も対応。
+- **FallingTree**（木こり）: 斧で原木を1つ切ると木全体が一気に倒れる。
+  1本だけ切りたいときはスニークしながら切る（スニーク中は無効化）。
+  工具の耐久は切った原木の本数分だけ減る。
 
 ## Mac / Claude Code 向け引き継ぎ
 
