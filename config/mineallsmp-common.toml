@@ -1,0 +1,5 @@
+# MineAllSMP 設定（広東パック）
+# 安山岩・閃緑岩・花崗岩（磨かれた亜種含む）は一括破壊の対象から外してある。
+# 凝灰岩はデフォルトでも対象外。鉱石類は対象のまま。
+# 他の項目はMODのデフォルトが使われる。
+blockIds = "gold_ore, iron_ore, coal_ore, lapis_ore, obsidian, diamond_ore, redstone_ore, glowstone, emerald_ore, nether_quartz_ore, ancient_debris, nether_gold_ore, sponge, wet_sponge, nether_wart_block, warped_wart_block, crying_obsidian, deepslate_coal_ore, deepslate_copper_ore, deepslate_diamond_ore, deepslate_emerald_ore, deepslate_gold_ore, deepslate_iron_ore, deepslate_lapis_ore, deepslate_redstone_ore"

@@ -78,6 +78,28 @@ for side in server client; do
   cp -R kubejs/. "$side/kubejs/"
 done
 
+# --- MineAllSMP 設定（安山岩・閃緑岩・花崗岩を一括破壊対象から外す） ---
+# 既存configがあれば blockIds の行だけ差し替え、無ければテンプレートを配置する。
+for side in server client; do
+  mkdir -p "$side/config"
+  dest="$side/config/mineallsmp-common.toml"
+  if [ -f "$dest" ] && command -v python3 >/dev/null 2>&1; then
+    python3 - "$dest" config/mineallsmp-common.toml <<'PYEOF'
+import re, sys
+dest, tmpl = sys.argv[1], sys.argv[2]
+line = [l for l in open(tmpl) if l.startswith('blockIds')][0].rstrip('\n')
+s = open(dest).read()
+if re.search(r'^blockIds\s*=.*$', s, re.M):
+    s = re.sub(r'^blockIds\s*=.*$', line, s, count=1, flags=re.M)
+else:
+    s = s.rstrip('\n') + '\n' + line + '\n'
+open(dest, 'w').write(s)
+PYEOF
+  else
+    cp config/mineallsmp-common.toml "$dest"
+  fi
+done
+
 # --- サーバー設定（既存があれば上書きしない） ---
 [ -f server/eula.txt ] || printf '# Minecraft EULA: https://aka.ms/MinecraftEULA\neula=true\n' > server/eula.txt
 if [ ! -f server/server.properties ]; then

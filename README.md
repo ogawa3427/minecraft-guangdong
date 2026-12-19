@@ -75,6 +75,9 @@ server/start.command   # 初回は Forge サーバーを自動インストール
 - **CutAllSMP**（木こり）: 斧で原木を切ると、切った位置から上の原木を
   まとめて伐採する。**Cキー**でON/OFF切替。
 - 対象ブロック・上限などは `config/` 配下の各MOD設定ファイルで変更可。
+- MineAllの対象からは安山岩・閃緑岩・花崗岩（磨かれた亜種含む）を外してある
+  （`config/mineallsmp-common.toml` の `blockIds`、setup.shが server/client 両方へ配置。
+  凝灰岩はデフォルトでも対象外。鉱石類は対象のまま）。
 - クリエイティブモードでは発動しない（サバイバル用）。
 - 難易度はイージー（setup.sh生成の server.properties は difficulty=easy）。
 
