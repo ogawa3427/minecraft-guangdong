@@ -29,7 +29,7 @@ Tailscale経由で接続できる状態にする。
 
 ## 注意
 - ポート開放はしない（Tailscale経由のみ）
-- server.properties はサバイバル・normal・view-distance 6 設定済み
+- server.properties はサバイバル・easy（イージー）・view-distance 6 設定済み
 - メモリは2〜4GB割り当て（startスクリプト内）
 
 ## 追記（2026-12-19）リポジトリ形式に変更

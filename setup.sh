@@ -85,7 +85,7 @@ if [ ! -f server/server.properties ]; then
 # Guangdong industrial survival server
 server-port=25565
 gamemode=survival
-difficulty=normal
+difficulty=easy
 view-distance=6
 simulation-distance=5
 max-players=4

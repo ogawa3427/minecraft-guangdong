@@ -21,8 +21,8 @@ cd minecraft-guangdong
 
 これで以下が構築される（再実行可能、SHA-1 一致ファイルはスキップ）:
 
-- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 42 jar、kubejs、起動スクリプト、server.properties）
-- `client/` … スマホ/PC クライアント用（mods 45 jar、kubejs、resourcepacks 3件）
+- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 41 jar、kubejs、起動スクリプト、server.properties）
+- `client/` … スマホ/PC クライアント用（mods 44 jar、kubejs、resourcepacks 3件）
 
 URL の到達確認だけしたい場合:
 
@@ -65,17 +65,18 @@ server/start.command   # 初回は Forge サーバーを自動インストール
 - 两菜11元套餐 = 猪脚饭 + 烧鸭饭 + 例汤
 
 
-## 一括採掘・木こり
+## 一括採掘・木こり（MineAll / CutAll）
 
-- **FTB Ultimine**（一括採掘）: `（グレイヴ、1の左のキー）押しっぱなしで掘ると、
-  繋がった同種ブロック（鉱石の塊など）をまとめて採掘する。キーは設定→操作で変更可。
-  形状切替は Ultimineキー＋Shift＋マウスホイール（または↑↓キー）:
-  Shapeless（同種を追跡）/ Small Tunnel / Large Tunnel (3x3) /
-  Small Square (3x3) / Mining Tunnel / Escape Tunnel。
-  斧・クワ・シャベルの右クリック一括（皮むき・耕地化・道作り）も対応。
-- **FallingTree**（木こり）: 斧で原木を1つ切ると木全体が一気に倒れる。
-  1本だけ切りたいときはスニークしながら切る（スニーク中は無効化）。
-  工具の耐久は切った原木の本数分だけ減る。
+普通のMineAll／CutAll（scalar001氏）。どちらも初期状態ONで、キー押しっぱなしは不要。
+普通に掘る／切るだけで自動発動する。
+
+- **MineAllSMP**（一括採掘）: ツルハシで鉱石を掘ると、繋がった同種ブロックを
+  まとめて採掘する。**Mキー**でON/OFF切替（チャットに表示）。
+- **CutAllSMP**（木こり）: 斧で原木を切ると、切った位置から上の原木を
+  まとめて伐採する。**Cキー**でON/OFF切替。
+- 対象ブロック・上限などは `config/` 配下の各MOD設定ファイルで変更可。
+- クリエイティブモードでは発動しない（サバイバル用）。
+- 難易度はイージー（setup.sh生成の server.properties は difficulty=easy）。
 
 ## Mac / Claude Code 向け引き継ぎ
 

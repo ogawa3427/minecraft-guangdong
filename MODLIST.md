@@ -103,19 +103,17 @@ Modrinth公式から追加（server/client両方）:
 - 未検証: Javaが無いため起動テスト未実施。JS構文（node --check）と材料ID実在のみ確認。
   KubeJS/MoreJSのAPI呼び出し（food.effect、addTrade等）は公式ドキュメント準拠だが実機未確認。
 
-## 追記（2026-12-19）一括採掘＋木こり
-server/client両方に追加:
+## 追記（2026-12-19）一括採掘＋木こり（MineAll / CutAll）
+server/client両方に追加（scalar001氏、CurseForge公式CDN edge.forgecdn.net）:
 | MOD | バージョン | ファイル | 入手元 |
 |---|---|---|---|
-| FTB Ultimine | 2001.1.8 | ftb-ultimine-forge-2001.1.8.jar | CurseForge公式CDN（edge.forgecdn.net） |
-| FTB Library（Ultimine依存） | 2001.2.12 | ftb-library-forge-2001.2.12.jar | CurseForge公式CDN（edge.forgecdn.net） |
-| FallingTree（木こり） | 1.20.1-4.3.6 | FallingTree-1.20.1-4.3.6.jar | Modrinth公式 |
+| MineAllSMP（一括採掘） | v2.6.6（mods.toml表記2.6.7） | [1.20.1][forge47.1.0]mod_MineAllSMP_v2.6.6.jar | CurseForge公式CDN（file ID 4684283） |
+| CutAllSMP（木こり） | v2.5.2 | [1.20.1][forge47.1.0]mod_CutAllSMP_v2.5.2.jar | CurseForge公式CDN（file ID 4684287） |
 
-- 依存: Ultimine → FTB Library [2001.2.1,) + Architectury [9.2.14,)（既存9.2.14で充足）。
-  FTB Library → Architectury [9.0.8,)（既存で充足）。
-  FallingTree → 必須依存なし（Cloth Configは任意・クライアントのみ、未導入）。
-- 配置更新: server/mods 42 jar、client/mods 45 jar。
-- 使い方: Ultimineは `（グレイヴ）キー押しっぱなしで掘ると同種ブロックを一括採掘。
-  キー＋Shift＋マウスホイール（または↑↓）で形状切替
-  （Shapeless / Small Tunnel / Large Tunnel 3x3 / Small Square 3x3 / Mining Tunnel / Escape Tunnel）。
-  FallingTreeは斧で原木を1つ切ると木全体が倒れる（スニーク中は無効化され1本だけ切れる）。
+- 依存MODなし。旧FTB Ultimine / FTB Library / FallingTree は同日差し替えで除外。
+- 配置更新: server/mods 41 jar、client/mods 44 jar。
+- 使い方: どちらも初期状態ONで、普通に掘る／切るだけで自動発動。
+  MineAllはツルハシで鉱石を掘ると繋がった同種ブロックを一括採掘（MキーでON/OFF切替）。
+  CutAllは斧で原木を切ると切った位置から上の原木を一括伐採（CキーでON/OFF切替）。
+  対象ブロックや上限等は config/ 配下の各MOD設定ファイルで変更可。
+  クリエイティブモードでは発動しない（サバイバル用）。
