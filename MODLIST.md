@@ -117,3 +117,13 @@ server/client両方に追加（scalar001氏、CurseForge公式CDN edge.forgecdn.
   CutAllは斧で原木を切ると切った位置から上の原木を一括伐採（CキーでON/OFF切替）。
   対象ブロックや上限等は config/ 配下の各MOD設定ファイルで変更可。
   クリエイティブモードでは発動しない（サバイバル用）。
+
+## 追記（2026-12-19）日本語入力（caramelChat）
+
+| MOD | バージョン | ファイル | 入手元 |
+|---|---|---|---|
+| caramelChat（日本語IME入力） | 1.2.2 | caramelChat-mc1.20.1-forge-1.2.2.jar | Modrinth公式（client専用） |
+
+- CocoaInput-lib使用。macOS（Intel / Apple Silicon）対応、クライアント専用（serverには入れない）。
+- チャット・看板・金床・JEI検索欄などで日本語入力が効く。プレイ中はIMEがロックされ誤入力を防ぐ。
+- macOS 14（Sonoma）以降は入力ツールチップの影響で文字欠け・クラッシュの報告あり。公式の対処（FeatureFlagsで無効化＋再起動）が必要な場合がある。

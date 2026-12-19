@@ -94,3 +94,10 @@ KubeJS スクリプトエラー（`server/kubejs/logs/`）が出たらログを�
 - LTY's Transit Expansion（深圳駅プロップ）は公式版が Fabric 専用のため除外済み。
   MTR は 4.0.5 Forge を採用（詳細は MODLIST.md）
 - 起動テストは未実施（構築側に Java が無かったため）。初回起動が実質の動作確認になる
+
+## 日本語入力（caramelChat）
+
+クライアント専用MOD caramelChat 1.2.2 を追加。Macの日本語IMEがチャット・看板・JEI検索欄でそのまま使える（プレイ中はIMEロック）。
+
+- 言語設定を日本語（ja_jp）にすると、JEI検索は日本語名でヒットする。英語名でも検索したい場合は表示名が英語のアイテムのみ英語でも当たる。
+- macOS 14以降で文字欠けやクラッシュが出る場合は、caramelChat公式のInput Tooltip無効化手順を参照。
