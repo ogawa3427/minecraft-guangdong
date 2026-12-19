@@ -1,0 +1,19 @@
+# setup.sh が取得・生成するもの（リポジトリに入れない）
+server/mods/*.jar
+client/mods/*.jar
+client/resourcepacks/*.zip
+server/forge-*-installer.jar
+server/libraries/
+server/world/
+server/logs/
+server/crash-reports/
+server/kubejs/
+client/kubejs/
+server/eula.txt
+server/server.properties
+server/user_jvm_args.txt
+server/start.sh
+server/start.command
+server/*.log
+*.tmp
+.DS_Store
