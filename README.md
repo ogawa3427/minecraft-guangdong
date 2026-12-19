@@ -95,10 +95,10 @@ KubeJS スクリプトエラー（`server/kubejs/logs/`）が出たらログを�
   MTR は 4.0.5 Forge を採用（詳細は MODLIST.md）
 - 起動テストは未実施（構築側に Java が無かったため）。初回起動が実質の動作確認になる
 
-## 日本語入力（caramelChat）
+## 日本語入力（IMBlocker）
 
-レシピ表示はEMI 1.1.24（server/client両方、レシピ自動配置が使える）。JEIはcaramelChatが検索欄に対応していないためEMIへ置き換えた。
-クライアント専用MOD caramelChat 1.2.2 を追加。Macの日本語IMEがチャット・看板・EMI検索欄でそのまま使える（プレイ中はIMEロック）。
+レシピ表示はEMI 1.1.24（server/client両方、レシピ自動配置が使える）。JEIは日本語入力MODが検索欄に対応していなかったためEMIへ置き換えた。
+クライアント専用MOD IMBlocker 5.6.3 を追加。Macの日本語IMEがチャット・看板・EMI検索欄でそのまま使える（プレイ中はIMEロック）。
 
 - 言語設定を日本語（ja_jp）にすると、EMI検索は日本語名でヒットする。
-- macOS 14以降で文字欠けやクラッシュが出る場合は、caramelChat公式のInput Tooltip無効化手順を参照。
+- caramelChatはmacOS版のバグでEMI検索欄に入力できなかったため、IMBlockerへ差し替えた（Mac実機でEMI検索欄・チャットとも日本語入力確認済み）。

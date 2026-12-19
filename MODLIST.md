@@ -29,7 +29,7 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 | sophisticated-storage | 1.20.1-1.5.31.2279 | sophisticatedstorage-1.20.1-1.5.31.2279.jar | 2.0MB |
 | sophisticated-backpacks | 1.20.1-3.26.27.2293 | sophisticatedbackpacks-1.20.1-3.26.27.2293.jar | 1.3MB |
 | waystones | 14.1.21+forge-1.20.1 | waystones-forge-1.20.1-14.1.21.jar | 0.5MB |
-| pipez | forge-1.20.1-1.2.26 | pipez-forge-1.20.1-1.2.26.jar | 0.4MB |
+| pipez | forge-1.20.1-5.6.36 | pipez-forge-1.20.1-5.6.36.jar | 0.4MB |
 | carry-on | 2.1.2.7 | carryon-forge-1.20.1-2.1.2.7.jar | 0.4MB |
 | guideme | 20.1.15 | guideme-20.1.15.jar | 9.0MB |
 | kaleidoscope-cookery | 1.7.0-forge+mc1.20.1 | kaleidoscopecookery-1.7.0-forge+mc1.20.1.jar | 3.6MB |
@@ -76,7 +76,7 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 
 ## 配置
 - server/mods: 42 jar（EMI含む）
-- client/mods: 44 jar（server分＋JourneyMap・caramelChat）
+- client/mods: 44 jar（server分＋JourneyMap・IMBlocker）
 - client/resourcepacks: 3 zip（約81MB）
 - zip化は合計約450MBと大きいため見送り。フォルダごとMacへコピーする。
 
@@ -117,12 +117,11 @@ server/client両方に追加（scalar001氏、CurseForge公式CDN edge.forgecdn.
   対象ブロックや上限等は config/ 配下の各MOD設定ファイルで変更可。
   クリエイティブモードでは発動しない（サバイバル用）。
 
-## 追記（2026-12-19）日本語入力（caramelChat）
+## 追記（2026-12-19）日本語入力（IMBlocker）
 
 | MOD | バージョン | ファイル | 入手元 |
 |---|---|---|---|
-| caramelChat（日本語IME入力） | 1.2.2 | caramelChat-mc1.20.1-forge-1.2.2.jar | Modrinth公式（client専用） |
+| IMBlocker（日本語IME入力） | 5.6.3 | IMBlocker-5.6.3-forge+1.17-1.20.4.jar | Modrinth公式（client専用） |
 
-- CocoaInput-lib使用。macOS（Intel / Apple Silicon）対応、クライアント専用（serverには入れない）。
-- チャット・看板・金床・EMI検索欄などで日本語入力が効く（caramelChatはJEI検索欄に非対応のため、レシピ表示をJEIからEMIへ置き換えた）。プレイ中はIMEがロックされ誤入力を防ぐ。
-- macOS 14（Sonoma）以降は入力ツールチップの影響で文字欠け・クラッシュの報告あり。公式の対処（FeatureFlagsで無効化＋再起動）が必要な場合がある。
+- クライアント専用（serverには入れない）。Mac実機でEMI検索欄・チャットとも日本語入力確認済み。
+- チャット・看板・金床・EMI検索欄などで日本語入力が効く（caramelChatはmacOS版バグのためIMBlockerへ差し替え。レシピ表示はJEIからEMIへ置き換え済み）。プレイ中はIMEがロックされ誤入力を防ぐ。
