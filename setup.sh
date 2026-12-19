@@ -87,12 +87,29 @@ for side in server client; do
     python3 - "$dest" config/mineallsmp-common.toml <<'PYEOF'
 import re, sys
 dest, tmpl = sys.argv[1], sys.argv[2]
-line = [l for l in open(tmpl) if l.startswith('blockIds')][0].rstrip('\n')
+# MineAllSMPが生成する形式は [configuration] 配下にタブ付き blockIds
+line = [l.strip() for l in open(tmpl) if l.strip().startswith('blockIds')][0]
 s = open(dest).read()
-if re.search(r'^blockIds\s*=.*$', s, re.M):
-    s = re.sub(r'^blockIds\s*=.*$', line, s, count=1, flags=re.M)
+# 既存の blockIds 行（タブ・空白インデント有無を問わない）を差し替え、
+# 重複行があれば取り除く
+if re.search(r'^[ \t]*blockIds\s*=.*$', s, re.M):
+    out, done = [], False
+    has_section = bool(re.search(r'^\[configuration\]\s*$', s, re.M))
+    for l in s.splitlines():
+        if re.match(r'^[ \t]*blockIds\s*=', l):
+            if not done:
+                if not has_section:
+                    out.append('[configuration]')
+                indent = re.match(r'^([ \t]*)', l).group(1) or '\t'
+                out.append(indent + line)
+                done = True
+            continue
+        out.append(l)
+    s = '\n'.join(out) + '\n'
+elif re.search(r'^\[configuration\]\s*$', s, re.M):
+    s = re.sub(r'^(\[configuration\]\s*)$', r'\1\n\t' + line, s, count=1, flags=re.M)
 else:
-    s = s.rstrip('\n') + '\n' + line + '\n'
+    s = s.rstrip('\n') + '\n[configuration]\n\t' + line + '\n'
 open(dest, 'w').write(s)
 PYEOF
   else
