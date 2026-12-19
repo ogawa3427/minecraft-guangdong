@@ -63,7 +63,7 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 - Botany Pots → Bookshelf / Industrial Foregoing → Titanium
 - PneumaticCraft → Patchouli / JINZAI系 → Architectury API
 - Sophisticated Storage/Backpacks → Sophisticated Core
-- Waystones → Balm / JEI → Mezz Config（clientのみ）
+- Waystones → Balm / JEI（server・client両方、レシピ自動配置用）→ Mezz Config（clientのみ）
 - Refurbished Furniture → Framework
 - JourneyMap → Common Networking（jar-in-jar内蔵）
 - GeckoLib / Citadel は必須依存のMODが無かったため不採用
@@ -76,8 +76,8 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 - Immersive Vehicles: Ultimate Car Mod採用のため除外。
 
 ## 配置
-- server/mods: 36 jar（約184MB、MTR 84MB含む）
-- client/mods: 39 jar（server分＋JEI・JourneyMap・Mezz Config）
+- server/mods: 42 jar（JEI含む）
+- client/mods: 45 jar（server分＋JourneyMap・Mezz Config・caramelChat）
 - client/resourcepacks: 3 zip（約81MB）
 - zip化は合計約450MBと大きいため見送り。フォルダごとMacへコピーする。
 
