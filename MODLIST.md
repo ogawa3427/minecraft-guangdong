@@ -125,3 +125,12 @@ server/client両方に追加（scalar001氏、CurseForge公式CDN edge.forgecdn.
 
 - クライアント専用（serverには入れない）。Mac実機でEMI検索欄・チャットとも日本語入力確認済み。
 - チャット・看板・金床・EMI検索欄などで日本語入力が効く（caramelChatはmacOS版バグのためIMBlockerへ差し替え。レシピ表示はJEIからEMIへ置き換え済み）。プレイ中はIMEがロックされ誤入力を防ぐ。
+
+## 追記（2026-12-20）FreeCam（カメラ）
+
+| MOD | バージョン | ファイル | 入手元 |
+|---|---|---|---|
+| FreeCam by Zergatul（自由カメラ） | 2.3.1 | zergatul.freecam-2.3.1-forge-1.20.1.jar | Modrinth公式（client専用） |
+
+- クライアント専用（serverには入れない、server_side=unsupported）。カメラだけ切り離して好きな角度から写真が撮れる。
+- 配置更新: client/mods 45 jar。
