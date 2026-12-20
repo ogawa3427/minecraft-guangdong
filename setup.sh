@@ -25,7 +25,7 @@ JAVA_OK=1
 if command -v java >/dev/null 2>&1; then
   JV=$(java -version 2>&1 | head -1)
   echo "Java: $JV"
-  case "$JV" in *'"17.'*|*'"17"'*) : ;; *) echo "警告: Java 17 が推奨です（現在: $JV）"; JAVA_OK=0;; esac
+  case "$JV" in *'"17.'*|*'"17"'*) : ;; *) echo "警告: Java 17 が推奨です（現在: ${JV}）"; JAVA_OK=0;; esac
 else
   echo "警告: java が見つかりません。Temurin 17 等を入れてください。"
   JAVA_OK=0
