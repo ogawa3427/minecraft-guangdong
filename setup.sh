@@ -3,6 +3,8 @@
 # 使い方: ./setup.sh            … server/ と client/ を構築
 #         ./setup.sh --check-urls … ダウンロードせず全URLの到達確認のみ
 # 再実行可能: SHA-1が一致する既存ファイルはスキップする。
+# 最新版への更新にも使う: mods.tsv に無い古いjarは mods-removed-<日時>/ へ退避し、
+# server/mods・client/mods をマニフェストと完全一致させる（丸ごと入れ替え相当）。
 set -u
 cd "$(dirname "$0")"
 
@@ -20,15 +22,33 @@ sha1_of() {
   else echo ""; fi
 }
 
-# --- Java 17 確認（無くてもダウンロードは続行し、最後に警告） ---
+# --- Java 17 確認 ---
+# 優先順: $JAVA_BIN > /usr/libexec/java_home -v 17 > Minecraftランチャー付属17
+#         > PATH上のjava（17の場合のみ）
+JAVA_BIN="${JAVA_BIN:-}"
+if [ -z "$JAVA_BIN" ] && [ -x /usr/libexec/java_home ]; then
+  JH=$(/usr/libexec/java_home -v 17 2>/dev/null || true)
+  [ -n "$JH" ] && [ -x "$JH/bin/java" ] && JAVA_BIN="$JH/bin/java"
+fi
+if [ -z "$JAVA_BIN" ]; then
+  for cand in "$HOME/Library/Application Support/minecraft/runtime/java-runtime-gamma/mac-os-arm64/java-runtime-gamma/bin/java" \
+              "$HOME/Library/Application Support/minecraft/runtime/java-runtime-gamma/mac-os/java-runtime-gamma/bin/java" \
+              "$HOME/Library/Application Support/minecraft/runtime/java-runtime-gamma/bin/java"; do
+    if [ -x "$cand" ]; then JAVA_BIN="$cand"; break; fi
+  done
+fi
+if [ -z "$JAVA_BIN" ] && command -v java >/dev/null 2>&1; then
+  case "$(java -version 2>&1 | head -1)" in *'"17.'*|*'"17"'*) JAVA_BIN="$(command -v java)";; esac
+fi
 JAVA_OK=1
-if command -v java >/dev/null 2>&1; then
-  JV=$(java -version 2>&1 | head -1)
-  echo "Java: $JV"
-  case "$JV" in *'"17.'*|*'"17"'*) : ;; *) echo "警告: Java 17 が推奨です（現在: ${JV}）"; JAVA_OK=0;; esac
+if [ -n "$JAVA_BIN" ]; then
+  echo "Java 17: $JAVA_BIN"
+  "$JAVA_BIN" -version 2>&1 | head -1
 else
-  echo "警告: java が見つかりません。Temurin 17 等を入れてください。"
+  echo "警告: Java 17 が見つかりません。Temurin 17 を入れるか、JAVA_BIN=/path/to/java17 ./setup.sh で指定してください。"
+  echo "      （Minecraftランチャー付属の17.0.21があれば自動検出します）"
   JAVA_OK=0
+  JAVA_BIN="java"
 fi
 
 mkdir -p server/mods client/mods client/resourcepacks
@@ -36,7 +56,28 @@ FAIL=0; DL=0; SKIP=0
 
 fetch() { # dest url sha1
   local dest="$1" url="$2" sha="$3"
-  if [ "$CHECK_ONLY" = 1 ]; then
+  # --- 古いjarの退避（マニフェストに無いjarを残さない） ---
+if [ "$CHECK_ONLY" != 1 ]; then
+  STAMP=$(date +%Y%m%d-%H%M%S)
+  for side in server client; do
+    for jar in "$side"/mods/*.jar; do
+      [ -e "$jar" ] || continue
+      fn=$(basename "$jar")
+      keep=0
+      while IFS="$(printf '\t')" read -r mside mfn murl msha; do
+        case "$mside" in ''|'#'*) continue;; esac
+        if [ "$mfn" = "$fn" ] && { [ "$mside" = both ] || [ "$mside" = "$side" ]; }; then keep=1; break; fi
+      done < "$MANIFEST"
+      if [ "$keep" = 0 ]; then
+        mkdir -p "$side/mods-removed-$STAMP"
+        echo "退避: $jar -> $side/mods-removed-$STAMP/"
+        mv "$jar" "$side/mods-removed-$STAMP/"
+      fi
+    done
+  done
+fi
+
+if [ "$CHECK_ONLY" = 1 ]; then
     if curl -fsSIL --max-time 30 -o /dev/null "$url"; then echo "OK   $url"; else echo "FAIL $url"; FAIL=$((FAIL+1)); fi
     return
   fi
@@ -66,13 +107,36 @@ while IFS="$(printf '\t')" read -r side filename url sha; do
   esac
 done < "$MANIFEST"
 
+# --- 古いjarの退避（マニフェストに無いjarを残さない） ---
+if [ "$CHECK_ONLY" != 1 ]; then
+  STAMP=$(date +%Y%m%d-%H%M%S)
+  for side in server client; do
+    for jar in "$side"/mods/*.jar; do
+      [ -e "$jar" ] || continue
+      fn=$(basename "$jar")
+      keep=0
+      while IFS="$(printf '\t')" read -r mside mfn murl msha; do
+        case "$mside" in ''|'#'*) continue;; esac
+        if [ "$mfn" = "$fn" ] && { [ "$mside" = both ] || [ "$mside" = "$side" ]; }; then keep=1; break; fi
+      done < "$MANIFEST"
+      if [ "$keep" = 0 ]; then
+        mkdir -p "$side/mods-removed-$STAMP"
+        echo "退避: $jar -> $side/mods-removed-$STAMP/"
+        mv "$jar" "$side/mods-removed-$STAMP/"
+      fi
+    done
+  done
+fi
+
 if [ "$CHECK_ONLY" = 1 ]; then
   echo "URL確認完了: 失敗 $FAIL 件"
   [ "$FAIL" = 0 ]
   exit $?
 fi
 
-# --- 鎮飯屋・两菜11元 kubejs パック配置 ---
+# --- 鎮飯屋 kubejs パック配置（2菜11元MODは第二段階のため含めない） ---
+# kubejs/config/common.properties の allowAsyncStreams=false も両側へ揃える
+# （KubeJS非同期ストリームとMekanismタグ判定の競合による赤文字警告対策）
 for side in server client; do
   mkdir -p "$side/kubejs"
   cp -R kubejs/. "$side/kubejs/"
@@ -117,36 +181,76 @@ PYEOF
   fi
 done
 
-# --- サーバー設定（既存があれば上書きしない） ---
+# --- サーバー設定（最新値に揃える。既存ファイルはバックアップしてからキー更新） ---
 [ -f server/eula.txt ] || printf '# Minecraft EULA: https://aka.ms/MinecraftEULA\neula=true\n' > server/eula.txt
 if [ ! -f server/server.properties ]; then
   cat > server/server.properties <<'EOF'
-# Guangdong industrial survival server
+# BecomingCantonese server (latest 2026-12-23)
 server-port=25565
 gamemode=survival
 difficulty=easy
 view-distance=6
 simulation-distance=5
 max-players=4
-motd=Guangdong Industrial Survival
+motd=BecomingCantonese (latest 2026-12-23)
 level-name=world
-online-mode=true
+online-mode=false
 white-list=false
 spawn-protection=0
 EOF
+elif command -v python3 >/dev/null 2>&1; then
+  cp server/server.properties "server/server.properties.bak-$(date +%Y%m%d-%H%M%S)"
+  python3 - <<'PYEOF'
+import re
+latest = {
+ 'server-port':'25565','gamemode':'survival','difficulty':'easy',
+ 'view-distance':'6','simulation-distance':'5','max-players':'4',
+ 'motd':'BecomingCantonese (latest 2026-12-23)','level-name':'world',
+ 'online-mode':'false','white-list':'false','spawn-protection':'0',
+}
+path='server/server.properties'
+lines=open(path).read().splitlines()
+seen=set(); out=[]
+for l in lines:
+    m=re.match(r'^([A-Za-z0-9._-]+)=(.*)$', l)
+    if m and m.group(1) in latest:
+        k=m.group(1)
+        if m.group(2)!=latest[k]:
+            print(f"server.properties: {k}={m.group(2)} -> {latest[k]}")
+        out.append(f"{k}={latest[k]}"); seen.add(k)
+    else:
+        out.append(l)
+for k,v in latest.items():
+    if k not in seen:
+        out.append(f"{k}={v}"); print(f"server.properties: {k}={v} (追加)")
+open(path,'w').write('\n'.join(out)+'\n')
+PYEOF
+  echo "注意: online-mode=false のまま公開アドレスに出さないこと（Tailscale等の閉じた経路のみ）"
 fi
 [ -f server/user_jvm_args.txt ] || printf -- '-Xms2G\n-Xmx4G\n' > server/user_jvm_args.txt
 
-# --- 起動スクリプト生成 ---
+# --- 起動スクリプト生成（Java 17を明示、worldガード付き） ---
 for name in start.sh start.command; do
   cat > "server/$name" <<EOF
 #!/bin/bash
+# BecomingCantonese latest server (2026-12-23)
+set -e
 cd "\$(dirname "\$0")"
-# First run: install Forge server if libraries are missing
-if [ ! -d libraries ]; then
-  java -jar $FORGE_INSTALLER --installServer
+JAVA_BIN="\${JAVA_BIN:-$JAVA_BIN}"
+echo "=== BecomingCantonese LATEST server ==="
+echo "folder: \$(pwd)"
+echo "java: \$JAVA_BIN"
+"\$JAVA_BIN" -version
+if [ ! -d world ]; then
+  echo "!! world/ がありません。フォルダを間違えていないか確認してください。"
+  echo "!! 新規ワールドで試す場合だけ ALLOW_NEW_WORLD=1 を付けて起動してください。"
+  if [ "\${ALLOW_NEW_WORLD:-}" != "1" ]; then exit 1; fi
 fi
-java -Xms2G -Xmx4G @libraries/net/minecraftforge/forge/$FORGE_VER/unix_args.txt nogui
+if [ ! -f libraries/net/minecraftforge/forge/$FORGE_VER/unix_args.txt ]; then
+  echo "Forgeサーバーをインストール中..."
+  "\$JAVA_BIN" -jar $FORGE_INSTALLER --installServer
+fi
+exec "\$JAVA_BIN" -Xms2G -Xmx4G @libraries/net/minecraftforge/forge/$FORGE_VER/unix_args.txt nogui
 EOF
   chmod +x "server/$name"
 done

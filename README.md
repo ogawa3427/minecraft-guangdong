@@ -6,12 +6,12 @@
 コンセプト詳細は [CONCEPT.md](CONCEPT.md)、MOD一覧は [MODLIST.md](MODLIST.md)。
 
 jar 本体はリポジトリに入れず、`setup.sh` が公式配布元（Modrinth / CurseForge CDN /
-Forge 公式 Maven）から取得する。鎮飯屋・两菜11元パック（KubeJS、自作テクスチャ）は
-`kubejs/` に同梱。
+Forge 公式 Maven）から取得する。鎮飯屋パック（KubeJS、自作テクスチャ）は
+`kubejs/` に同梱。2菜11元MODは第二段階のため、まだ含めていない。
 
 ## セットアップ（Mac / Linux）
 
-前提: Java 17（Temurin 等）、curl
+前提: Java 17（Temurin、またはMinecraftランチャー付属の17.0.21を自動検出）、curl
 
 ```sh
 git clone https://github.com/ogawa3427/minecraft-guangdong.git
@@ -21,14 +21,33 @@ cd minecraft-guangdong
 
 これで以下が構築される（再実行可能、SHA-1 一致ファイルはスキップ）:
 
-- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 42 jar、kubejs、起動スクリプト、server.properties）
-- `client/` … スマホ/PC クライアント用（mods 44 jar、kubejs、resourcepacks 3件）
+- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 50 jar、kubejs、起動スクリプト、server.properties）
+- `client/` … スマホ/PC クライアント用（mods 53 jar、kubejs、resourcepacks 3件）
 
 URL の到達確認だけしたい場合:
 
 ```sh
 ./setup.sh --check-urls
 ```
+
+## 最新版への更新（2026-12-23、未反映8 jar込み）
+
+TofuCraftReload＋Bagus Lib、Chunk Loaders＋Core/Config Lib、
+Guangdong Delight（广东乐事）、Croptopia＋EpheroLib の8 jarを追加済み。
+既存環境の更新は、サーバー停止と丸ごとバックアップのあとで:
+
+```sh
+git pull   # できなければ再cloneして world 等をコピー
+./setup.sh
+```
+
+`setup.sh` 再実行で、マニフェストに無い古いjarは `mods-removed-<日時>/` へ退避され、
+`server/mods`・`client/mods` が最新版と完全一致する（丸ごと入れ替え相当）。
+`kubejs/config/common.properties` の `allowAsyncStreams=false`（赤文字警告対策）と
+`server.properties` の最新値（easy / online-mode=false / view-distance=6 /
+simulation-distance=5 / max-players=4）も揃える。既存の server.properties は
+バックアップしてからキー更新し、差分を表示する。
+online-mode=false のまま公開アドレスに出さないこと（Tailscale等の閉じた経路のみ）。
 
 ## サーバー起動（Mac）
 
@@ -45,7 +64,7 @@ server/start.command   # 初回は Forge サーバーを自動インストール
 2. `client/mods`・`client/kubejs`・`client/resourcepacks` をプロファイルへコピー
 3. Mac とスマホを Tailscale の同じアカウントに入れ、`<MacのTailscale IP>:25565` へ接続
 
-## 鎮飯屋・两菜11元パック
+## 鎮飯屋パック
 
 `kubejs/` 同梱。`setup.sh` が server/client 両方へ配置する。
 
