@@ -221,3 +221,11 @@ server/client両方に追加（ブロック・アイテム追加MODのため全�
 - kubejs/config/common.properties の allowAsyncStreams=false を恒常化
   （Mekanism赤文字警告対策）。2菜11元MODは第二段階のため含めていない。
 - 更新手順は UPDATE_LATEST_20261223.md 参照。
+
+## 追記（2026-12-24）SkinRestorerをマニフェストへ追加
+- SkinRestorerは従来マニフェスト外でMacサーバー側にだけ手置きされていたため、
+  最新版（570e3e7）のmods.tsv/setup.shから抜けていた。本人の指摘で追加。
+- skinrestorer-2.11.1+1.20-forge.jar（Modrinth公式、1.20-1.20.1 Forge、
+  サーバー専用。クライアントには入れない）。
+- setup.shにserver sideの取得を追加。server/mods 51 jar、client/mods 53 jar。
+- 既存のSkinRestorerデータ（スキン保存）はMac側のものを引き継ぐこと。

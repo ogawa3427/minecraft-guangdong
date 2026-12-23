@@ -7,7 +7,7 @@ modsと設定を最新版に揃える更新。2菜11元MODは第二段階のた�
 TofuCraftReload 5.18.4.1＋Bagus Lib 5.6.1 / Chunk Loaders 1.2.9＋
 Core Lib 1.1.29＋Config Lib 1.1.8 / Guangdong Delight 0.1.5-beta
 （modid teahousedelight）/ Croptopia 4.0.1＋EpheroLib 1.2.0。
-更新後は server/mods 50 jar、client/mods 53 jar。
+更新後は server/mods 51 jar（SkinRestorer含む、サーバー専用）、client/mods 53 jar。
 
 ## 手順（Mac）
 

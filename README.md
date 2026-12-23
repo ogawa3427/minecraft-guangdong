@@ -21,7 +21,7 @@ cd minecraft-guangdong
 
 これで以下が構築される（再実行可能、SHA-1 一致ファイルはスキップ）:
 
-- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 50 jar、kubejs、起動スクリプト、server.properties）
+- `server/` … Forge 1.20.1-47.4.32 サーバー（mods 51 jar、kubejs、起動スクリプト、server.properties）
 - `client/` … スマホ/PC クライアント用（mods 53 jar、kubejs、resourcepacks 3件）
 
 URL の到達確認だけしたい場合:

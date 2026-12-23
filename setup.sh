@@ -101,6 +101,7 @@ while IFS="$(printf '\t')" read -r side filename url sha; do
   case "$side" in
     both)         fetch "server/mods/$filename" "$url" "$sha"
                   fetch "client/mods/$filename" "$url" "$sha" ;;
+    server)       fetch "server/mods/$filename" "$url" "$sha" ;;
     client)       fetch "client/mods/$filename" "$url" "$sha" ;;
     resourcepack) fetch "client/resourcepacks/$filename" "$url" "$sha" ;;
     *) echo "不明な side: $side ($filename)"; FAIL=$((FAIL+1)) ;;
