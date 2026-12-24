@@ -17,3 +17,6 @@ server/start.command
 server/*.log
 *.tmp
 .DS_Store
+.cache/
+server/mods-removed-*/
+client/mods-removed-*/
