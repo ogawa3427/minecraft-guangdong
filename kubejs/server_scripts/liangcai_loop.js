@@ -827,9 +827,9 @@ ServerEvents.recipes(event => {
   event.shaped('kubejs:empty_tray_steel', ['I I', 'INI'],
     { I: 'minecraft:iron_ingot', N: 'minecraft:iron_nugget' })  // 中央ナゲットで矿车と差別化 (2026-12-27)
   event.shaped('kubejs:empty_tray_ceramic', ['C C', 'CCC'], { C: 'minecraft:clay_ball' })
-  event.shaped('kubejs:warming_counter', ['III', 'I I'], { I: 'minecraft:iron_ingot' })
-  event.shaped('kubejs:rice_warmer', ['III', 'IWI', 'III'], { I: 'minecraft:iron_ingot', W: 'minecraft:wheat' })
-  event.shaped('kubejs:soup_pot', ['III', 'ICI', 'III'], { I: 'minecraft:iron_ingot', C: 'minecraft:cauldron' })
+  event.shaped('kubejs:warming_counter', ['III', 'P P'], { I: 'minecraft:iron_ingot', P: 'industrialforegoing:plastic' })  // 天板ステンレス+塑料筐体 (2026-12-27)
+  event.shaped('kubejs:rice_warmer', ['PPP', 'PWP', 'PIP'], { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', W: 'minecraft:wheat' })  // 塑料外壳+加热盘 (2026-12-27)
+  event.shaped('kubejs:soup_pot', ['I I', ' C '], { I: 'minecraft:iron_ingot', C: 'minecraft:cauldron' })  // 锅体は炼药锅、縁だけ鉄 (2026-12-27)
   event.shaped('kubejs:price_board', ['PPP', ' S '], { P: 'minecraft:oak_planks', S: 'minecraft:stick' })
   // 卓上飾り（2026-12-22）。材料は既存アイテムで組める形
   event.shapeless('kubejs:chili_sauce_jar', ['minecraft:glass_bottle', 'tofucraft:chili', 'tofucraft:chili'])
@@ -837,11 +837,11 @@ ServerEvents.recipes(event => {
   event.shapeless('kubejs:soy_sauce_bottle', ['minecraft:glass_bottle', 'teahousedelight:soy_sauce'])
   event.shapeless('kubejs:garlic_bowl', ['kubejs:bowl', 'croptopia:garlic'])  // 蒜はCroptopia（2026-12-23追加）
   event.shaped('kubejs:toothpick_holder', ['B', 'P'], { B: 'minecraft:bamboo', P: 'minecraft:oak_planks' })
-  event.shaped('kubejs:tissue_box', ['PPP', 'PWP'], { P: 'minecraft:paper', W: 'minecraft:oak_planks' })
-  event.shaped('kubejs:chopstick_holder', ['B B', 'I I', 'III'],
-    { B: 'minecraft:bamboo', I: 'minecraft:iron_ingot' })
-  event.shaped('kubejs:condiment_tray', ['CCC', 'III'],
-    { C: 'kubejs:bowl', I: 'minecraft:iron_ingot' })
+  event.shaped('kubejs:tissue_box', ['PPP', 'PWP'], { P: 'minecraft:paper', W: 'industrialforegoing:plastic' })  // 塑料片の箱 (2026-12-27)
+  event.shaped('kubejs:chopstick_holder', ['B B', 'P P', 'PPP'],
+    { B: 'minecraft:bamboo', P: 'industrialforegoing:plastic' })  // 塑料筷筒 (2026-12-27)
+  event.shaped('kubejs:condiment_tray', ['CCC', 'PPP'],
+    { C: 'kubejs:bowl', P: 'industrialforegoing:plastic' })  // 塑料托盘 (2026-12-27)
   // 飲み物（2026-12-23追加。レシピは実物の材料構成に寄せる。
   // 材料は全てjarのlangで実在確認済み。無い材料は代用を明記する）
   // 空き缶: 鉄板を圧延して缶にする（1個で4缶）。缶飲料の容器として使う
@@ -914,37 +914,37 @@ ServerEvents.recipes(event => {
   event.shaped('kubejs:mixue_counter', ['WWW', 'WRW', 'WWW'],
     { W: 'minecraft:white_concrete', R: 'minecraft:red_wool' })
   // ハオい景観プロップと食べ物（2026-12-23）。材料は実在確認済み、代用はwiki明記
-  event.shaped('kubejs:folding_table', ['PPP', 'I I', 'I I'],
-    { P: 'minecraft:oak_planks', I: 'minecraft:iron_ingot' })
+  event.shaped('kubejs:folding_table', ['PPP', 'I I'],
+    { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot' })  // 塑料桌面+铁腿 (2026-12-27)
   event.shaped('kubejs:sun_umbrella', ['RRR', ' S ', ' S '],
     { R: 'minecraft:red_wool', S: 'minecraft:stick' })
-  event.shaped('kubejs:ac_outdoor_unit', ['III', 'IRI', 'III'],
-    { I: 'minecraft:iron_ingot', R: 'minecraft:redstone' })
-  event.shaped('kubejs:shared_bike_yellow', ['I I', 'YIY', 'B B'],
-    { I: 'minecraft:iron_ingot', Y: 'minecraft:yellow_dye', B: 'minecraft:black_wool' })
-  event.shaped('kubejs:shared_bike_blue', ['I I', 'LIL', 'B B'],
-    { I: 'minecraft:iron_ingot', L: 'minecraft:light_blue_dye', B: 'minecraft:black_wool' })
-  event.shaped('kubejs:delivery_locker', ['III', 'IRI', 'III'],
-    { I: 'minecraft:iron_ingot', R: 'minecraft:redstone_block' })
-  event.shaped('kubejs:trash_sorting_bins', ['BGRO', 'IIII'],
+  event.shaped('kubejs:ac_outdoor_unit', ['PPP', 'PIR', 'PPP'],
+    { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', R: 'minecraft:redstone' })  // 塑料外壳+风扇电机 (2026-12-27)
+  event.shaped('kubejs:shared_bike_yellow', ['I I', 'YPY', 'B B'],
+    { I: 'minecraft:iron_ingot', P: 'industrialforegoing:plastic', Y: 'minecraft:yellow_dye', B: 'minecraft:black_wool' })  // 车架铁+塑料件 (2026-12-27)
+  event.shaped('kubejs:shared_bike_blue', ['I I', 'LPL', 'B B'],
+    { I: 'minecraft:iron_ingot', P: 'industrialforegoing:plastic', L: 'minecraft:light_blue_dye', B: 'minecraft:black_wool' })
+  event.shaped('kubejs:delivery_locker', ['PPP', 'PIR', 'PPP'],
+    { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', R: 'minecraft:redstone_block' })  // 塑料柜体+铁锁框 (2026-12-27)
+  event.shaped('kubejs:trash_sorting_bins', ['BGRO', 'PPPP'],
     { B: 'minecraft:blue_wool', G: 'minecraft:green_wool', R: 'minecraft:red_wool',
-      O: 'minecraft:gray_wool', I: 'minecraft:iron_ingot' })
+      O: 'minecraft:gray_wool', P: 'industrialforegoing:plastic' })  // 塑料垃圾桶 (2026-12-27)
   event.shaped('kubejs:bus_stop_sign', ['GGG', ' I ', ' I '],
     { G: 'minecraft:green_concrete', I: 'minecraft:iron_ingot' })
   event.shaped('kubejs:stone_bollard', ['S S', 'SSS'], { S: 'minecraft:stone' })  // 2x2石は石砖と競合するため (2026-12-27)
   event.shaped('kubejs:fire_hydrant', [' R ', 'RIR', ' I '],
     { R: 'minecraft:red_concrete', I: 'minecraft:iron_ingot' })
-  event.shaped('kubejs:sausage_grill', ['GGG', 'IRI', 'III'],
-    { G: 'minecraft:glass', I: 'minecraft:iron_ingot', R: 'minecraft:red_concrete' })
-  event.shaped('kubejs:tea_egg_pot', ['III', 'IEI', 'III'],
+  event.shaped('kubejs:sausage_grill', ['GGG', 'IRI'],
+    { G: 'minecraft:glass', I: 'minecraft:iron_ingot', R: 'minecraft:red_concrete' })  // 烤盘ステンレス最小限 (2026-12-27)
+  event.shaped('kubejs:tea_egg_pot', ['I I', 'IEI'],
     { I: 'minecraft:iron_ingot', E: 'minecraft:egg' })
-  event.shaped('kubejs:sweet_potato_barrel', ['III', 'ICI', 'III'],
+  event.shaped('kubejs:sweet_potato_barrel', ['I I', 'ICI'],
     { I: 'minecraft:iron_ingot', C: 'minecraft:campfire' })
   event.shaped('kubejs:red_lantern', [' G ', 'RPR', ' G '],
     { G: 'minecraft:gold_ingot', R: 'minecraft:red_wool', P: 'minecraft:paper' })
-  event.shaped('kubejs:red_plastic_basin', ['R R', 'RRR'], { R: 'minecraft:red_wool' })
-  event.shaped('kubejs:thermos_flask', [' I ', 'IWI', 'III'],
-    { I: 'minecraft:iron_ingot', W: 'minecraft:water_bucket' })
+  event.shaped('kubejs:red_plastic_basin', ['P P', 'PRP'], { P: 'industrialforegoing:plastic', R: 'minecraft:red_dye' })  // 名実ともに塑料 (2026-12-27)
+  event.shaped('kubejs:thermos_flask', [' P ', 'PWP', 'PIP'],
+    { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', W: 'minecraft:water_bucket' })  // 塑料外壳+不锈钢内胆 (2026-12-27)
   event.shaped('kubejs:couplet_pair', ['R R', 'P P', 'R R'], { R: 'minecraft:red_wool', P: 'minecraft:paper' })
   // 龟苓膏: 仙草・龟板・薬草を煮て固め炼乳をかける。仙草→昆布、薬草→タンポポで代用
   event.shapeless('kubejs:guilinggao',
@@ -963,8 +963,8 @@ ServerEvents.recipes(event => {
      'minecraft:ice', 'croptopia:water_bottle']).id('kubejs:liangcai_hao_ganzhe_zhi')
   event.shapeless('kubejs:wanglaoji_case', ['6x kubejs:wanglaoji_can', 'minecraft:oak_planks'])
   event.shapeless('minecraft:iron_nugget', ['kubejs:empty_can'])  // 空き缶は鉄ナゲットに潰せる
-  event.shaped('kubejs:drink_fridge', ['IGI', 'ICI', 'III'],
-    { I: 'minecraft:iron_ingot', G: 'minecraft:glass', C: 'kubejs:wanglaoji_can' })
+  event.shaped('kubejs:drink_fridge', ['PGP', 'PCP', 'PIP'],
+    { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', G: 'minecraft:glass', C: 'kubejs:wanglaoji_can' })  // 塑料柜体+压缩机 (2026-12-27)
   // 調理レシピ（2026-12-22 本人承認の分け方。設計書 cooking-design.md）
   // 炒鍋21品目 = 自前15 + 既存接続6（番茄炒蛋・青椒肉丝・鱼香肉丝・地三鲜・
   // 回锅肉はKaleidoscope炒鍋、麻婆豆腐はTofuCraft。そのままトレイに載せられる）
