@@ -822,7 +822,7 @@ ServerEvents.recipes(event => {
   event.shaped('kubejs:wooden_bucket', ['P P', 'PBP', 'PPP'],
     { P: 'minecraft:oak_planks', B: 'minecraft:bamboo' })
   event.shapeless('kubejs:wooden_bucket_stack', ['4x kubejs:wooden_bucket'])
-  event.shaped('kubejs:serving_spatula', [' I', 'S '], { I: 'minecraft:iron_ingot', S: 'minecraft:stick' })
+  event.shaped('kubejs:serving_spatula', ['PP', ' S', ' S'], { P: 'industrialforegoing:plastic', S: 'minecraft:stick' })  // 塑料菜勺。鉄+棒斜めはCroptopiaの刀と競合 (2026-12-27)
   event.shapeless('kubejs:bowl', ['minecraft:clay_ball'])
   event.shaped('kubejs:empty_tray_steel', ['I I', 'INI'],
     { I: 'minecraft:iron_ingot', N: 'minecraft:iron_nugget' })  // 中央ナゲットで矿车と差別化 (2026-12-27)
@@ -844,8 +844,9 @@ ServerEvents.recipes(event => {
     { C: 'kubejs:bowl', P: 'industrialforegoing:plastic' })  // 塑料托盘 (2026-12-27)
   // 飲み物（2026-12-23追加。レシピは実物の材料構成に寄せる。
   // 材料は全てjarのlangで実在確認済み。無い材料は代用を明記する）
-  // 空き缶: 鉄板を圧延して缶にする（1個で4缶）。缶飲料の容器として使う
-  event.shapeless('4x kubejs:empty_can', ['minecraft:iron_ingot'])
+  // 空き缶: 铁粒4個を圧延して4缶。鉄インゴット単体不定形はバニラの
+  // 铁粒レシピと競合するため定形2x2 (2026-12-27)。潰すと铁粒1個に戻る
+  event.shaped('4x kubejs:empty_can', ['NN', 'NN'], { N: 'minecraft:iron_nugget' })
   // 王老吉: 実物は仙草・鸡蛋花・布渣叶・菊花・金银花・夏枯草・甘草を煮出して
   // 砂糖で甘くした凉茶。菊花→フランスギク、金银花→ヒナソウ、
   // 夏枯草/鸡蛋花→タンポポで代用し、仙草・布渣叶・甘草は省略。容器は空き缶
