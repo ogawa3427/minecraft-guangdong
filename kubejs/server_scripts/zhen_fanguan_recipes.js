@@ -7,13 +7,6 @@
 ServerEvents.recipes(event => {
   const shapeless = (output, inputs) => event.shapeless(output, inputs)
 
-  // 隆江猪脚饭: 卤猪脚(豚バラ)+米饭+咸菜+卤蛋(茶叶蛋)
-  shapeless('kubejs:longjiang_zhujiao_fan', [
-    'kaleidoscope_cookery:cooked_pork_belly',
-    'kaleidoscope_cookery:cooked_rice',
-    'kaleidoscope_chinesefood:chinese_sauerkraut',
-    'kaleidoscope_cookery:tea_egg'
-  ])
   // 烧鸭饭: 焼き鶏で代替+米饭
   shapeless('kubejs:shaoya_fan', [
     'farmersdelight:cooked_chicken_cuts',

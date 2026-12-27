@@ -3,7 +3,6 @@
 StartupEvents.registry('item', event => {
   const menu = [
     // id, 表示名, hunger, saturation, バフ(effect, 秒, レベル, 確率)
-    ['longjiang_zhujiao_fan', '隆江猪脚饭', 12, 1.2, null],
     ['shaoya_fan', '烧鸭饭', 11, 1.1, null],
     ['yanju_ji_fan', '盐焗鸡饭', 11, 1.1, null],
     ['shousi_ji_fan', '手撕鸡饭', 10, 1.0, null],

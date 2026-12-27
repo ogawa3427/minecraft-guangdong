@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "kubejs:block/ac_outdoor_unit"
+    }
+  }
+}

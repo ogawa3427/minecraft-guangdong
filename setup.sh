@@ -262,7 +262,7 @@ fi
 [ "$CHECK_ONLY" = 1 ] && exit $DL_RC
 FAIL=$DL_RC
 
-# --- 鎮飯屋 kubejs パック配置（2菜11元MODは第二段階のため含めない） ---
+# --- 鎮飯屋＋2菜11元 kubejs パック配置（2026-12-27 本編統合） ---
 # kubejs/config/common.properties の allowAsyncStreams=false も両側へ揃える
 # （KubeJS非同期ストリームとMekanismタグ判定の競合による赤文字警告対策）
 for side in server client; do

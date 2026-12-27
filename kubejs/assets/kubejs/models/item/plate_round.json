@@ -1,0 +1,7088 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kubejs:item/plate_round_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "kubejs:item/plate_round_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "kubejs:item/plate_round_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1035
+      },
+      "model": "kubejs:item/plate_round_1035"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1036
+      },
+      "model": "kubejs:item/plate_round_1036"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1037
+      },
+      "model": "kubejs:item/plate_round_1037"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1038
+      },
+      "model": "kubejs:item/plate_round_1038"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1039
+      },
+      "model": "kubejs:item/plate_round_1039"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1040
+      },
+      "model": "kubejs:item/plate_round_1040"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1043
+      },
+      "model": "kubejs:item/plate_round_1043"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1044
+      },
+      "model": "kubejs:item/plate_round_1044"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1045
+      },
+      "model": "kubejs:item/plate_round_1045"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1046
+      },
+      "model": "kubejs:item/plate_round_1046"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1047
+      },
+      "model": "kubejs:item/plate_round_1047"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1048
+      },
+      "model": "kubejs:item/plate_round_1048"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1051
+      },
+      "model": "kubejs:item/plate_round_1051"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1052
+      },
+      "model": "kubejs:item/plate_round_1052"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1053
+      },
+      "model": "kubejs:item/plate_round_1053"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1054
+      },
+      "model": "kubejs:item/plate_round_1054"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1055
+      },
+      "model": "kubejs:item/plate_round_1055"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1056
+      },
+      "model": "kubejs:item/plate_round_1056"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1059
+      },
+      "model": "kubejs:item/plate_round_1059"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1060
+      },
+      "model": "kubejs:item/plate_round_1060"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1061
+      },
+      "model": "kubejs:item/plate_round_1061"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1062
+      },
+      "model": "kubejs:item/plate_round_1062"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1063
+      },
+      "model": "kubejs:item/plate_round_1063"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1064
+      },
+      "model": "kubejs:item/plate_round_1064"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1067
+      },
+      "model": "kubejs:item/plate_round_1067"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1068
+      },
+      "model": "kubejs:item/plate_round_1068"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1069
+      },
+      "model": "kubejs:item/plate_round_1069"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1070
+      },
+      "model": "kubejs:item/plate_round_1070"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1071
+      },
+      "model": "kubejs:item/plate_round_1071"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1072
+      },
+      "model": "kubejs:item/plate_round_1072"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1075
+      },
+      "model": "kubejs:item/plate_round_1075"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1076
+      },
+      "model": "kubejs:item/plate_round_1076"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1077
+      },
+      "model": "kubejs:item/plate_round_1077"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1078
+      },
+      "model": "kubejs:item/plate_round_1078"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1079
+      },
+      "model": "kubejs:item/plate_round_1079"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1080
+      },
+      "model": "kubejs:item/plate_round_1080"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1083
+      },
+      "model": "kubejs:item/plate_round_1083"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1084
+      },
+      "model": "kubejs:item/plate_round_1084"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1085
+      },
+      "model": "kubejs:item/plate_round_1085"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1086
+      },
+      "model": "kubejs:item/plate_round_1086"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1087
+      },
+      "model": "kubejs:item/plate_round_1087"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1088
+      },
+      "model": "kubejs:item/plate_round_1088"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1107
+      },
+      "model": "kubejs:item/plate_round_1107"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1108
+      },
+      "model": "kubejs:item/plate_round_1108"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1109
+      },
+      "model": "kubejs:item/plate_round_1109"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1110
+      },
+      "model": "kubejs:item/plate_round_1110"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1111
+      },
+      "model": "kubejs:item/plate_round_1111"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1112
+      },
+      "model": "kubejs:item/plate_round_1112"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1115
+      },
+      "model": "kubejs:item/plate_round_1115"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1116
+      },
+      "model": "kubejs:item/plate_round_1116"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1117
+      },
+      "model": "kubejs:item/plate_round_1117"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1118
+      },
+      "model": "kubejs:item/plate_round_1118"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1119
+      },
+      "model": "kubejs:item/plate_round_1119"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1120
+      },
+      "model": "kubejs:item/plate_round_1120"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1123
+      },
+      "model": "kubejs:item/plate_round_1123"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1124
+      },
+      "model": "kubejs:item/plate_round_1124"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1125
+      },
+      "model": "kubejs:item/plate_round_1125"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1126
+      },
+      "model": "kubejs:item/plate_round_1126"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1127
+      },
+      "model": "kubejs:item/plate_round_1127"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1128
+      },
+      "model": "kubejs:item/plate_round_1128"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1131
+      },
+      "model": "kubejs:item/plate_round_1131"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1132
+      },
+      "model": "kubejs:item/plate_round_1132"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1133
+      },
+      "model": "kubejs:item/plate_round_1133"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1134
+      },
+      "model": "kubejs:item/plate_round_1134"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1135
+      },
+      "model": "kubejs:item/plate_round_1135"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1136
+      },
+      "model": "kubejs:item/plate_round_1136"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1139
+      },
+      "model": "kubejs:item/plate_round_1139"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1140
+      },
+      "model": "kubejs:item/plate_round_1140"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1141
+      },
+      "model": "kubejs:item/plate_round_1141"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1142
+      },
+      "model": "kubejs:item/plate_round_1142"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1143
+      },
+      "model": "kubejs:item/plate_round_1143"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1144
+      },
+      "model": "kubejs:item/plate_round_1144"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1147
+      },
+      "model": "kubejs:item/plate_round_1147"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1148
+      },
+      "model": "kubejs:item/plate_round_1148"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1149
+      },
+      "model": "kubejs:item/plate_round_1149"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1150
+      },
+      "model": "kubejs:item/plate_round_1150"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1151
+      },
+      "model": "kubejs:item/plate_round_1151"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1152
+      },
+      "model": "kubejs:item/plate_round_1152"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1171
+      },
+      "model": "kubejs:item/plate_round_1171"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1172
+      },
+      "model": "kubejs:item/plate_round_1172"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1173
+      },
+      "model": "kubejs:item/plate_round_1173"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1174
+      },
+      "model": "kubejs:item/plate_round_1174"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1175
+      },
+      "model": "kubejs:item/plate_round_1175"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1176
+      },
+      "model": "kubejs:item/plate_round_1176"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1179
+      },
+      "model": "kubejs:item/plate_round_1179"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1180
+      },
+      "model": "kubejs:item/plate_round_1180"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1181
+      },
+      "model": "kubejs:item/plate_round_1181"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1182
+      },
+      "model": "kubejs:item/plate_round_1182"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1183
+      },
+      "model": "kubejs:item/plate_round_1183"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1184
+      },
+      "model": "kubejs:item/plate_round_1184"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1187
+      },
+      "model": "kubejs:item/plate_round_1187"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1188
+      },
+      "model": "kubejs:item/plate_round_1188"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1189
+      },
+      "model": "kubejs:item/plate_round_1189"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1190
+      },
+      "model": "kubejs:item/plate_round_1190"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1191
+      },
+      "model": "kubejs:item/plate_round_1191"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1192
+      },
+      "model": "kubejs:item/plate_round_1192"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1195
+      },
+      "model": "kubejs:item/plate_round_1195"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1196
+      },
+      "model": "kubejs:item/plate_round_1196"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1197
+      },
+      "model": "kubejs:item/plate_round_1197"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1198
+      },
+      "model": "kubejs:item/plate_round_1198"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1199
+      },
+      "model": "kubejs:item/plate_round_1199"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1200
+      },
+      "model": "kubejs:item/plate_round_1200"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1203
+      },
+      "model": "kubejs:item/plate_round_1203"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1204
+      },
+      "model": "kubejs:item/plate_round_1204"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1205
+      },
+      "model": "kubejs:item/plate_round_1205"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1206
+      },
+      "model": "kubejs:item/plate_round_1206"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1207
+      },
+      "model": "kubejs:item/plate_round_1207"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1208
+      },
+      "model": "kubejs:item/plate_round_1208"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1211
+      },
+      "model": "kubejs:item/plate_round_1211"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1212
+      },
+      "model": "kubejs:item/plate_round_1212"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1213
+      },
+      "model": "kubejs:item/plate_round_1213"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1214
+      },
+      "model": "kubejs:item/plate_round_1214"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1215
+      },
+      "model": "kubejs:item/plate_round_1215"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1216
+      },
+      "model": "kubejs:item/plate_round_1216"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1235
+      },
+      "model": "kubejs:item/plate_round_1235"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1236
+      },
+      "model": "kubejs:item/plate_round_1236"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1237
+      },
+      "model": "kubejs:item/plate_round_1237"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1238
+      },
+      "model": "kubejs:item/plate_round_1238"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1239
+      },
+      "model": "kubejs:item/plate_round_1239"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1240
+      },
+      "model": "kubejs:item/plate_round_1240"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1243
+      },
+      "model": "kubejs:item/plate_round_1243"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1244
+      },
+      "model": "kubejs:item/plate_round_1244"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1245
+      },
+      "model": "kubejs:item/plate_round_1245"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1246
+      },
+      "model": "kubejs:item/plate_round_1246"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1247
+      },
+      "model": "kubejs:item/plate_round_1247"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1248
+      },
+      "model": "kubejs:item/plate_round_1248"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1251
+      },
+      "model": "kubejs:item/plate_round_1251"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1252
+      },
+      "model": "kubejs:item/plate_round_1252"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1253
+      },
+      "model": "kubejs:item/plate_round_1253"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1254
+      },
+      "model": "kubejs:item/plate_round_1254"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1255
+      },
+      "model": "kubejs:item/plate_round_1255"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1256
+      },
+      "model": "kubejs:item/plate_round_1256"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1259
+      },
+      "model": "kubejs:item/plate_round_1259"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1260
+      },
+      "model": "kubejs:item/plate_round_1260"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1261
+      },
+      "model": "kubejs:item/plate_round_1261"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1262
+      },
+      "model": "kubejs:item/plate_round_1262"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1263
+      },
+      "model": "kubejs:item/plate_round_1263"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1264
+      },
+      "model": "kubejs:item/plate_round_1264"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1267
+      },
+      "model": "kubejs:item/plate_round_1267"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1268
+      },
+      "model": "kubejs:item/plate_round_1268"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1269
+      },
+      "model": "kubejs:item/plate_round_1269"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1270
+      },
+      "model": "kubejs:item/plate_round_1270"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1271
+      },
+      "model": "kubejs:item/plate_round_1271"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1272
+      },
+      "model": "kubejs:item/plate_round_1272"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1275
+      },
+      "model": "kubejs:item/plate_round_1275"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1276
+      },
+      "model": "kubejs:item/plate_round_1276"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1277
+      },
+      "model": "kubejs:item/plate_round_1277"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1278
+      },
+      "model": "kubejs:item/plate_round_1278"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1279
+      },
+      "model": "kubejs:item/plate_round_1279"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1280
+      },
+      "model": "kubejs:item/plate_round_1280"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1299
+      },
+      "model": "kubejs:item/plate_round_1299"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1300
+      },
+      "model": "kubejs:item/plate_round_1300"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1301
+      },
+      "model": "kubejs:item/plate_round_1301"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1302
+      },
+      "model": "kubejs:item/plate_round_1302"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1303
+      },
+      "model": "kubejs:item/plate_round_1303"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1304
+      },
+      "model": "kubejs:item/plate_round_1304"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1307
+      },
+      "model": "kubejs:item/plate_round_1307"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1308
+      },
+      "model": "kubejs:item/plate_round_1308"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1309
+      },
+      "model": "kubejs:item/plate_round_1309"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1310
+      },
+      "model": "kubejs:item/plate_round_1310"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1311
+      },
+      "model": "kubejs:item/plate_round_1311"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1312
+      },
+      "model": "kubejs:item/plate_round_1312"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1315
+      },
+      "model": "kubejs:item/plate_round_1315"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1316
+      },
+      "model": "kubejs:item/plate_round_1316"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1317
+      },
+      "model": "kubejs:item/plate_round_1317"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1318
+      },
+      "model": "kubejs:item/plate_round_1318"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1319
+      },
+      "model": "kubejs:item/plate_round_1319"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1320
+      },
+      "model": "kubejs:item/plate_round_1320"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1323
+      },
+      "model": "kubejs:item/plate_round_1323"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1324
+      },
+      "model": "kubejs:item/plate_round_1324"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1325
+      },
+      "model": "kubejs:item/plate_round_1325"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1326
+      },
+      "model": "kubejs:item/plate_round_1326"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1327
+      },
+      "model": "kubejs:item/plate_round_1327"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1328
+      },
+      "model": "kubejs:item/plate_round_1328"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1331
+      },
+      "model": "kubejs:item/plate_round_1331"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1332
+      },
+      "model": "kubejs:item/plate_round_1332"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1333
+      },
+      "model": "kubejs:item/plate_round_1333"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1334
+      },
+      "model": "kubejs:item/plate_round_1334"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1335
+      },
+      "model": "kubejs:item/plate_round_1335"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1336
+      },
+      "model": "kubejs:item/plate_round_1336"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1339
+      },
+      "model": "kubejs:item/plate_round_1339"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1340
+      },
+      "model": "kubejs:item/plate_round_1340"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1341
+      },
+      "model": "kubejs:item/plate_round_1341"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1342
+      },
+      "model": "kubejs:item/plate_round_1342"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1343
+      },
+      "model": "kubejs:item/plate_round_1343"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1344
+      },
+      "model": "kubejs:item/plate_round_1344"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1363
+      },
+      "model": "kubejs:item/plate_round_1363"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1364
+      },
+      "model": "kubejs:item/plate_round_1364"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1365
+      },
+      "model": "kubejs:item/plate_round_1365"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1366
+      },
+      "model": "kubejs:item/plate_round_1366"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1367
+      },
+      "model": "kubejs:item/plate_round_1367"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1368
+      },
+      "model": "kubejs:item/plate_round_1368"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1371
+      },
+      "model": "kubejs:item/plate_round_1371"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1372
+      },
+      "model": "kubejs:item/plate_round_1372"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1373
+      },
+      "model": "kubejs:item/plate_round_1373"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1374
+      },
+      "model": "kubejs:item/plate_round_1374"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1375
+      },
+      "model": "kubejs:item/plate_round_1375"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1376
+      },
+      "model": "kubejs:item/plate_round_1376"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1379
+      },
+      "model": "kubejs:item/plate_round_1379"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1380
+      },
+      "model": "kubejs:item/plate_round_1380"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1381
+      },
+      "model": "kubejs:item/plate_round_1381"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1382
+      },
+      "model": "kubejs:item/plate_round_1382"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1383
+      },
+      "model": "kubejs:item/plate_round_1383"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1384
+      },
+      "model": "kubejs:item/plate_round_1384"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1387
+      },
+      "model": "kubejs:item/plate_round_1387"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1388
+      },
+      "model": "kubejs:item/plate_round_1388"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1389
+      },
+      "model": "kubejs:item/plate_round_1389"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1390
+      },
+      "model": "kubejs:item/plate_round_1390"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1391
+      },
+      "model": "kubejs:item/plate_round_1391"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1392
+      },
+      "model": "kubejs:item/plate_round_1392"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1395
+      },
+      "model": "kubejs:item/plate_round_1395"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1396
+      },
+      "model": "kubejs:item/plate_round_1396"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1397
+      },
+      "model": "kubejs:item/plate_round_1397"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1398
+      },
+      "model": "kubejs:item/plate_round_1398"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1399
+      },
+      "model": "kubejs:item/plate_round_1399"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1400
+      },
+      "model": "kubejs:item/plate_round_1400"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1403
+      },
+      "model": "kubejs:item/plate_round_1403"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1404
+      },
+      "model": "kubejs:item/plate_round_1404"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1405
+      },
+      "model": "kubejs:item/plate_round_1405"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1406
+      },
+      "model": "kubejs:item/plate_round_1406"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1407
+      },
+      "model": "kubejs:item/plate_round_1407"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1408
+      },
+      "model": "kubejs:item/plate_round_1408"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1427
+      },
+      "model": "kubejs:item/plate_round_1427"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1428
+      },
+      "model": "kubejs:item/plate_round_1428"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1429
+      },
+      "model": "kubejs:item/plate_round_1429"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1430
+      },
+      "model": "kubejs:item/plate_round_1430"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1431
+      },
+      "model": "kubejs:item/plate_round_1431"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1432
+      },
+      "model": "kubejs:item/plate_round_1432"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1435
+      },
+      "model": "kubejs:item/plate_round_1435"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1436
+      },
+      "model": "kubejs:item/plate_round_1436"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1437
+      },
+      "model": "kubejs:item/plate_round_1437"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1438
+      },
+      "model": "kubejs:item/plate_round_1438"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1439
+      },
+      "model": "kubejs:item/plate_round_1439"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1440
+      },
+      "model": "kubejs:item/plate_round_1440"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1443
+      },
+      "model": "kubejs:item/plate_round_1443"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1444
+      },
+      "model": "kubejs:item/plate_round_1444"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1445
+      },
+      "model": "kubejs:item/plate_round_1445"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1446
+      },
+      "model": "kubejs:item/plate_round_1446"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1447
+      },
+      "model": "kubejs:item/plate_round_1447"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1448
+      },
+      "model": "kubejs:item/plate_round_1448"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1451
+      },
+      "model": "kubejs:item/plate_round_1451"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1452
+      },
+      "model": "kubejs:item/plate_round_1452"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1453
+      },
+      "model": "kubejs:item/plate_round_1453"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1454
+      },
+      "model": "kubejs:item/plate_round_1454"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1455
+      },
+      "model": "kubejs:item/plate_round_1455"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1456
+      },
+      "model": "kubejs:item/plate_round_1456"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1459
+      },
+      "model": "kubejs:item/plate_round_1459"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1460
+      },
+      "model": "kubejs:item/plate_round_1460"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1461
+      },
+      "model": "kubejs:item/plate_round_1461"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1462
+      },
+      "model": "kubejs:item/plate_round_1462"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1463
+      },
+      "model": "kubejs:item/plate_round_1463"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1464
+      },
+      "model": "kubejs:item/plate_round_1464"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1467
+      },
+      "model": "kubejs:item/plate_round_1467"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1468
+      },
+      "model": "kubejs:item/plate_round_1468"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1469
+      },
+      "model": "kubejs:item/plate_round_1469"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1470
+      },
+      "model": "kubejs:item/plate_round_1470"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1471
+      },
+      "model": "kubejs:item/plate_round_1471"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1472
+      },
+      "model": "kubejs:item/plate_round_1472"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1491
+      },
+      "model": "kubejs:item/plate_round_1491"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1492
+      },
+      "model": "kubejs:item/plate_round_1492"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1493
+      },
+      "model": "kubejs:item/plate_round_1493"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1494
+      },
+      "model": "kubejs:item/plate_round_1494"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1495
+      },
+      "model": "kubejs:item/plate_round_1495"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1496
+      },
+      "model": "kubejs:item/plate_round_1496"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1499
+      },
+      "model": "kubejs:item/plate_round_1499"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1500
+      },
+      "model": "kubejs:item/plate_round_1500"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1501
+      },
+      "model": "kubejs:item/plate_round_1501"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1502
+      },
+      "model": "kubejs:item/plate_round_1502"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1503
+      },
+      "model": "kubejs:item/plate_round_1503"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1504
+      },
+      "model": "kubejs:item/plate_round_1504"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1507
+      },
+      "model": "kubejs:item/plate_round_1507"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1508
+      },
+      "model": "kubejs:item/plate_round_1508"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1509
+      },
+      "model": "kubejs:item/plate_round_1509"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1510
+      },
+      "model": "kubejs:item/plate_round_1510"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1511
+      },
+      "model": "kubejs:item/plate_round_1511"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1512
+      },
+      "model": "kubejs:item/plate_round_1512"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1515
+      },
+      "model": "kubejs:item/plate_round_1515"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1516
+      },
+      "model": "kubejs:item/plate_round_1516"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1517
+      },
+      "model": "kubejs:item/plate_round_1517"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1518
+      },
+      "model": "kubejs:item/plate_round_1518"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1519
+      },
+      "model": "kubejs:item/plate_round_1519"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1520
+      },
+      "model": "kubejs:item/plate_round_1520"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1523
+      },
+      "model": "kubejs:item/plate_round_1523"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1524
+      },
+      "model": "kubejs:item/plate_round_1524"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1525
+      },
+      "model": "kubejs:item/plate_round_1525"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1526
+      },
+      "model": "kubejs:item/plate_round_1526"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1527
+      },
+      "model": "kubejs:item/plate_round_1527"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1528
+      },
+      "model": "kubejs:item/plate_round_1528"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1531
+      },
+      "model": "kubejs:item/plate_round_1531"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1532
+      },
+      "model": "kubejs:item/plate_round_1532"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1533
+      },
+      "model": "kubejs:item/plate_round_1533"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1534
+      },
+      "model": "kubejs:item/plate_round_1534"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1535
+      },
+      "model": "kubejs:item/plate_round_1535"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1536
+      },
+      "model": "kubejs:item/plate_round_1536"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1546
+      },
+      "model": "kubejs:item/plate_round_1546"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1547
+      },
+      "model": "kubejs:item/plate_round_1547"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1548
+      },
+      "model": "kubejs:item/plate_round_1548"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1549
+      },
+      "model": "kubejs:item/plate_round_1549"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1550
+      },
+      "model": "kubejs:item/plate_round_1550"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1551
+      },
+      "model": "kubejs:item/plate_round_1551"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1552
+      },
+      "model": "kubejs:item/plate_round_1552"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1555
+      },
+      "model": "kubejs:item/plate_round_1555"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1556
+      },
+      "model": "kubejs:item/plate_round_1556"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1557
+      },
+      "model": "kubejs:item/plate_round_1557"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1558
+      },
+      "model": "kubejs:item/plate_round_1558"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1559
+      },
+      "model": "kubejs:item/plate_round_1559"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1560
+      },
+      "model": "kubejs:item/plate_round_1560"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1563
+      },
+      "model": "kubejs:item/plate_round_1563"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1564
+      },
+      "model": "kubejs:item/plate_round_1564"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1565
+      },
+      "model": "kubejs:item/plate_round_1565"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1566
+      },
+      "model": "kubejs:item/plate_round_1566"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1567
+      },
+      "model": "kubejs:item/plate_round_1567"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1568
+      },
+      "model": "kubejs:item/plate_round_1568"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1571
+      },
+      "model": "kubejs:item/plate_round_1571"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1572
+      },
+      "model": "kubejs:item/plate_round_1572"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1573
+      },
+      "model": "kubejs:item/plate_round_1573"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1574
+      },
+      "model": "kubejs:item/plate_round_1574"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1575
+      },
+      "model": "kubejs:item/plate_round_1575"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1576
+      },
+      "model": "kubejs:item/plate_round_1576"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1579
+      },
+      "model": "kubejs:item/plate_round_1579"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1580
+      },
+      "model": "kubejs:item/plate_round_1580"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1581
+      },
+      "model": "kubejs:item/plate_round_1581"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1582
+      },
+      "model": "kubejs:item/plate_round_1582"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1583
+      },
+      "model": "kubejs:item/plate_round_1583"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1584
+      },
+      "model": "kubejs:item/plate_round_1584"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1587
+      },
+      "model": "kubejs:item/plate_round_1587"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1588
+      },
+      "model": "kubejs:item/plate_round_1588"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1589
+      },
+      "model": "kubejs:item/plate_round_1589"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1590
+      },
+      "model": "kubejs:item/plate_round_1590"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1591
+      },
+      "model": "kubejs:item/plate_round_1591"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1592
+      },
+      "model": "kubejs:item/plate_round_1592"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1595
+      },
+      "model": "kubejs:item/plate_round_1595"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1596
+      },
+      "model": "kubejs:item/plate_round_1596"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1597
+      },
+      "model": "kubejs:item/plate_round_1597"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1598
+      },
+      "model": "kubejs:item/plate_round_1598"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1599
+      },
+      "model": "kubejs:item/plate_round_1599"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1600
+      },
+      "model": "kubejs:item/plate_round_1600"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1619
+      },
+      "model": "kubejs:item/plate_round_1619"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1620
+      },
+      "model": "kubejs:item/plate_round_1620"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1621
+      },
+      "model": "kubejs:item/plate_round_1621"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1622
+      },
+      "model": "kubejs:item/plate_round_1622"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1623
+      },
+      "model": "kubejs:item/plate_round_1623"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1624
+      },
+      "model": "kubejs:item/plate_round_1624"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1627
+      },
+      "model": "kubejs:item/plate_round_1627"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1628
+      },
+      "model": "kubejs:item/plate_round_1628"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1629
+      },
+      "model": "kubejs:item/plate_round_1629"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1630
+      },
+      "model": "kubejs:item/plate_round_1630"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1631
+      },
+      "model": "kubejs:item/plate_round_1631"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1632
+      },
+      "model": "kubejs:item/plate_round_1632"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1635
+      },
+      "model": "kubejs:item/plate_round_1635"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1636
+      },
+      "model": "kubejs:item/plate_round_1636"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1637
+      },
+      "model": "kubejs:item/plate_round_1637"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1638
+      },
+      "model": "kubejs:item/plate_round_1638"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1639
+      },
+      "model": "kubejs:item/plate_round_1639"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1640
+      },
+      "model": "kubejs:item/plate_round_1640"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1643
+      },
+      "model": "kubejs:item/plate_round_1643"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1644
+      },
+      "model": "kubejs:item/plate_round_1644"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1645
+      },
+      "model": "kubejs:item/plate_round_1645"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1646
+      },
+      "model": "kubejs:item/plate_round_1646"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1647
+      },
+      "model": "kubejs:item/plate_round_1647"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1648
+      },
+      "model": "kubejs:item/plate_round_1648"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1651
+      },
+      "model": "kubejs:item/plate_round_1651"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1652
+      },
+      "model": "kubejs:item/plate_round_1652"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1653
+      },
+      "model": "kubejs:item/plate_round_1653"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1654
+      },
+      "model": "kubejs:item/plate_round_1654"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1655
+      },
+      "model": "kubejs:item/plate_round_1655"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1656
+      },
+      "model": "kubejs:item/plate_round_1656"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1659
+      },
+      "model": "kubejs:item/plate_round_1659"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1660
+      },
+      "model": "kubejs:item/plate_round_1660"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1661
+      },
+      "model": "kubejs:item/plate_round_1661"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1662
+      },
+      "model": "kubejs:item/plate_round_1662"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1663
+      },
+      "model": "kubejs:item/plate_round_1663"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1664
+      },
+      "model": "kubejs:item/plate_round_1664"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1683
+      },
+      "model": "kubejs:item/plate_round_1683"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1684
+      },
+      "model": "kubejs:item/plate_round_1684"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1685
+      },
+      "model": "kubejs:item/plate_round_1685"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1686
+      },
+      "model": "kubejs:item/plate_round_1686"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1687
+      },
+      "model": "kubejs:item/plate_round_1687"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1688
+      },
+      "model": "kubejs:item/plate_round_1688"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1691
+      },
+      "model": "kubejs:item/plate_round_1691"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1692
+      },
+      "model": "kubejs:item/plate_round_1692"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1693
+      },
+      "model": "kubejs:item/plate_round_1693"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1694
+      },
+      "model": "kubejs:item/plate_round_1694"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1695
+      },
+      "model": "kubejs:item/plate_round_1695"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1696
+      },
+      "model": "kubejs:item/plate_round_1696"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1699
+      },
+      "model": "kubejs:item/plate_round_1699"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1700
+      },
+      "model": "kubejs:item/plate_round_1700"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1701
+      },
+      "model": "kubejs:item/plate_round_1701"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1702
+      },
+      "model": "kubejs:item/plate_round_1702"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1703
+      },
+      "model": "kubejs:item/plate_round_1703"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1704
+      },
+      "model": "kubejs:item/plate_round_1704"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1707
+      },
+      "model": "kubejs:item/plate_round_1707"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1708
+      },
+      "model": "kubejs:item/plate_round_1708"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1709
+      },
+      "model": "kubejs:item/plate_round_1709"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1710
+      },
+      "model": "kubejs:item/plate_round_1710"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1711
+      },
+      "model": "kubejs:item/plate_round_1711"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1712
+      },
+      "model": "kubejs:item/plate_round_1712"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1715
+      },
+      "model": "kubejs:item/plate_round_1715"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1716
+      },
+      "model": "kubejs:item/plate_round_1716"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1717
+      },
+      "model": "kubejs:item/plate_round_1717"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1718
+      },
+      "model": "kubejs:item/plate_round_1718"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1719
+      },
+      "model": "kubejs:item/plate_round_1719"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1720
+      },
+      "model": "kubejs:item/plate_round_1720"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1723
+      },
+      "model": "kubejs:item/plate_round_1723"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1724
+      },
+      "model": "kubejs:item/plate_round_1724"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1725
+      },
+      "model": "kubejs:item/plate_round_1725"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1726
+      },
+      "model": "kubejs:item/plate_round_1726"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1727
+      },
+      "model": "kubejs:item/plate_round_1727"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1728
+      },
+      "model": "kubejs:item/plate_round_1728"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1747
+      },
+      "model": "kubejs:item/plate_round_1747"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1748
+      },
+      "model": "kubejs:item/plate_round_1748"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1749
+      },
+      "model": "kubejs:item/plate_round_1749"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1750
+      },
+      "model": "kubejs:item/plate_round_1750"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1751
+      },
+      "model": "kubejs:item/plate_round_1751"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1752
+      },
+      "model": "kubejs:item/plate_round_1752"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1755
+      },
+      "model": "kubejs:item/plate_round_1755"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1756
+      },
+      "model": "kubejs:item/plate_round_1756"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1757
+      },
+      "model": "kubejs:item/plate_round_1757"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1758
+      },
+      "model": "kubejs:item/plate_round_1758"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1759
+      },
+      "model": "kubejs:item/plate_round_1759"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1760
+      },
+      "model": "kubejs:item/plate_round_1760"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1763
+      },
+      "model": "kubejs:item/plate_round_1763"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1764
+      },
+      "model": "kubejs:item/plate_round_1764"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1765
+      },
+      "model": "kubejs:item/plate_round_1765"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1766
+      },
+      "model": "kubejs:item/plate_round_1766"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1767
+      },
+      "model": "kubejs:item/plate_round_1767"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1768
+      },
+      "model": "kubejs:item/plate_round_1768"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1771
+      },
+      "model": "kubejs:item/plate_round_1771"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1772
+      },
+      "model": "kubejs:item/plate_round_1772"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1773
+      },
+      "model": "kubejs:item/plate_round_1773"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1774
+      },
+      "model": "kubejs:item/plate_round_1774"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1775
+      },
+      "model": "kubejs:item/plate_round_1775"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1776
+      },
+      "model": "kubejs:item/plate_round_1776"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1779
+      },
+      "model": "kubejs:item/plate_round_1779"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1780
+      },
+      "model": "kubejs:item/plate_round_1780"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1781
+      },
+      "model": "kubejs:item/plate_round_1781"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1782
+      },
+      "model": "kubejs:item/plate_round_1782"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1783
+      },
+      "model": "kubejs:item/plate_round_1783"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1784
+      },
+      "model": "kubejs:item/plate_round_1784"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1787
+      },
+      "model": "kubejs:item/plate_round_1787"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1788
+      },
+      "model": "kubejs:item/plate_round_1788"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1789
+      },
+      "model": "kubejs:item/plate_round_1789"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1790
+      },
+      "model": "kubejs:item/plate_round_1790"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1791
+      },
+      "model": "kubejs:item/plate_round_1791"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1792
+      },
+      "model": "kubejs:item/plate_round_1792"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1811
+      },
+      "model": "kubejs:item/plate_round_1811"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1812
+      },
+      "model": "kubejs:item/plate_round_1812"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1813
+      },
+      "model": "kubejs:item/plate_round_1813"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1814
+      },
+      "model": "kubejs:item/plate_round_1814"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1815
+      },
+      "model": "kubejs:item/plate_round_1815"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1816
+      },
+      "model": "kubejs:item/plate_round_1816"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1819
+      },
+      "model": "kubejs:item/plate_round_1819"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1820
+      },
+      "model": "kubejs:item/plate_round_1820"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1821
+      },
+      "model": "kubejs:item/plate_round_1821"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1822
+      },
+      "model": "kubejs:item/plate_round_1822"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1823
+      },
+      "model": "kubejs:item/plate_round_1823"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1824
+      },
+      "model": "kubejs:item/plate_round_1824"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1827
+      },
+      "model": "kubejs:item/plate_round_1827"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1828
+      },
+      "model": "kubejs:item/plate_round_1828"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1829
+      },
+      "model": "kubejs:item/plate_round_1829"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1830
+      },
+      "model": "kubejs:item/plate_round_1830"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1831
+      },
+      "model": "kubejs:item/plate_round_1831"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1832
+      },
+      "model": "kubejs:item/plate_round_1832"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1835
+      },
+      "model": "kubejs:item/plate_round_1835"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1836
+      },
+      "model": "kubejs:item/plate_round_1836"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1837
+      },
+      "model": "kubejs:item/plate_round_1837"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1838
+      },
+      "model": "kubejs:item/plate_round_1838"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1839
+      },
+      "model": "kubejs:item/plate_round_1839"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1840
+      },
+      "model": "kubejs:item/plate_round_1840"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1843
+      },
+      "model": "kubejs:item/plate_round_1843"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1844
+      },
+      "model": "kubejs:item/plate_round_1844"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1845
+      },
+      "model": "kubejs:item/plate_round_1845"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1846
+      },
+      "model": "kubejs:item/plate_round_1846"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1847
+      },
+      "model": "kubejs:item/plate_round_1847"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1848
+      },
+      "model": "kubejs:item/plate_round_1848"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1851
+      },
+      "model": "kubejs:item/plate_round_1851"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1852
+      },
+      "model": "kubejs:item/plate_round_1852"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1853
+      },
+      "model": "kubejs:item/plate_round_1853"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1854
+      },
+      "model": "kubejs:item/plate_round_1854"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1855
+      },
+      "model": "kubejs:item/plate_round_1855"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1856
+      },
+      "model": "kubejs:item/plate_round_1856"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1875
+      },
+      "model": "kubejs:item/plate_round_1875"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1876
+      },
+      "model": "kubejs:item/plate_round_1876"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1877
+      },
+      "model": "kubejs:item/plate_round_1877"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1878
+      },
+      "model": "kubejs:item/plate_round_1878"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1879
+      },
+      "model": "kubejs:item/plate_round_1879"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1880
+      },
+      "model": "kubejs:item/plate_round_1880"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1883
+      },
+      "model": "kubejs:item/plate_round_1883"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1884
+      },
+      "model": "kubejs:item/plate_round_1884"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1885
+      },
+      "model": "kubejs:item/plate_round_1885"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1886
+      },
+      "model": "kubejs:item/plate_round_1886"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1887
+      },
+      "model": "kubejs:item/plate_round_1887"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1888
+      },
+      "model": "kubejs:item/plate_round_1888"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1891
+      },
+      "model": "kubejs:item/plate_round_1891"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1892
+      },
+      "model": "kubejs:item/plate_round_1892"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1893
+      },
+      "model": "kubejs:item/plate_round_1893"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1894
+      },
+      "model": "kubejs:item/plate_round_1894"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1895
+      },
+      "model": "kubejs:item/plate_round_1895"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1896
+      },
+      "model": "kubejs:item/plate_round_1896"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1899
+      },
+      "model": "kubejs:item/plate_round_1899"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1900
+      },
+      "model": "kubejs:item/plate_round_1900"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1901
+      },
+      "model": "kubejs:item/plate_round_1901"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1902
+      },
+      "model": "kubejs:item/plate_round_1902"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1903
+      },
+      "model": "kubejs:item/plate_round_1903"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1904
+      },
+      "model": "kubejs:item/plate_round_1904"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1907
+      },
+      "model": "kubejs:item/plate_round_1907"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1908
+      },
+      "model": "kubejs:item/plate_round_1908"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1909
+      },
+      "model": "kubejs:item/plate_round_1909"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1910
+      },
+      "model": "kubejs:item/plate_round_1910"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1911
+      },
+      "model": "kubejs:item/plate_round_1911"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1912
+      },
+      "model": "kubejs:item/plate_round_1912"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1915
+      },
+      "model": "kubejs:item/plate_round_1915"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1916
+      },
+      "model": "kubejs:item/plate_round_1916"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1917
+      },
+      "model": "kubejs:item/plate_round_1917"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1918
+      },
+      "model": "kubejs:item/plate_round_1918"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1919
+      },
+      "model": "kubejs:item/plate_round_1919"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1920
+      },
+      "model": "kubejs:item/plate_round_1920"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1939
+      },
+      "model": "kubejs:item/plate_round_1939"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1940
+      },
+      "model": "kubejs:item/plate_round_1940"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1941
+      },
+      "model": "kubejs:item/plate_round_1941"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1942
+      },
+      "model": "kubejs:item/plate_round_1942"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1943
+      },
+      "model": "kubejs:item/plate_round_1943"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1944
+      },
+      "model": "kubejs:item/plate_round_1944"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1947
+      },
+      "model": "kubejs:item/plate_round_1947"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1948
+      },
+      "model": "kubejs:item/plate_round_1948"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1949
+      },
+      "model": "kubejs:item/plate_round_1949"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1950
+      },
+      "model": "kubejs:item/plate_round_1950"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1951
+      },
+      "model": "kubejs:item/plate_round_1951"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1952
+      },
+      "model": "kubejs:item/plate_round_1952"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1955
+      },
+      "model": "kubejs:item/plate_round_1955"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1956
+      },
+      "model": "kubejs:item/plate_round_1956"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1957
+      },
+      "model": "kubejs:item/plate_round_1957"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1958
+      },
+      "model": "kubejs:item/plate_round_1958"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1959
+      },
+      "model": "kubejs:item/plate_round_1959"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1960
+      },
+      "model": "kubejs:item/plate_round_1960"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1963
+      },
+      "model": "kubejs:item/plate_round_1963"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1964
+      },
+      "model": "kubejs:item/plate_round_1964"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1965
+      },
+      "model": "kubejs:item/plate_round_1965"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1966
+      },
+      "model": "kubejs:item/plate_round_1966"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1967
+      },
+      "model": "kubejs:item/plate_round_1967"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1968
+      },
+      "model": "kubejs:item/plate_round_1968"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1971
+      },
+      "model": "kubejs:item/plate_round_1971"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1972
+      },
+      "model": "kubejs:item/plate_round_1972"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1973
+      },
+      "model": "kubejs:item/plate_round_1973"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1974
+      },
+      "model": "kubejs:item/plate_round_1974"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1975
+      },
+      "model": "kubejs:item/plate_round_1975"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1976
+      },
+      "model": "kubejs:item/plate_round_1976"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1979
+      },
+      "model": "kubejs:item/plate_round_1979"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1980
+      },
+      "model": "kubejs:item/plate_round_1980"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1981
+      },
+      "model": "kubejs:item/plate_round_1981"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1982
+      },
+      "model": "kubejs:item/plate_round_1982"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1983
+      },
+      "model": "kubejs:item/plate_round_1983"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1984
+      },
+      "model": "kubejs:item/plate_round_1984"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2003
+      },
+      "model": "kubejs:item/plate_round_2003"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2004
+      },
+      "model": "kubejs:item/plate_round_2004"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2005
+      },
+      "model": "kubejs:item/plate_round_2005"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2006
+      },
+      "model": "kubejs:item/plate_round_2006"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2007
+      },
+      "model": "kubejs:item/plate_round_2007"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2008
+      },
+      "model": "kubejs:item/plate_round_2008"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2011
+      },
+      "model": "kubejs:item/plate_round_2011"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2012
+      },
+      "model": "kubejs:item/plate_round_2012"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2013
+      },
+      "model": "kubejs:item/plate_round_2013"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2014
+      },
+      "model": "kubejs:item/plate_round_2014"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2015
+      },
+      "model": "kubejs:item/plate_round_2015"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2016
+      },
+      "model": "kubejs:item/plate_round_2016"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2019
+      },
+      "model": "kubejs:item/plate_round_2019"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2020
+      },
+      "model": "kubejs:item/plate_round_2020"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2021
+      },
+      "model": "kubejs:item/plate_round_2021"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2022
+      },
+      "model": "kubejs:item/plate_round_2022"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2023
+      },
+      "model": "kubejs:item/plate_round_2023"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2024
+      },
+      "model": "kubejs:item/plate_round_2024"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2027
+      },
+      "model": "kubejs:item/plate_round_2027"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2028
+      },
+      "model": "kubejs:item/plate_round_2028"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2029
+      },
+      "model": "kubejs:item/plate_round_2029"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2030
+      },
+      "model": "kubejs:item/plate_round_2030"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2031
+      },
+      "model": "kubejs:item/plate_round_2031"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2032
+      },
+      "model": "kubejs:item/plate_round_2032"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2035
+      },
+      "model": "kubejs:item/plate_round_2035"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2036
+      },
+      "model": "kubejs:item/plate_round_2036"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2037
+      },
+      "model": "kubejs:item/plate_round_2037"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2038
+      },
+      "model": "kubejs:item/plate_round_2038"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2039
+      },
+      "model": "kubejs:item/plate_round_2039"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2040
+      },
+      "model": "kubejs:item/plate_round_2040"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2043
+      },
+      "model": "kubejs:item/plate_round_2043"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2044
+      },
+      "model": "kubejs:item/plate_round_2044"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2045
+      },
+      "model": "kubejs:item/plate_round_2045"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2046
+      },
+      "model": "kubejs:item/plate_round_2046"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2047
+      },
+      "model": "kubejs:item/plate_round_2047"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2048
+      },
+      "model": "kubejs:item/plate_round_2048"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2059
+      },
+      "model": "kubejs:item/plate_round_2059"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2060
+      },
+      "model": "kubejs:item/plate_round_2060"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2061
+      },
+      "model": "kubejs:item/plate_round_2061"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2062
+      },
+      "model": "kubejs:item/plate_round_2062"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2063
+      },
+      "model": "kubejs:item/plate_round_2063"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2064
+      },
+      "model": "kubejs:item/plate_round_2064"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2067
+      },
+      "model": "kubejs:item/plate_round_2067"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2068
+      },
+      "model": "kubejs:item/plate_round_2068"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2069
+      },
+      "model": "kubejs:item/plate_round_2069"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2070
+      },
+      "model": "kubejs:item/plate_round_2070"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2071
+      },
+      "model": "kubejs:item/plate_round_2071"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2072
+      },
+      "model": "kubejs:item/plate_round_2072"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2075
+      },
+      "model": "kubejs:item/plate_round_2075"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2076
+      },
+      "model": "kubejs:item/plate_round_2076"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2077
+      },
+      "model": "kubejs:item/plate_round_2077"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2078
+      },
+      "model": "kubejs:item/plate_round_2078"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2079
+      },
+      "model": "kubejs:item/plate_round_2079"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2080
+      },
+      "model": "kubejs:item/plate_round_2080"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2083
+      },
+      "model": "kubejs:item/plate_round_2083"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2084
+      },
+      "model": "kubejs:item/plate_round_2084"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2085
+      },
+      "model": "kubejs:item/plate_round_2085"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2086
+      },
+      "model": "kubejs:item/plate_round_2086"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2087
+      },
+      "model": "kubejs:item/plate_round_2087"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2088
+      },
+      "model": "kubejs:item/plate_round_2088"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2091
+      },
+      "model": "kubejs:item/plate_round_2091"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2092
+      },
+      "model": "kubejs:item/plate_round_2092"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2093
+      },
+      "model": "kubejs:item/plate_round_2093"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2094
+      },
+      "model": "kubejs:item/plate_round_2094"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2095
+      },
+      "model": "kubejs:item/plate_round_2095"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2096
+      },
+      "model": "kubejs:item/plate_round_2096"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2099
+      },
+      "model": "kubejs:item/plate_round_2099"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2100
+      },
+      "model": "kubejs:item/plate_round_2100"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2101
+      },
+      "model": "kubejs:item/plate_round_2101"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2102
+      },
+      "model": "kubejs:item/plate_round_2102"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2103
+      },
+      "model": "kubejs:item/plate_round_2103"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2104
+      },
+      "model": "kubejs:item/plate_round_2104"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2107
+      },
+      "model": "kubejs:item/plate_round_2107"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2108
+      },
+      "model": "kubejs:item/plate_round_2108"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2109
+      },
+      "model": "kubejs:item/plate_round_2109"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2110
+      },
+      "model": "kubejs:item/plate_round_2110"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2111
+      },
+      "model": "kubejs:item/plate_round_2111"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2112
+      },
+      "model": "kubejs:item/plate_round_2112"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2131
+      },
+      "model": "kubejs:item/plate_round_2131"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2132
+      },
+      "model": "kubejs:item/plate_round_2132"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2133
+      },
+      "model": "kubejs:item/plate_round_2133"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2134
+      },
+      "model": "kubejs:item/plate_round_2134"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2135
+      },
+      "model": "kubejs:item/plate_round_2135"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2136
+      },
+      "model": "kubejs:item/plate_round_2136"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2139
+      },
+      "model": "kubejs:item/plate_round_2139"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2140
+      },
+      "model": "kubejs:item/plate_round_2140"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2141
+      },
+      "model": "kubejs:item/plate_round_2141"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2142
+      },
+      "model": "kubejs:item/plate_round_2142"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2143
+      },
+      "model": "kubejs:item/plate_round_2143"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2144
+      },
+      "model": "kubejs:item/plate_round_2144"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2147
+      },
+      "model": "kubejs:item/plate_round_2147"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2148
+      },
+      "model": "kubejs:item/plate_round_2148"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2149
+      },
+      "model": "kubejs:item/plate_round_2149"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2150
+      },
+      "model": "kubejs:item/plate_round_2150"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2151
+      },
+      "model": "kubejs:item/plate_round_2151"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2152
+      },
+      "model": "kubejs:item/plate_round_2152"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2155
+      },
+      "model": "kubejs:item/plate_round_2155"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2156
+      },
+      "model": "kubejs:item/plate_round_2156"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2157
+      },
+      "model": "kubejs:item/plate_round_2157"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2158
+      },
+      "model": "kubejs:item/plate_round_2158"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2159
+      },
+      "model": "kubejs:item/plate_round_2159"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2160
+      },
+      "model": "kubejs:item/plate_round_2160"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2163
+      },
+      "model": "kubejs:item/plate_round_2163"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2164
+      },
+      "model": "kubejs:item/plate_round_2164"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2165
+      },
+      "model": "kubejs:item/plate_round_2165"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2166
+      },
+      "model": "kubejs:item/plate_round_2166"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2167
+      },
+      "model": "kubejs:item/plate_round_2167"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2168
+      },
+      "model": "kubejs:item/plate_round_2168"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2171
+      },
+      "model": "kubejs:item/plate_round_2171"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2172
+      },
+      "model": "kubejs:item/plate_round_2172"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2173
+      },
+      "model": "kubejs:item/plate_round_2173"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2174
+      },
+      "model": "kubejs:item/plate_round_2174"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2175
+      },
+      "model": "kubejs:item/plate_round_2175"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2176
+      },
+      "model": "kubejs:item/plate_round_2176"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2195
+      },
+      "model": "kubejs:item/plate_round_2195"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2196
+      },
+      "model": "kubejs:item/plate_round_2196"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2197
+      },
+      "model": "kubejs:item/plate_round_2197"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2198
+      },
+      "model": "kubejs:item/plate_round_2198"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2199
+      },
+      "model": "kubejs:item/plate_round_2199"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2200
+      },
+      "model": "kubejs:item/plate_round_2200"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2203
+      },
+      "model": "kubejs:item/plate_round_2203"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2204
+      },
+      "model": "kubejs:item/plate_round_2204"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2205
+      },
+      "model": "kubejs:item/plate_round_2205"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2206
+      },
+      "model": "kubejs:item/plate_round_2206"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2207
+      },
+      "model": "kubejs:item/plate_round_2207"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2208
+      },
+      "model": "kubejs:item/plate_round_2208"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2211
+      },
+      "model": "kubejs:item/plate_round_2211"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2212
+      },
+      "model": "kubejs:item/plate_round_2212"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2213
+      },
+      "model": "kubejs:item/plate_round_2213"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2214
+      },
+      "model": "kubejs:item/plate_round_2214"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2215
+      },
+      "model": "kubejs:item/plate_round_2215"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2216
+      },
+      "model": "kubejs:item/plate_round_2216"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2219
+      },
+      "model": "kubejs:item/plate_round_2219"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2220
+      },
+      "model": "kubejs:item/plate_round_2220"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2221
+      },
+      "model": "kubejs:item/plate_round_2221"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2222
+      },
+      "model": "kubejs:item/plate_round_2222"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2223
+      },
+      "model": "kubejs:item/plate_round_2223"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2224
+      },
+      "model": "kubejs:item/plate_round_2224"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2227
+      },
+      "model": "kubejs:item/plate_round_2227"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2228
+      },
+      "model": "kubejs:item/plate_round_2228"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2229
+      },
+      "model": "kubejs:item/plate_round_2229"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2230
+      },
+      "model": "kubejs:item/plate_round_2230"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2231
+      },
+      "model": "kubejs:item/plate_round_2231"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2232
+      },
+      "model": "kubejs:item/plate_round_2232"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2235
+      },
+      "model": "kubejs:item/plate_round_2235"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2236
+      },
+      "model": "kubejs:item/plate_round_2236"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2237
+      },
+      "model": "kubejs:item/plate_round_2237"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2238
+      },
+      "model": "kubejs:item/plate_round_2238"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2239
+      },
+      "model": "kubejs:item/plate_round_2239"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2240
+      },
+      "model": "kubejs:item/plate_round_2240"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2259
+      },
+      "model": "kubejs:item/plate_round_2259"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2260
+      },
+      "model": "kubejs:item/plate_round_2260"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2261
+      },
+      "model": "kubejs:item/plate_round_2261"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2262
+      },
+      "model": "kubejs:item/plate_round_2262"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2263
+      },
+      "model": "kubejs:item/plate_round_2263"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2264
+      },
+      "model": "kubejs:item/plate_round_2264"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2267
+      },
+      "model": "kubejs:item/plate_round_2267"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2268
+      },
+      "model": "kubejs:item/plate_round_2268"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2269
+      },
+      "model": "kubejs:item/plate_round_2269"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2270
+      },
+      "model": "kubejs:item/plate_round_2270"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2271
+      },
+      "model": "kubejs:item/plate_round_2271"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2272
+      },
+      "model": "kubejs:item/plate_round_2272"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2275
+      },
+      "model": "kubejs:item/plate_round_2275"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2276
+      },
+      "model": "kubejs:item/plate_round_2276"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2277
+      },
+      "model": "kubejs:item/plate_round_2277"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2278
+      },
+      "model": "kubejs:item/plate_round_2278"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2279
+      },
+      "model": "kubejs:item/plate_round_2279"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2280
+      },
+      "model": "kubejs:item/plate_round_2280"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2283
+      },
+      "model": "kubejs:item/plate_round_2283"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2284
+      },
+      "model": "kubejs:item/plate_round_2284"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2285
+      },
+      "model": "kubejs:item/plate_round_2285"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2286
+      },
+      "model": "kubejs:item/plate_round_2286"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2287
+      },
+      "model": "kubejs:item/plate_round_2287"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2288
+      },
+      "model": "kubejs:item/plate_round_2288"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2291
+      },
+      "model": "kubejs:item/plate_round_2291"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2292
+      },
+      "model": "kubejs:item/plate_round_2292"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2293
+      },
+      "model": "kubejs:item/plate_round_2293"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2294
+      },
+      "model": "kubejs:item/plate_round_2294"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2295
+      },
+      "model": "kubejs:item/plate_round_2295"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2296
+      },
+      "model": "kubejs:item/plate_round_2296"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2299
+      },
+      "model": "kubejs:item/plate_round_2299"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2300
+      },
+      "model": "kubejs:item/plate_round_2300"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2301
+      },
+      "model": "kubejs:item/plate_round_2301"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2302
+      },
+      "model": "kubejs:item/plate_round_2302"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2303
+      },
+      "model": "kubejs:item/plate_round_2303"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2304
+      },
+      "model": "kubejs:item/plate_round_2304"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2323
+      },
+      "model": "kubejs:item/plate_round_2323"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2324
+      },
+      "model": "kubejs:item/plate_round_2324"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2325
+      },
+      "model": "kubejs:item/plate_round_2325"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2326
+      },
+      "model": "kubejs:item/plate_round_2326"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2327
+      },
+      "model": "kubejs:item/plate_round_2327"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2328
+      },
+      "model": "kubejs:item/plate_round_2328"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2331
+      },
+      "model": "kubejs:item/plate_round_2331"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2332
+      },
+      "model": "kubejs:item/plate_round_2332"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2333
+      },
+      "model": "kubejs:item/plate_round_2333"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2334
+      },
+      "model": "kubejs:item/plate_round_2334"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2335
+      },
+      "model": "kubejs:item/plate_round_2335"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2336
+      },
+      "model": "kubejs:item/plate_round_2336"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2339
+      },
+      "model": "kubejs:item/plate_round_2339"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2340
+      },
+      "model": "kubejs:item/plate_round_2340"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2341
+      },
+      "model": "kubejs:item/plate_round_2341"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2342
+      },
+      "model": "kubejs:item/plate_round_2342"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2343
+      },
+      "model": "kubejs:item/plate_round_2343"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2344
+      },
+      "model": "kubejs:item/plate_round_2344"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2347
+      },
+      "model": "kubejs:item/plate_round_2347"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2348
+      },
+      "model": "kubejs:item/plate_round_2348"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2349
+      },
+      "model": "kubejs:item/plate_round_2349"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2350
+      },
+      "model": "kubejs:item/plate_round_2350"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2351
+      },
+      "model": "kubejs:item/plate_round_2351"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2352
+      },
+      "model": "kubejs:item/plate_round_2352"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2355
+      },
+      "model": "kubejs:item/plate_round_2355"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2356
+      },
+      "model": "kubejs:item/plate_round_2356"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2357
+      },
+      "model": "kubejs:item/plate_round_2357"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2358
+      },
+      "model": "kubejs:item/plate_round_2358"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2359
+      },
+      "model": "kubejs:item/plate_round_2359"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2360
+      },
+      "model": "kubejs:item/plate_round_2360"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2363
+      },
+      "model": "kubejs:item/plate_round_2363"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2364
+      },
+      "model": "kubejs:item/plate_round_2364"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2365
+      },
+      "model": "kubejs:item/plate_round_2365"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2366
+      },
+      "model": "kubejs:item/plate_round_2366"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2367
+      },
+      "model": "kubejs:item/plate_round_2367"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2368
+      },
+      "model": "kubejs:item/plate_round_2368"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2387
+      },
+      "model": "kubejs:item/plate_round_2387"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2388
+      },
+      "model": "kubejs:item/plate_round_2388"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2389
+      },
+      "model": "kubejs:item/plate_round_2389"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2390
+      },
+      "model": "kubejs:item/plate_round_2390"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2391
+      },
+      "model": "kubejs:item/plate_round_2391"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2392
+      },
+      "model": "kubejs:item/plate_round_2392"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2395
+      },
+      "model": "kubejs:item/plate_round_2395"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2396
+      },
+      "model": "kubejs:item/plate_round_2396"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2397
+      },
+      "model": "kubejs:item/plate_round_2397"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2398
+      },
+      "model": "kubejs:item/plate_round_2398"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2399
+      },
+      "model": "kubejs:item/plate_round_2399"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2400
+      },
+      "model": "kubejs:item/plate_round_2400"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2403
+      },
+      "model": "kubejs:item/plate_round_2403"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2404
+      },
+      "model": "kubejs:item/plate_round_2404"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2405
+      },
+      "model": "kubejs:item/plate_round_2405"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2406
+      },
+      "model": "kubejs:item/plate_round_2406"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2407
+      },
+      "model": "kubejs:item/plate_round_2407"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2408
+      },
+      "model": "kubejs:item/plate_round_2408"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2411
+      },
+      "model": "kubejs:item/plate_round_2411"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2412
+      },
+      "model": "kubejs:item/plate_round_2412"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2413
+      },
+      "model": "kubejs:item/plate_round_2413"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2414
+      },
+      "model": "kubejs:item/plate_round_2414"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2415
+      },
+      "model": "kubejs:item/plate_round_2415"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2416
+      },
+      "model": "kubejs:item/plate_round_2416"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2419
+      },
+      "model": "kubejs:item/plate_round_2419"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2420
+      },
+      "model": "kubejs:item/plate_round_2420"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2421
+      },
+      "model": "kubejs:item/plate_round_2421"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2422
+      },
+      "model": "kubejs:item/plate_round_2422"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2423
+      },
+      "model": "kubejs:item/plate_round_2423"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2424
+      },
+      "model": "kubejs:item/plate_round_2424"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2427
+      },
+      "model": "kubejs:item/plate_round_2427"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2428
+      },
+      "model": "kubejs:item/plate_round_2428"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2429
+      },
+      "model": "kubejs:item/plate_round_2429"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2430
+      },
+      "model": "kubejs:item/plate_round_2430"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2431
+      },
+      "model": "kubejs:item/plate_round_2431"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2432
+      },
+      "model": "kubejs:item/plate_round_2432"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2451
+      },
+      "model": "kubejs:item/plate_round_2451"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2452
+      },
+      "model": "kubejs:item/plate_round_2452"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2453
+      },
+      "model": "kubejs:item/plate_round_2453"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2454
+      },
+      "model": "kubejs:item/plate_round_2454"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2455
+      },
+      "model": "kubejs:item/plate_round_2455"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2456
+      },
+      "model": "kubejs:item/plate_round_2456"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2459
+      },
+      "model": "kubejs:item/plate_round_2459"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2460
+      },
+      "model": "kubejs:item/plate_round_2460"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2461
+      },
+      "model": "kubejs:item/plate_round_2461"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2462
+      },
+      "model": "kubejs:item/plate_round_2462"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2463
+      },
+      "model": "kubejs:item/plate_round_2463"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2464
+      },
+      "model": "kubejs:item/plate_round_2464"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2467
+      },
+      "model": "kubejs:item/plate_round_2467"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2468
+      },
+      "model": "kubejs:item/plate_round_2468"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2469
+      },
+      "model": "kubejs:item/plate_round_2469"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2470
+      },
+      "model": "kubejs:item/plate_round_2470"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2471
+      },
+      "model": "kubejs:item/plate_round_2471"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2472
+      },
+      "model": "kubejs:item/plate_round_2472"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2475
+      },
+      "model": "kubejs:item/plate_round_2475"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2476
+      },
+      "model": "kubejs:item/plate_round_2476"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2477
+      },
+      "model": "kubejs:item/plate_round_2477"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2478
+      },
+      "model": "kubejs:item/plate_round_2478"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2479
+      },
+      "model": "kubejs:item/plate_round_2479"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2480
+      },
+      "model": "kubejs:item/plate_round_2480"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2483
+      },
+      "model": "kubejs:item/plate_round_2483"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2484
+      },
+      "model": "kubejs:item/plate_round_2484"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2485
+      },
+      "model": "kubejs:item/plate_round_2485"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2486
+      },
+      "model": "kubejs:item/plate_round_2486"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2487
+      },
+      "model": "kubejs:item/plate_round_2487"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2488
+      },
+      "model": "kubejs:item/plate_round_2488"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2491
+      },
+      "model": "kubejs:item/plate_round_2491"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2492
+      },
+      "model": "kubejs:item/plate_round_2492"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2493
+      },
+      "model": "kubejs:item/plate_round_2493"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2494
+      },
+      "model": "kubejs:item/plate_round_2494"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2495
+      },
+      "model": "kubejs:item/plate_round_2495"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2496
+      },
+      "model": "kubejs:item/plate_round_2496"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2515
+      },
+      "model": "kubejs:item/plate_round_2515"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2516
+      },
+      "model": "kubejs:item/plate_round_2516"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2517
+      },
+      "model": "kubejs:item/plate_round_2517"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2518
+      },
+      "model": "kubejs:item/plate_round_2518"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2519
+      },
+      "model": "kubejs:item/plate_round_2519"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2520
+      },
+      "model": "kubejs:item/plate_round_2520"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2523
+      },
+      "model": "kubejs:item/plate_round_2523"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2524
+      },
+      "model": "kubejs:item/plate_round_2524"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2525
+      },
+      "model": "kubejs:item/plate_round_2525"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2526
+      },
+      "model": "kubejs:item/plate_round_2526"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2527
+      },
+      "model": "kubejs:item/plate_round_2527"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2528
+      },
+      "model": "kubejs:item/plate_round_2528"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2531
+      },
+      "model": "kubejs:item/plate_round_2531"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2532
+      },
+      "model": "kubejs:item/plate_round_2532"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2533
+      },
+      "model": "kubejs:item/plate_round_2533"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2534
+      },
+      "model": "kubejs:item/plate_round_2534"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2535
+      },
+      "model": "kubejs:item/plate_round_2535"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2536
+      },
+      "model": "kubejs:item/plate_round_2536"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2539
+      },
+      "model": "kubejs:item/plate_round_2539"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2540
+      },
+      "model": "kubejs:item/plate_round_2540"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2541
+      },
+      "model": "kubejs:item/plate_round_2541"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2542
+      },
+      "model": "kubejs:item/plate_round_2542"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2543
+      },
+      "model": "kubejs:item/plate_round_2543"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2544
+      },
+      "model": "kubejs:item/plate_round_2544"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2547
+      },
+      "model": "kubejs:item/plate_round_2547"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2548
+      },
+      "model": "kubejs:item/plate_round_2548"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2549
+      },
+      "model": "kubejs:item/plate_round_2549"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2550
+      },
+      "model": "kubejs:item/plate_round_2550"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2551
+      },
+      "model": "kubejs:item/plate_round_2551"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2552
+      },
+      "model": "kubejs:item/plate_round_2552"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2555
+      },
+      "model": "kubejs:item/plate_round_2555"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2556
+      },
+      "model": "kubejs:item/plate_round_2556"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2557
+      },
+      "model": "kubejs:item/plate_round_2557"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2558
+      },
+      "model": "kubejs:item/plate_round_2558"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2559
+      },
+      "model": "kubejs:item/plate_round_2559"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2560
+      },
+      "model": "kubejs:item/plate_round_2560"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2570
+      },
+      "model": "kubejs:item/plate_round_2570"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2571
+      },
+      "model": "kubejs:item/plate_round_2571"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2572
+      },
+      "model": "kubejs:item/plate_round_2572"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2573
+      },
+      "model": "kubejs:item/plate_round_2573"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2574
+      },
+      "model": "kubejs:item/plate_round_2574"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2575
+      },
+      "model": "kubejs:item/plate_round_2575"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2576
+      },
+      "model": "kubejs:item/plate_round_2576"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2579
+      },
+      "model": "kubejs:item/plate_round_2579"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2580
+      },
+      "model": "kubejs:item/plate_round_2580"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2581
+      },
+      "model": "kubejs:item/plate_round_2581"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2582
+      },
+      "model": "kubejs:item/plate_round_2582"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2583
+      },
+      "model": "kubejs:item/plate_round_2583"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2584
+      },
+      "model": "kubejs:item/plate_round_2584"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2587
+      },
+      "model": "kubejs:item/plate_round_2587"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2588
+      },
+      "model": "kubejs:item/plate_round_2588"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2589
+      },
+      "model": "kubejs:item/plate_round_2589"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2590
+      },
+      "model": "kubejs:item/plate_round_2590"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2591
+      },
+      "model": "kubejs:item/plate_round_2591"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2592
+      },
+      "model": "kubejs:item/plate_round_2592"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2595
+      },
+      "model": "kubejs:item/plate_round_2595"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2596
+      },
+      "model": "kubejs:item/plate_round_2596"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2597
+      },
+      "model": "kubejs:item/plate_round_2597"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2598
+      },
+      "model": "kubejs:item/plate_round_2598"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2599
+      },
+      "model": "kubejs:item/plate_round_2599"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2600
+      },
+      "model": "kubejs:item/plate_round_2600"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2603
+      },
+      "model": "kubejs:item/plate_round_2603"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2604
+      },
+      "model": "kubejs:item/plate_round_2604"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2605
+      },
+      "model": "kubejs:item/plate_round_2605"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2606
+      },
+      "model": "kubejs:item/plate_round_2606"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2607
+      },
+      "model": "kubejs:item/plate_round_2607"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2608
+      },
+      "model": "kubejs:item/plate_round_2608"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2611
+      },
+      "model": "kubejs:item/plate_round_2611"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2612
+      },
+      "model": "kubejs:item/plate_round_2612"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2613
+      },
+      "model": "kubejs:item/plate_round_2613"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2614
+      },
+      "model": "kubejs:item/plate_round_2614"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2615
+      },
+      "model": "kubejs:item/plate_round_2615"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2616
+      },
+      "model": "kubejs:item/plate_round_2616"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2619
+      },
+      "model": "kubejs:item/plate_round_2619"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2620
+      },
+      "model": "kubejs:item/plate_round_2620"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2621
+      },
+      "model": "kubejs:item/plate_round_2621"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2622
+      },
+      "model": "kubejs:item/plate_round_2622"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2623
+      },
+      "model": "kubejs:item/plate_round_2623"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2624
+      },
+      "model": "kubejs:item/plate_round_2624"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2643
+      },
+      "model": "kubejs:item/plate_round_2643"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2644
+      },
+      "model": "kubejs:item/plate_round_2644"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2645
+      },
+      "model": "kubejs:item/plate_round_2645"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2646
+      },
+      "model": "kubejs:item/plate_round_2646"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2647
+      },
+      "model": "kubejs:item/plate_round_2647"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2648
+      },
+      "model": "kubejs:item/plate_round_2648"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2651
+      },
+      "model": "kubejs:item/plate_round_2651"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2652
+      },
+      "model": "kubejs:item/plate_round_2652"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2653
+      },
+      "model": "kubejs:item/plate_round_2653"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2654
+      },
+      "model": "kubejs:item/plate_round_2654"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2655
+      },
+      "model": "kubejs:item/plate_round_2655"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2656
+      },
+      "model": "kubejs:item/plate_round_2656"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2659
+      },
+      "model": "kubejs:item/plate_round_2659"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2660
+      },
+      "model": "kubejs:item/plate_round_2660"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2661
+      },
+      "model": "kubejs:item/plate_round_2661"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2662
+      },
+      "model": "kubejs:item/plate_round_2662"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2663
+      },
+      "model": "kubejs:item/plate_round_2663"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2664
+      },
+      "model": "kubejs:item/plate_round_2664"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2667
+      },
+      "model": "kubejs:item/plate_round_2667"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2668
+      },
+      "model": "kubejs:item/plate_round_2668"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2669
+      },
+      "model": "kubejs:item/plate_round_2669"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2670
+      },
+      "model": "kubejs:item/plate_round_2670"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2671
+      },
+      "model": "kubejs:item/plate_round_2671"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2672
+      },
+      "model": "kubejs:item/plate_round_2672"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2675
+      },
+      "model": "kubejs:item/plate_round_2675"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2676
+      },
+      "model": "kubejs:item/plate_round_2676"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2677
+      },
+      "model": "kubejs:item/plate_round_2677"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2678
+      },
+      "model": "kubejs:item/plate_round_2678"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2679
+      },
+      "model": "kubejs:item/plate_round_2679"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2680
+      },
+      "model": "kubejs:item/plate_round_2680"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2683
+      },
+      "model": "kubejs:item/plate_round_2683"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2684
+      },
+      "model": "kubejs:item/plate_round_2684"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2685
+      },
+      "model": "kubejs:item/plate_round_2685"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2686
+      },
+      "model": "kubejs:item/plate_round_2686"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2687
+      },
+      "model": "kubejs:item/plate_round_2687"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2688
+      },
+      "model": "kubejs:item/plate_round_2688"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2707
+      },
+      "model": "kubejs:item/plate_round_2707"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2708
+      },
+      "model": "kubejs:item/plate_round_2708"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2709
+      },
+      "model": "kubejs:item/plate_round_2709"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2710
+      },
+      "model": "kubejs:item/plate_round_2710"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2711
+      },
+      "model": "kubejs:item/plate_round_2711"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2712
+      },
+      "model": "kubejs:item/plate_round_2712"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2715
+      },
+      "model": "kubejs:item/plate_round_2715"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2716
+      },
+      "model": "kubejs:item/plate_round_2716"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2717
+      },
+      "model": "kubejs:item/plate_round_2717"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2718
+      },
+      "model": "kubejs:item/plate_round_2718"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2719
+      },
+      "model": "kubejs:item/plate_round_2719"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2720
+      },
+      "model": "kubejs:item/plate_round_2720"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2723
+      },
+      "model": "kubejs:item/plate_round_2723"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2724
+      },
+      "model": "kubejs:item/plate_round_2724"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2725
+      },
+      "model": "kubejs:item/plate_round_2725"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2726
+      },
+      "model": "kubejs:item/plate_round_2726"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2727
+      },
+      "model": "kubejs:item/plate_round_2727"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2728
+      },
+      "model": "kubejs:item/plate_round_2728"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2731
+      },
+      "model": "kubejs:item/plate_round_2731"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2732
+      },
+      "model": "kubejs:item/plate_round_2732"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2733
+      },
+      "model": "kubejs:item/plate_round_2733"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2734
+      },
+      "model": "kubejs:item/plate_round_2734"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2735
+      },
+      "model": "kubejs:item/plate_round_2735"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2736
+      },
+      "model": "kubejs:item/plate_round_2736"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2739
+      },
+      "model": "kubejs:item/plate_round_2739"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2740
+      },
+      "model": "kubejs:item/plate_round_2740"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2741
+      },
+      "model": "kubejs:item/plate_round_2741"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2742
+      },
+      "model": "kubejs:item/plate_round_2742"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2743
+      },
+      "model": "kubejs:item/plate_round_2743"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2744
+      },
+      "model": "kubejs:item/plate_round_2744"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2747
+      },
+      "model": "kubejs:item/plate_round_2747"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2748
+      },
+      "model": "kubejs:item/plate_round_2748"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2749
+      },
+      "model": "kubejs:item/plate_round_2749"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2750
+      },
+      "model": "kubejs:item/plate_round_2750"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2751
+      },
+      "model": "kubejs:item/plate_round_2751"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2752
+      },
+      "model": "kubejs:item/plate_round_2752"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2771
+      },
+      "model": "kubejs:item/plate_round_2771"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2772
+      },
+      "model": "kubejs:item/plate_round_2772"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2773
+      },
+      "model": "kubejs:item/plate_round_2773"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2774
+      },
+      "model": "kubejs:item/plate_round_2774"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2775
+      },
+      "model": "kubejs:item/plate_round_2775"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2776
+      },
+      "model": "kubejs:item/plate_round_2776"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2779
+      },
+      "model": "kubejs:item/plate_round_2779"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2780
+      },
+      "model": "kubejs:item/plate_round_2780"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2781
+      },
+      "model": "kubejs:item/plate_round_2781"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2782
+      },
+      "model": "kubejs:item/plate_round_2782"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2783
+      },
+      "model": "kubejs:item/plate_round_2783"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2784
+      },
+      "model": "kubejs:item/plate_round_2784"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2787
+      },
+      "model": "kubejs:item/plate_round_2787"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2788
+      },
+      "model": "kubejs:item/plate_round_2788"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2789
+      },
+      "model": "kubejs:item/plate_round_2789"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2790
+      },
+      "model": "kubejs:item/plate_round_2790"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2791
+      },
+      "model": "kubejs:item/plate_round_2791"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2792
+      },
+      "model": "kubejs:item/plate_round_2792"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2795
+      },
+      "model": "kubejs:item/plate_round_2795"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2796
+      },
+      "model": "kubejs:item/plate_round_2796"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2797
+      },
+      "model": "kubejs:item/plate_round_2797"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2798
+      },
+      "model": "kubejs:item/plate_round_2798"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2799
+      },
+      "model": "kubejs:item/plate_round_2799"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2800
+      },
+      "model": "kubejs:item/plate_round_2800"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2803
+      },
+      "model": "kubejs:item/plate_round_2803"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2804
+      },
+      "model": "kubejs:item/plate_round_2804"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2805
+      },
+      "model": "kubejs:item/plate_round_2805"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2806
+      },
+      "model": "kubejs:item/plate_round_2806"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2807
+      },
+      "model": "kubejs:item/plate_round_2807"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2808
+      },
+      "model": "kubejs:item/plate_round_2808"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2811
+      },
+      "model": "kubejs:item/plate_round_2811"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2812
+      },
+      "model": "kubejs:item/plate_round_2812"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2813
+      },
+      "model": "kubejs:item/plate_round_2813"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2814
+      },
+      "model": "kubejs:item/plate_round_2814"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2815
+      },
+      "model": "kubejs:item/plate_round_2815"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2816
+      },
+      "model": "kubejs:item/plate_round_2816"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2835
+      },
+      "model": "kubejs:item/plate_round_2835"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2836
+      },
+      "model": "kubejs:item/plate_round_2836"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2837
+      },
+      "model": "kubejs:item/plate_round_2837"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2838
+      },
+      "model": "kubejs:item/plate_round_2838"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2839
+      },
+      "model": "kubejs:item/plate_round_2839"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2840
+      },
+      "model": "kubejs:item/plate_round_2840"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2843
+      },
+      "model": "kubejs:item/plate_round_2843"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2844
+      },
+      "model": "kubejs:item/plate_round_2844"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2845
+      },
+      "model": "kubejs:item/plate_round_2845"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2846
+      },
+      "model": "kubejs:item/plate_round_2846"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2847
+      },
+      "model": "kubejs:item/plate_round_2847"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2848
+      },
+      "model": "kubejs:item/plate_round_2848"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2851
+      },
+      "model": "kubejs:item/plate_round_2851"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2852
+      },
+      "model": "kubejs:item/plate_round_2852"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2853
+      },
+      "model": "kubejs:item/plate_round_2853"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2854
+      },
+      "model": "kubejs:item/plate_round_2854"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2855
+      },
+      "model": "kubejs:item/plate_round_2855"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2856
+      },
+      "model": "kubejs:item/plate_round_2856"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2859
+      },
+      "model": "kubejs:item/plate_round_2859"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2860
+      },
+      "model": "kubejs:item/plate_round_2860"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2861
+      },
+      "model": "kubejs:item/plate_round_2861"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2862
+      },
+      "model": "kubejs:item/plate_round_2862"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2863
+      },
+      "model": "kubejs:item/plate_round_2863"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2864
+      },
+      "model": "kubejs:item/plate_round_2864"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2867
+      },
+      "model": "kubejs:item/plate_round_2867"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2868
+      },
+      "model": "kubejs:item/plate_round_2868"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2869
+      },
+      "model": "kubejs:item/plate_round_2869"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2870
+      },
+      "model": "kubejs:item/plate_round_2870"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2871
+      },
+      "model": "kubejs:item/plate_round_2871"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2872
+      },
+      "model": "kubejs:item/plate_round_2872"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2875
+      },
+      "model": "kubejs:item/plate_round_2875"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2876
+      },
+      "model": "kubejs:item/plate_round_2876"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2877
+      },
+      "model": "kubejs:item/plate_round_2877"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2878
+      },
+      "model": "kubejs:item/plate_round_2878"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2879
+      },
+      "model": "kubejs:item/plate_round_2879"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2880
+      },
+      "model": "kubejs:item/plate_round_2880"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2899
+      },
+      "model": "kubejs:item/plate_round_2899"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2900
+      },
+      "model": "kubejs:item/plate_round_2900"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2901
+      },
+      "model": "kubejs:item/plate_round_2901"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2902
+      },
+      "model": "kubejs:item/plate_round_2902"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2903
+      },
+      "model": "kubejs:item/plate_round_2903"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2904
+      },
+      "model": "kubejs:item/plate_round_2904"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2907
+      },
+      "model": "kubejs:item/plate_round_2907"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2908
+      },
+      "model": "kubejs:item/plate_round_2908"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2909
+      },
+      "model": "kubejs:item/plate_round_2909"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2910
+      },
+      "model": "kubejs:item/plate_round_2910"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2911
+      },
+      "model": "kubejs:item/plate_round_2911"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2912
+      },
+      "model": "kubejs:item/plate_round_2912"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2915
+      },
+      "model": "kubejs:item/plate_round_2915"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2916
+      },
+      "model": "kubejs:item/plate_round_2916"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2917
+      },
+      "model": "kubejs:item/plate_round_2917"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2918
+      },
+      "model": "kubejs:item/plate_round_2918"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2919
+      },
+      "model": "kubejs:item/plate_round_2919"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2920
+      },
+      "model": "kubejs:item/plate_round_2920"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2923
+      },
+      "model": "kubejs:item/plate_round_2923"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2924
+      },
+      "model": "kubejs:item/plate_round_2924"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2925
+      },
+      "model": "kubejs:item/plate_round_2925"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2926
+      },
+      "model": "kubejs:item/plate_round_2926"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2927
+      },
+      "model": "kubejs:item/plate_round_2927"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2928
+      },
+      "model": "kubejs:item/plate_round_2928"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2931
+      },
+      "model": "kubejs:item/plate_round_2931"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2932
+      },
+      "model": "kubejs:item/plate_round_2932"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2933
+      },
+      "model": "kubejs:item/plate_round_2933"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2934
+      },
+      "model": "kubejs:item/plate_round_2934"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2935
+      },
+      "model": "kubejs:item/plate_round_2935"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2936
+      },
+      "model": "kubejs:item/plate_round_2936"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2939
+      },
+      "model": "kubejs:item/plate_round_2939"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2940
+      },
+      "model": "kubejs:item/plate_round_2940"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2941
+      },
+      "model": "kubejs:item/plate_round_2941"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2942
+      },
+      "model": "kubejs:item/plate_round_2942"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2943
+      },
+      "model": "kubejs:item/plate_round_2943"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2944
+      },
+      "model": "kubejs:item/plate_round_2944"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2963
+      },
+      "model": "kubejs:item/plate_round_2963"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2964
+      },
+      "model": "kubejs:item/plate_round_2964"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2965
+      },
+      "model": "kubejs:item/plate_round_2965"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2966
+      },
+      "model": "kubejs:item/plate_round_2966"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2967
+      },
+      "model": "kubejs:item/plate_round_2967"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2968
+      },
+      "model": "kubejs:item/plate_round_2968"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2971
+      },
+      "model": "kubejs:item/plate_round_2971"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2972
+      },
+      "model": "kubejs:item/plate_round_2972"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2973
+      },
+      "model": "kubejs:item/plate_round_2973"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2974
+      },
+      "model": "kubejs:item/plate_round_2974"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2975
+      },
+      "model": "kubejs:item/plate_round_2975"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2976
+      },
+      "model": "kubejs:item/plate_round_2976"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2979
+      },
+      "model": "kubejs:item/plate_round_2979"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2980
+      },
+      "model": "kubejs:item/plate_round_2980"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2981
+      },
+      "model": "kubejs:item/plate_round_2981"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2982
+      },
+      "model": "kubejs:item/plate_round_2982"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2983
+      },
+      "model": "kubejs:item/plate_round_2983"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2984
+      },
+      "model": "kubejs:item/plate_round_2984"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2987
+      },
+      "model": "kubejs:item/plate_round_2987"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2988
+      },
+      "model": "kubejs:item/plate_round_2988"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2989
+      },
+      "model": "kubejs:item/plate_round_2989"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2990
+      },
+      "model": "kubejs:item/plate_round_2990"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2991
+      },
+      "model": "kubejs:item/plate_round_2991"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2992
+      },
+      "model": "kubejs:item/plate_round_2992"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2995
+      },
+      "model": "kubejs:item/plate_round_2995"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2996
+      },
+      "model": "kubejs:item/plate_round_2996"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2997
+      },
+      "model": "kubejs:item/plate_round_2997"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2998
+      },
+      "model": "kubejs:item/plate_round_2998"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2999
+      },
+      "model": "kubejs:item/plate_round_2999"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3000
+      },
+      "model": "kubejs:item/plate_round_3000"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3003
+      },
+      "model": "kubejs:item/plate_round_3003"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3004
+      },
+      "model": "kubejs:item/plate_round_3004"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3005
+      },
+      "model": "kubejs:item/plate_round_3005"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3006
+      },
+      "model": "kubejs:item/plate_round_3006"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3007
+      },
+      "model": "kubejs:item/plate_round_3007"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3008
+      },
+      "model": "kubejs:item/plate_round_3008"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3027
+      },
+      "model": "kubejs:item/plate_round_3027"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3028
+      },
+      "model": "kubejs:item/plate_round_3028"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3029
+      },
+      "model": "kubejs:item/plate_round_3029"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3030
+      },
+      "model": "kubejs:item/plate_round_3030"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3031
+      },
+      "model": "kubejs:item/plate_round_3031"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3032
+      },
+      "model": "kubejs:item/plate_round_3032"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3035
+      },
+      "model": "kubejs:item/plate_round_3035"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3036
+      },
+      "model": "kubejs:item/plate_round_3036"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3037
+      },
+      "model": "kubejs:item/plate_round_3037"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3038
+      },
+      "model": "kubejs:item/plate_round_3038"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3039
+      },
+      "model": "kubejs:item/plate_round_3039"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3040
+      },
+      "model": "kubejs:item/plate_round_3040"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3043
+      },
+      "model": "kubejs:item/plate_round_3043"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3044
+      },
+      "model": "kubejs:item/plate_round_3044"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3045
+      },
+      "model": "kubejs:item/plate_round_3045"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3046
+      },
+      "model": "kubejs:item/plate_round_3046"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3047
+      },
+      "model": "kubejs:item/plate_round_3047"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3048
+      },
+      "model": "kubejs:item/plate_round_3048"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3051
+      },
+      "model": "kubejs:item/plate_round_3051"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3052
+      },
+      "model": "kubejs:item/plate_round_3052"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3053
+      },
+      "model": "kubejs:item/plate_round_3053"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3054
+      },
+      "model": "kubejs:item/plate_round_3054"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3055
+      },
+      "model": "kubejs:item/plate_round_3055"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3056
+      },
+      "model": "kubejs:item/plate_round_3056"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3059
+      },
+      "model": "kubejs:item/plate_round_3059"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3060
+      },
+      "model": "kubejs:item/plate_round_3060"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3061
+      },
+      "model": "kubejs:item/plate_round_3061"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3062
+      },
+      "model": "kubejs:item/plate_round_3062"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3063
+      },
+      "model": "kubejs:item/plate_round_3063"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3064
+      },
+      "model": "kubejs:item/plate_round_3064"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3067
+      },
+      "model": "kubejs:item/plate_round_3067"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3068
+      },
+      "model": "kubejs:item/plate_round_3068"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3069
+      },
+      "model": "kubejs:item/plate_round_3069"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3070
+      },
+      "model": "kubejs:item/plate_round_3070"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3071
+      },
+      "model": "kubejs:item/plate_round_3071"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3072
+      },
+      "model": "kubejs:item/plate_round_3072"
+    }
+  ]
+}
