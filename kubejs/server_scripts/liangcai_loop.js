@@ -819,7 +819,8 @@ ServerEvents.recipes(event => {
   event.shapeless('kubejs:wooden_bucket_stack', ['4x kubejs:wooden_bucket'])
   event.shaped('kubejs:serving_spatula', [' I', 'S '], { I: 'minecraft:iron_ingot', S: 'minecraft:stick' })
   event.shapeless('kubejs:bowl', ['minecraft:clay_ball'])
-  event.shaped('kubejs:empty_tray_steel', ['I I', 'III'], { I: 'minecraft:iron_ingot' })
+  event.shaped('kubejs:empty_tray_steel', ['I I', 'INI'],
+    { I: 'minecraft:iron_ingot', N: 'minecraft:iron_nugget' })  // 中央ナゲットで矿车と差別化 (2026-12-27)
   event.shaped('kubejs:empty_tray_ceramic', ['C C', 'CCC'], { C: 'minecraft:clay_ball' })
   event.shaped('kubejs:warming_counter', ['III', 'I I'], { I: 'minecraft:iron_ingot' })
   event.shaped('kubejs:rice_warmer', ['III', 'IWI', 'III'], { I: 'minecraft:iron_ingot', W: 'minecraft:wheat' })
@@ -925,7 +926,7 @@ ServerEvents.recipes(event => {
       O: 'minecraft:gray_wool', I: 'minecraft:iron_ingot' })
   event.shaped('kubejs:bus_stop_sign', ['GGG', ' I ', ' I '],
     { G: 'minecraft:green_concrete', I: 'minecraft:iron_ingot' })
-  event.shaped('kubejs:stone_bollard', ['SS', 'SS'], { S: 'minecraft:stone' })
+  event.shaped('kubejs:stone_bollard', ['S S', 'SSS'], { S: 'minecraft:stone' })  // 2x2石は石砖と競合するため (2026-12-27)
   event.shaped('kubejs:fire_hydrant', [' R ', 'RIR', ' I '],
     { R: 'minecraft:red_concrete', I: 'minecraft:iron_ingot' })
   event.shaped('kubejs:sausage_grill', ['GGG', 'IRI', 'III'],
