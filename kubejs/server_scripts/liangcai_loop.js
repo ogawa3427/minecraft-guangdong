@@ -439,9 +439,13 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
   if (hand !== 'main_hand') return
   const cooked = findHeld(player, item => !!COOKED_SOURCES[item.id])
   if (cooked) {
-    // 炒鍋・湯鍋の盛り付け容器（carrier）は空のステンレス盆なので、
-    // 調理した料理はそのまま湯煎台に浮かべられる。青花皿にしたい時だけ
-    // 空の青花皿を持って右クリックする（既存MOD料理を碗から移す場合も同じ）。
+    // 炒鍋・湯鍋の盛り付け容器（carrier）はステンレス盆・青花皿のどちらでもよい
+    // （タグ kubejs:liangcai_tray_carrier。2026-12-27、青花皿で取れなかった不具合の修正。
+    // 既存接続の番茄炒蛋等は本体レシピのcarrierが碗で盆では取れなかったため、
+    // 盆carrierのレシピを自前で足した）。
+    // どちらの器で取ったかは料理アイテムに残らないため、湯煎台に置く時に選ぶ:
+    // 空トレイを持っていればその器（消費）、持っていなければ通常クリックで
+    // ステンレス盆、スニーク＋クリックで青花皿。回収すると置いた器が戻る。
     // Rhinoではブロック内constの再宣言エラーになるためletを使う（実機確認 2026-12-23）
     let tray = findHeld(player, item => !!TRAY_KINDS[item.id])
     let dish = COOKED_SOURCES[cooked.item.id]
@@ -451,7 +455,8 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
       const loc = event.hitResult && event.hitResult.location
       if (loc) slot = Math.max(-1, Math.min(1, Math.floor((loc.x - block.x) * 3) - 1))
     } catch (e) {}
-    let trayKind = tray ? TRAY_KINDS[tray.item.id] : TRAY_KINDS['kubejs:empty_tray_steel']
+    let trayKind = tray ? TRAY_KINDS[tray.item.id]
+      : TRAY_KINDS[player.isCrouching() ? 'kubejs:empty_tray_ceramic' : 'kubejs:empty_tray_steel']
     let x = block.x + 0.5 + slot * 0.34
     let y = block.y + trayKind.floatY  // 湯面（10.8/16）に浮かぶ高さ（底が少し沈む）
     let z = block.z + 0.5
@@ -968,7 +973,11 @@ ServerEvents.recipes(event => {
   // 登録はKubeJSのevent.customで、jar内の既存レシピJSONと同形式
   // （type: kaleidoscope_cookery:pot / stockpot）。スキーマ経由の引数順が
   // 実機未確認のため、確実なJSON形式を使う。盛り付け容器（carrier）は
-  // 空のステンレス盆で、炒鍋から直接トレイへ盛って湯煎台へ浮かべる。
+  // ステンレス盆・青花皿どちらでもよいタグ（kubejs:liangcai_tray_carrier。
+  // 2026-12-27隔離テストで、carrier違いの重複レシピは持った器で選ばれず
+  // 先勝ちになること、タグcarrierなら両方で取れることを実測）。
+  // 炒鍋から直接トレイへ盛って湯煎台へ浮かべる。器の種類は湯煎台に
+  // 置く時に選ぶ（通常=ステンレス盆、スニーク=青花皿、空トレイ持ちはその器）。
   // 材料量は既存炒鍋レシピ並み（合計6個前後）で、調理1回＝4人前。
   // 油は炒鍋の手順（油を入れてから材料）で別途必要。供給源は下のタグ追加で
   // 豆油瓶（大豆＋ガラス瓶＋濾過布）も使えるようにした（豚の油脂・石臼の種油も従来通り）。
@@ -1033,7 +1042,7 @@ ServerEvents.recipes(event => {
   Object.keys(potRecipes).forEach(id => {
     event.custom({
       type: 'kaleidoscope_cookery:pot',
-      carrier: { item: 'kubejs:empty_tray_steel' },
+      carrier: { tag: 'kubejs:liangcai_tray_carrier' },
       ingredients: expandIngredients(potRecipes[id]),
       result: { item: 'kubejs:cooked_' + id },
       stir_fry_count: 3,
@@ -1043,12 +1052,48 @@ ServerEvents.recipes(event => {
   Object.keys(stockpotRecipes).forEach(id => {
     event.custom({
       type: 'kaleidoscope_cookery:stockpot',
-      carrier: { item: 'kubejs:empty_tray_steel' },
+      carrier: { tag: 'kubejs:liangcai_tray_carrier' },
       soup_base: 'minecraft:water',
       ingredients: expandIngredients(stockpotRecipes[id]),
       result: { item: 'kubejs:cooked_' + id },
       time: 300
     }).id('kubejs:liangcai_stockpot_' + id)
+  })
+  // 既存接続5品の盆carrier版（2026-12-27不具合修正）。
+  // Kaleidoscope本体の炒鍋レシピはcarrierが碗（minecraft:bowl）で、
+  // ステンレス盆でも青花皿でも炒鍋から取れなかった（本人が番茄炒蛋で遭遇）。
+  // 材料はjar内レシピJSONの実読そのまま、結果は自前のcooked_*（トレイ4人前）。
+  // 本体レシピよりこちらが優先されることを隔離テストで実測済み。
+  // 碗で取りたい場合は本体のflex_potレシピ（少量版）が従来通り使える。
+  const nativePotRecipes = {
+    fanqie_chaodan: [{ tag: 'forge:eggs' }, { tag: 'forge:eggs' }, { tag: 'forge:eggs' },
+                     { tag: 'forge:crops/tomato' }, { tag: 'forge:crops/tomato' },
+                     { tag: 'forge:crops/tomato' }],
+    qingjiao_rousi: [{ item: 'kaleidoscope_cookery:green_chili' },
+                     { item: 'kaleidoscope_cookery:green_chili' },
+                     { item: 'kaleidoscope_cookery:green_chili' },
+                     { tag: 'forge:raw_pork' }, { tag: 'forge:raw_pork' },
+                     { tag: 'forge:raw_pork' }],
+    yuxiang_rousi: [{ tag: 'forge:mushrooms' }, { tag: 'forge:mushrooms' },
+                    { tag: 'forge:raw_pork' }, { tag: 'forge:raw_pork' },
+                    { tag: 'forge:crops/chilipepper' }, { tag: 'forge:crops/chilipepper' }],
+    disanxian: [{ item: 'minecraft:potato' }, { item: 'minecraft:potato' },
+                { item: 'kaleidoscope_cookery:green_chili' },
+                { item: 'kaleidoscope_cookery:green_chili' },
+                { tag: 'forge:crops/eggplant' }, { tag: 'forge:crops/eggplant' }],
+    huiguo_rou: [{ tag: 'forge:cooked_pork' }, { tag: 'forge:cooked_pork' },
+                 { tag: 'forge:cooked_pork' },
+                 { tag: 'forge:crops/chilipepper' }, { tag: 'forge:crops/chilipepper' }]
+  }
+  Object.keys(nativePotRecipes).forEach(id => {
+    event.custom({
+      type: 'kaleidoscope_cookery:pot',
+      carrier: { tag: 'kubejs:liangcai_tray_carrier' },
+      ingredients: nativePotRecipes[id],
+      result: { item: 'kubejs:cooked_' + id },
+      stir_fry_count: 3,
+      time: 200
+    }).id('kubejs:liangcai_pot_' + id)
   })
   // 烧鸭: 焚き火焼き200tick（鴨が無いので鶏で代用。下味の工程は次段階）
   event.custom({
@@ -1120,4 +1165,8 @@ ServerEvents.recipes(event => {
 // 入るか（瓶が返るか含め）は隔離テストで要確認。
 ServerEvents.tags('item', event => {
   event.add('kaleidoscope_cookery:oil', 'tofucraft:bottle_soyoil')
+  // 炒鍋・湯鍋の盛り付け容器: ステンレス盆・青花皿どちらでも取れる
+  event.add('kubejs:liangcai_tray_carrier', 'kubejs:empty_tray_steel')
+  event.add('kubejs:liangcai_tray_carrier', 'kubejs:empty_tray_ceramic')
 })
+
