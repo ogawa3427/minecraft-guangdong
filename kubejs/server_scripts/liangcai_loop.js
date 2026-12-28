@@ -46,10 +46,14 @@ const LONGJIANG_PRICE = 15  // 特別メニュー看板価格（2菜11+肉6=17�
 const SERVINGS_PER_COOK = 4   // 調理1回（料理アイテム1個）＝4人前
 const MAX_SERVINGS = 8        // トレイ満杯（2回ぶん）
 // 空トレイ2種: ステンレスの四角い盆 / 青花の楕円浅皿。器の種類はエンティティに保持し、
-// 回収すると同じ器が戻る。floatY は湯面（0.675）に対して底が少し沈む浮上高さ。
+// 回収すると同じ器が戻る。floatY は item_display エンティティのY（ブロック基準）。
+// item_display はモデル中心（0.5,0.5,0.5）を原点に描くため、モデルの底（y=0）は
+// エンティティY - 0.5*scale(0.95) ≒ -0.475 に来る。底を湯面（0.675）より少し下
+// （0.625）に浮かべるには floatY ≒ 1.10 が要る。旧値0.52では底が0.045まで沈み、
+// トレイ全体が湯煎台の中に埋まっていた（2026-12-28 本人報告で発覚）。
 const TRAY_KINDS = {
-  'kubejs:empty_tray_steel':   { kind: 'steel',   name: 'ステンレス盆', floatY: 0.52 },
-  'kubejs:empty_tray_ceramic': { kind: 'ceramic', name: '青花皿',       floatY: 0.50 }
+  'kubejs:empty_tray_steel':   { kind: 'steel',   name: 'ステンレス盆', floatY: 1.10 },
+  'kubejs:empty_tray_ceramic': { kind: 'ceramic', name: '青花皿',       floatY: 1.08 }
 }
 const TRAY_KIND_BY_ID = { steel: TRAY_KINDS['kubejs:empty_tray_steel'],
                           ceramic: TRAY_KINDS['kubejs:empty_tray_ceramic'] }
@@ -330,9 +334,11 @@ function setTrayData(entity, dish, servings, kind) {
   } catch (e) { pd.LiangcaiDish = dish; pd.LiangcaiServings = String(servings); pd.LiangcaiTrayKind = k }
 }
 function visualLevel(servings) {
+  // 調理1回=4人前が「満杯の見た目」。旧閾値では置いた直後（4人前）が
+  // レベル2で、もう2人前食われたように見えた（2026-12-28 本人報告）。
   if (servings <= 0) return 0
-  if (servings <= 2) return 1
-  if (servings <= 5) return 2
+  if (servings <= 1) return 1
+  if (servings <= 3) return 2
   return 3
 }
 function visualItemId(kind, dish, servings) {
@@ -359,14 +365,16 @@ function updateTrayVisual(stand) {
 }
 function spawnTray(level, x, y, z, dish, servings, kind) {
   const stand = level.createEntity('minecraft:armor_stand')
-  stand.setPosition(x, y - 0.45, z)
+  // y は item_display のY。クリック判定のアーマースタンド（小）は
+  // 湯煎台の上面付近に判定が来るよう1ブロック下に置く。
+  stand.setPosition(x, y - 1.0, z)
   try {
     stand.mergeNbt({ Invisible: 1, Small: 1, NoGravity: 1, Invulnerable: 1, CustomNameVisible: 0 })
   } catch (e) {}
   setTrayData(stand, dish, servings, kind)
   stand.spawn()
   const display = level.createEntity('minecraft:item_display')
-  display.setPosition(x, y + 0.1, z)
+  display.setPosition(x, y, z)
   try {
     display.mergeNbt({
       item: { id: visualItemId(kind, dish, servings), Count: 1 },
@@ -381,6 +389,45 @@ function spawnTray(level, x, y, z, dish, servings, kind) {
   TRAY_DISPLAYS[entityKey(stand)] = display
   updateTrayVisual(stand)
   return stand
+}
+// 旧版で湯煎台の中に埋まったトレイ（表示Yが低すぎる）を、クリック時に
+// 直下の湯煎台へ合わせて浮かせ直す。再起動で対応表が消えた表示も、
+// 近くの item_display を探して拾い直す（見つからなければ見た目だけ旧位置）。
+function repairTrayHeight(player, stand) {
+  try {
+    const pos = entityPos(stand)
+    if (!pos) return
+    const bx = Math.floor(pos.x), bz = Math.floor(pos.z)
+    let counterY = null
+    for (let dy = 1; dy >= -2; dy--) {
+      const b = player.level.getBlock(bx, Math.floor(pos.y) + dy, bz)
+      if (b && b.id === 'kubejs:warming_counter') { counterY = Math.floor(pos.y) + dy; break }
+    }
+    if (counterY === null) return
+    const kind = trayData(stand).kind
+    const displayY = counterY + TRAY_KIND_BY_ID[kind].floatY
+    if (Math.abs(pos.y - (displayY - 1.0)) > 0.01) stand.setPosition(pos.x, displayY - 1.0, pos.z)
+    let display = TRAY_DISPLAYS[entityKey(stand)]
+    if (!display) {
+      try {
+        const near = player.level.getEntitiesWithin
+          ? player.level.getEntitiesWithin(stand, 2) : null
+        if (near) {
+          const list = []
+          if (Array.isArray(near)) near.forEach(e => list.push(e))
+          else if (near.size && near.get) for (let i = 0; i < near.size(); i++) list.push(near.get(i))
+          else if (near.forEach) near.forEach(e => list.push(e))
+          display = list.filter(e => e && e.type === 'minecraft:item_display')[0] || null
+          if (display) TRAY_DISPLAYS[entityKey(stand)] = display
+        }
+      } catch (e) {}
+    }
+    if (display) {
+      const dp = entityPos(display)
+      if (!dp || Math.abs(dp.y - displayY) > 0.01) display.setPosition(pos.x, displayY, pos.z)
+      updateTrayVisual(stand)
+    }
+  } catch (e) { /* 修復は best effort。本編を止めない */ }
 }
 function removeTray(stand) {
   const display = TRAY_DISPLAYS[entityKey(stand)]
@@ -479,6 +526,7 @@ ItemEvents.entityInteracted(event => {
   const data = trayData(target)
   if (!data.dish) return
   if (hand !== 'main_hand') return
+  repairTrayHeight(player, target)
 
   // 補充: 調理結果を持って右クリック（空なら別の菜にも入れ替え可）
   const cooked = findHeld(player, item => !!COOKED_SOURCES[item.id])
