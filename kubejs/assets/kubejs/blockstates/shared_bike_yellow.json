@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/shared_bike_yellow"
+    },
+    "facing=east": {
+      "model": "kubejs:block/shared_bike_yellow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/shared_bike_yellow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/shared_bike_yellow",
+      "y": 270
     }
   }
 }

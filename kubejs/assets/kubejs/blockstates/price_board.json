@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/price_board"
+    },
+    "facing=east": {
+      "model": "kubejs:block/price_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/price_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/price_board",
+      "y": 270
     }
   }
 }

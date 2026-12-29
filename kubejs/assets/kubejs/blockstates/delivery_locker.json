@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/delivery_locker"
+    },
+    "facing=east": {
+      "model": "kubejs:block/delivery_locker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/delivery_locker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/delivery_locker",
+      "y": 270
     }
   }
 }

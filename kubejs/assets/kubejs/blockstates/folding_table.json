@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/folding_table"
+    },
+    "facing=east": {
+      "model": "kubejs:block/folding_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/folding_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/folding_table",
+      "y": 270
     }
   }
 }

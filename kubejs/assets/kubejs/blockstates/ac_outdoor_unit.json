@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/ac_outdoor_unit"
+    },
+    "facing=east": {
+      "model": "kubejs:block/ac_outdoor_unit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/ac_outdoor_unit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/ac_outdoor_unit",
+      "y": 270
     }
   }
 }

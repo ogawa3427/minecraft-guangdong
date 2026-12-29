@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/mixue_sign"
+    },
+    "facing=east": {
+      "model": "kubejs:block/mixue_sign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/mixue_sign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/mixue_sign",
+      "y": 270
     }
   }
 }

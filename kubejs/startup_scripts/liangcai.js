@@ -8,7 +8,10 @@ StartupEvents.registry('block', event => {
   event.create('plate_stack_square').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5)
   event.create('plate_stack_round').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5)
   event.create('wooden_bucket_stack').soundType('wood').hardness(0.6).box(2, 0, 2, 14, 12, 14)
-  event.create('rice_warmer').soundType('metal').hardness(1.2).box(2, 0, 2, 14, 13, 14)
+  // 正面/長軸のあるプロップはcardinal型（HORIZONTAL_FACING）で置く人の向きに
+  // 合わせる（2026-12-29 本人「他のプロップも向き直して」。保温售饭台と同じ方式、
+  // モデル正面は既存の見た目=facing=northが基準。既存設置物はそのまま残る）
+  event.create('rice_warmer', 'cardinal').soundType('metal').hardness(1.2).box(2, 0, 2, 14, 13, 14)
     .tagBlock('minecraft:mineable/pickaxe')
   // 保温カウンターは湯煎台: 下に湯を張り（水面 y=10.8/16、半透明）、
   // トレイエンティティが湯に浮かぶ。湯気は server 側 tick で出す。
@@ -19,7 +22,7 @@ StartupEvents.registry('block', event => {
     .tagBlock('minecraft:mineable/pickaxe').renderType('translucent')
   event.create('soup_pot').soundType('metal').hardness(1.2).box(1.5, 0, 1.5, 14.5, 13.6, 14.5)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('price_board').soundType('wood').hardness(0.5).box(1, 2, 7.4, 15, 14, 8.6)
+  event.create('price_board', 'cardinal').soundType('wood').hardness(0.5).box(1, 2, 7.4, 15, 14, 8.6)
   // 卓上飾り（2026-12-22 本人「あとは卓上飾りかな 辣椒酱とか」）
   // 実物の快餐店の卓上/小料台: 辣椒酱の瓶・醋瓶・酱油瓶・蒜蓉の小鉢・
   // 牙签筒・纸巾盒・筷子筒・不锈钢の調味料トレイ。王老吉は赤缶の凉茶。
@@ -28,38 +31,38 @@ StartupEvents.registry('block', event => {
   event.create('soy_sauce_bottle').soundType('glass').hardness(0.3).box(5, 0, 5, 11, 11, 11)
   event.create('garlic_bowl').soundType('stone').hardness(0.3).box(3.5, 0, 3.5, 12.5, 4.5, 12.5)
   event.create('toothpick_holder').soundType('bamboo').hardness(0.3).box(5, 0, 5, 11, 7, 11)
-  event.create('tissue_box').soundType('wood').hardness(0.4).box(1.5, 0, 4, 14.5, 6, 12)
+  event.create('tissue_box', 'cardinal').soundType('wood').hardness(0.4).box(1.5, 0, 4, 14.5, 6, 12)
   event.create('chopstick_holder').soundType('metal').hardness(0.4).box(4.5, 0, 4.5, 11.5, 10, 11.5)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('condiment_tray').soundType('metal').hardness(0.4).box(1, 0, 3, 15, 3.5, 13)
+  event.create('condiment_tray', 'cardinal').soundType('metal').hardness(0.4).box(1, 0, 3, 15, 3.5, 13)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('wanglaoji_case').soundType('wood').hardness(0.6).box(1, 0, 2, 15, 8, 14)
-  event.create('drink_fridge').soundType('metal').hardness(1.0).box(1, 0, 2, 15, 16, 14)
+  event.create('wanglaoji_case', 'cardinal').soundType('wood').hardness(0.6).box(1, 0, 2, 15, 8, 14)
+  event.create('drink_fridge', 'cardinal').soundType('metal').hardness(1.0).box(1, 0, 2, 15, 16, 14)
     .tagBlock('minecraft:mineable/pickaxe').renderType('translucent')
   // 蜜雪冰城風の店構え（2026-12-23 本人「蜜雪冰城」）。白＋赤の配色で示唆し、
   // ロゴや雪王の絵は描き写さない。看板は白地に赤帯、カウンターは白い箱に赤い前帯
-  event.create('mixue_sign').soundType('wood').hardness(0.5).box(1, 3, 7.2, 15, 14, 8.8)
-  event.create('mixue_counter').soundType('wood').hardness(0.8).box(0, 0, 2, 16, 12, 14)
+  event.create('mixue_sign', 'cardinal').soundType('wood').hardness(0.5).box(1, 3, 7.2, 15, 14, 8.8)
+  event.create('mixue_counter', 'cardinal').soundType('wood').hardness(0.8).box(0, 0, 2, 16, 12, 14)
   // ハオい景観プロップ（2026-12-23 本人「そういうハオいものをたくさんいれたい」）
   // 大排档・街角・屋台・生活・祭りの定番。粗め・1部品1箱。ブランドロゴは描かない
-  event.create('folding_table').soundType('wood').hardness(0.6).box(0, 0, 1, 16, 12, 15)
+  event.create('folding_table', 'cardinal').soundType('wood').hardness(0.6).box(0, 0, 1, 16, 12, 15)
   event.create('sun_umbrella').soundType('wood').hardness(0.5).box(0, 0, 0, 16, 16, 16)
-  event.create('ac_outdoor_unit').soundType('metal').hardness(0.8).box(1, 0, 3, 15, 13, 13)
+  event.create('ac_outdoor_unit', 'cardinal').soundType('metal').hardness(0.8).box(1, 0, 3, 15, 13, 13)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('shared_bike_yellow').soundType('metal').hardness(0.6).box(0, 0, 6, 16, 13, 10)
+  event.create('shared_bike_yellow', 'cardinal').soundType('metal').hardness(0.6).box(0, 0, 6, 16, 13, 10)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('shared_bike_blue').soundType('metal').hardness(0.6).box(0, 0, 6, 16, 13, 10)
+  event.create('shared_bike_blue', 'cardinal').soundType('metal').hardness(0.6).box(0, 0, 6, 16, 13, 10)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('delivery_locker').soundType('metal').hardness(1.0).box(0, 0, 2, 16, 16, 14)
+  event.create('delivery_locker', 'cardinal').soundType('metal').hardness(1.0).box(0, 0, 2, 16, 16, 14)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('trash_sorting_bins').soundType('metal').hardness(0.6).box(0, 0, 3, 16, 11, 13)
+  event.create('trash_sorting_bins', 'cardinal').soundType('metal').hardness(0.6).box(0, 0, 3, 16, 11, 13)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('bus_stop_sign').soundType('metal').hardness(0.6).box(3, 0, 7, 13, 16, 9)
+  event.create('bus_stop_sign', 'cardinal').soundType('metal').hardness(0.6).box(3, 0, 7, 13, 16, 9)
     .tagBlock('minecraft:mineable/pickaxe')
   event.create('stone_bollard').soundType('stone').hardness(1.2).box(4, 0, 4, 12, 10, 12)
   event.create('fire_hydrant').soundType('metal').hardness(0.8).box(5, 0, 5, 11, 11, 11)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('sausage_grill').soundType('metal').hardness(0.8).box(1, 0, 2, 15, 12, 14)
+  event.create('sausage_grill', 'cardinal').soundType('metal').hardness(0.8).box(1, 0, 2, 15, 12, 14)
     .tagBlock('minecraft:mineable/pickaxe')
   event.create('tea_egg_pot').soundType('metal').hardness(0.8).box(2, 0, 2, 14, 11, 14)
     .tagBlock('minecraft:mineable/pickaxe')
@@ -69,7 +72,7 @@ StartupEvents.registry('block', event => {
   event.create('red_plastic_basin').soundType('bamboo').hardness(0.4).box(1, 0, 1, 15, 6, 15)
   event.create('thermos_flask').soundType('metal').hardness(0.5).box(5, 0, 5, 11, 13, 11)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('couplet_pair').soundType('wood').hardness(0.4).box(0, 0, 7, 16, 16, 9)
+  event.create('couplet_pair', 'cardinal').soundType('wood').hardness(0.4).box(0, 0, 7, 16, 16, 9)
 })
 
 StartupEvents.registry('item', event => {

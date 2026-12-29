@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/trash_sorting_bins"
+    },
+    "facing=east": {
+      "model": "kubejs:block/trash_sorting_bins",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/trash_sorting_bins",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/trash_sorting_bins",
+      "y": 270
     }
   }
 }

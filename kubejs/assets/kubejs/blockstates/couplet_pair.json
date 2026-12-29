@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/couplet_pair"
+    },
+    "facing=east": {
+      "model": "kubejs:block/couplet_pair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/couplet_pair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/couplet_pair",
+      "y": 270
     }
   }
 }
