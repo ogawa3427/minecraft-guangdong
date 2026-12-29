@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "kubejs:block/warming_counter"
+    },
+    "facing=east": {
+      "model": "kubejs:block/warming_counter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/warming_counter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/warming_counter",
+      "y": 270
     }
   }
 }

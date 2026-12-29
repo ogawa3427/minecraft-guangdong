@@ -12,7 +12,10 @@ StartupEvents.registry('block', event => {
     .tagBlock('minecraft:mineable/pickaxe')
   // 保温カウンターは湯煎台: 下に湯を張り（水面 y=10.8/16、半透明）、
   // トレイエンティティが湯に浮かぶ。湯気は server 側 tick で出す。
-  event.create('warming_counter').soundType('metal').hardness(1.2).box(0, 0, 1, 16, 11.6, 15)
+  // cardinal型 = HORIZONTAL_FACING付き。置いた人の向きで正面（ガラス側）が
+  // 決まり、当たり判定も自動で回る（2026-12-29 本人「どの向き向いて置いても
+  // 同じ方向になっちゃう」の修正。モデル正面は北向きが基準）
+  event.create('warming_counter', 'cardinal').soundType('metal').hardness(1.2).box(0, 0, 1, 16, 11.6, 15)
     .tagBlock('minecraft:mineable/pickaxe').renderType('translucent')
   event.create('soup_pot').soundType('metal').hardness(1.2).box(1.5, 0, 1.5, 14.5, 13.6, 14.5)
     .tagBlock('minecraft:mineable/pickaxe')
