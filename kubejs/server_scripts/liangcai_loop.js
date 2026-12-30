@@ -9,7 +9,9 @@
 //     （客はトレイから4ブロック以内。店員の視線方向を優先し、次にトレイへの近さ）
 //   スニーク＋素手でトレイを回収（残量があっても可。湯煎台自体をクリックしても
 //   上のトレイを回収できるので、旧版で湯煎台に埋まってクリック判定に届かない
-//   トレイや、見た目（item_display）だけ残ったトレイも撤去できる）。
+//   トレイや、見た目（item_display）だけ残ったトレイも撤去できる。
+//   湯煎台なしで単独設置された旧トレイも、近くのブロックをスニーク＋素手で
+//   クリックすれば回収でき、判定スタンドは定期走査で見た目まで浮かせ直される）。
 //   料理を持って右クリックで補充もできる
 // 流れ: 器の束（四角皿/丸皿/木桶）→米→ヘラで菜→湯（無料）→食べて空の器。
 // 木桶は木桶飯として米入り（大盛り）で渡す。価格 1菜8/2菜11/3菜14/肉+6。
@@ -470,7 +472,24 @@ function repairTrayHeight(player, stand) {
       const b = player.level.getBlock(bx, Math.floor(pos.y) + dy, bz)
       if (b && b.id === 'kubejs:warming_counter') { counterY = Math.floor(pos.y) + dy; break }
     }
-    if (counterY === null) return
+    if (counterY === null) {
+      // 湯煎台なしで単独設置された旧トレイ（2026-12-30 本人報告）。
+      // 判定スタンドが床ブロックの中に埋まってクリックが届かないので、
+      // 見た目（item_display）の高さに合わせて判定を浮かせ直す。
+      var solo = TRAY_DISPLAYS[entityKey(stand)]
+      if (!solo) {
+        var nearDisplay = orphanTrayDisplayNear(player.level, pos.x, pos.z,
+          pos.y - 1.0, pos.y + 1.6, 0.25)
+        if (nearDisplay) { solo = nearDisplay.display; TRAY_DISPLAYS[entityKey(stand)] = solo }
+      }
+      if (solo) {
+        var soloPos = entityPos(solo)
+        if (soloPos && Math.abs(pos.y - (soloPos.y - TRAY_STAND_DROP)) > 0.01) {
+          stand.setPosition(pos.x, soloPos.y - TRAY_STAND_DROP, pos.z)
+        }
+      }
+      return
+    }
     const kind = trayData(stand).kind
     const displayY = counterY + TRAY_KIND_BY_ID[kind].floatY
     const standY = displayY - TRAY_STAND_DROP
@@ -616,6 +635,36 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
   player.tell('特別メニュー：隆江猪脚饭 ' + LONGJIANG_PRICE + '元（卤猪脚＋米饭＋酸菜＋卤蛋＋青菜）')
   player.tell('調理した料理＋空の菜盆/菜鉢で湯煎台に菜を浮かべる。皿→米→ヘラで菜→湯')
   event.cancel()
+})
+
+// 3b. 湯煎台なしで単独設置されたトレイの回収（2026-12-30 本人報告）。
+// 旧版の単独トレイは判定スタンドが床に埋まってトレイ自体をクリックできない
+// ことがあるため、近くのブロックをスニーク＋素手でクリックしても回収できる。
+// 湯煎台は上の専用処理があるので除く。通常クリック・アイテム持ちでは何もしない。
+BlockEvents.rightClicked(event => {
+  const { player, hand, block } = event
+  if (hand !== 'main_hand' || !block || block.id === 'kubejs:warming_counter') return
+  if (!player.isCrouching() || player.mainHandItem.id !== 'minecraft:air') return
+  let cx = block.x + 0.5, cz = block.z + 0.5
+  let near = trayStandsNear(player.level, cx, cz, block.y - 1.2, block.y + 2.2, 0.85)
+  if (near.length) {
+    let data = trayData(near[0].stand)
+    removeTray(player.level, near[0].stand)
+    player.give(Item.of('kubejs:empty_tray_' + data.kind))
+    player.tell((data.servings > 0
+      ? dishName(data.dish) + '（残り' + data.servings + '人前）ごと'
+      : '空の') + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
+    event.cancel(); return
+  }
+  let orphan = orphanTrayDisplayNear(player.level, cx, cz, block.y - 1.2, block.y + 2.2, 0.85)
+  if (orphan) {
+    let kind = displayItemId(orphan.display).indexOf('kubejs:tray_visual_ceramic') === 0
+      ? 'ceramic' : 'steel'
+    try { orphan.display.kill() } catch (e) {}
+    player.give(Item.of('kubejs:empty_tray_' + kind))
+    player.tell('見た目だけ残っていた' + TRAY_KIND_BY_ID[kind].name + 'を回収した')
+    event.cancel()
+  }
 })
 
 // 4. トレイエンティティへの右クリック: 盛る / 補充 / 空トレイ回収
@@ -943,6 +992,23 @@ ItemEvents.foodEaten('kubejs:soup_bowl', event => {
 let steamTick = 0
 ServerEvents.tick(event => {
   steamTick++
+  // 旧トレイの判定浮かせ直し: 5秒ごとにプレイヤー近くのトレイだけ直す。
+  // 湯煎台なしの単独トレイでも、近づけば判定が見た目に重なって
+  // スニーク＋素手クリックで回収できるようになる（2026-12-30 本人報告）。
+  if (steamTick % 100 === 0) {
+    try {
+      event.server.players.forEach(player => {
+        const ppos = entityPos(player)
+        if (!ppos) return
+        levelEntities(player.level).forEach(function (e) {
+          if (!e || e.type !== 'minecraft:armor_stand' || !trayData(e).dish) return
+          const epos = entityPos(e)
+          if (!epos || Math.abs(epos.y - ppos.y) > 8) return
+          if (horizontalDistance(epos, ppos) <= 24) repairTrayHeight(player, e)
+        })
+      })
+    } catch (e) { /* 修復は best effort。本編を止めない */ }
+  }
   if (steamTick % 10 !== 0) return
   try {
     event.server.players.forEach(player => {
