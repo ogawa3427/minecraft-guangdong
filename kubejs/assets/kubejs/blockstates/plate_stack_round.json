@@ -1,6 +1,18 @@
 {
   "variants": {
-    "": {
+    "stock=0": {
+      "model": "kubejs:block/plate_stack_round_0"
+    },
+    "stock=1": {
+      "model": "kubejs:block/plate_stack_round_1"
+    },
+    "stock=2": {
+      "model": "kubejs:block/plate_stack_round_2"
+    },
+    "stock=3": {
+      "model": "kubejs:block/plate_stack_round_3"
+    },
+    "stock=4": {
       "model": "kubejs:block/plate_stack_round"
     }
   }

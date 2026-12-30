@@ -380,7 +380,7 @@ function spawnTray(level, x, y, z, dish, servings, kind) {
   // y は item_display のY。クリック判定は見た目に重ねる（TRAY_STAND_DROP）。
   stand.setPosition(x, y - TRAY_STAND_DROP, z)
   try {
-    stand.mergeNbt({ Invisible: 1, Small: 1, NoGravity: 1, Invulnerable: 1, CustomNameVisible: 0 })
+    stand.mergeNbt({ Invisible: 1, Small: 1, Marker: 1, NoGravity: 1, Invulnerable: 1, CustomNameVisible: 0 })
   } catch (e) {}
   setTrayData(stand, dish, servings, kind)
   stand.spawn()
@@ -585,48 +585,132 @@ function recoverTrayNear(player, cx, cz, yMin, yMax, radius, soloOnly) {
   return false
 }
 
-// 1. 器の束（四角皿 / 丸皿 / 木桶）。木桶は木桶飯として米入り大盛りで渡す。
-// スニーク＋空の器（木桶は米だけでも可）で束に戻せる。
-function registerVesselStack(blockId, vesselId, initialRice) {
+// ---- 在庫（2026-12-30 本人「無限になっちゃう」） ----
+// 段階つきブロックの数値プロパティ
+function blockLevel(block, key) {
+  var v = parseInt(String(block.properties[key]))
+  return isNaN(v) ? 0 : v
+}
+function setBlockLevel(block, key, value) {
+  var props = {}
+  var old = block.properties
+  Object.keys(old).forEach(function (k) { props[k] = String(old[k]) })
+  props[key] = String(value)
+  block.set(block.id, props)
+}
+// 収納ブロック（米飯保温桶・屋台・冷蔵庫）の中身
+function stockOf(block) {
+  var be = block.entity
+  return be && be.inventory ? be.inventory : null
+}
+function stockCount(inv) {
+  var n = 0
+  for (var i = 0; i < inv.slots; i++) n += inv.getStackInSlot(i).count
+  return n
+}
+// 1個取り出す。空なら null
+function stockTake(inv) {
+  for (var i = 0; i < inv.slots; i++) {
+    if (!inv.getStackInSlot(i).isEmpty()) return inv.extractItem(i, 1, false)
+  }
+  return null
+}
+// メインハンドの品を入るだけ入れる。入れた個数を返す
+function stockInsertHeld(player, inv) {
+  var held = player.mainHandItem
+  var before = held.count
+  var rest = inv.insertItem(held.copy(), false)
+  player.setMainHandItem(rest)
+  return before - rest.count
+}
+
+// 1. 器の束（四角皿 / 丸皿 / 木桶）。1束4つで、取るたびに山が低くなり、
+// 空になったら敷板だけ残る。スニーク＋空の器で束に戻せる（4つまで）。
+// 途中で壊すと残っている数だけ器が落ちる（下の loot_tables）。
+const VESSEL_STACKS = {
+  'kubejs:plate_stack_square': 'kubejs:plate_square',
+  'kubejs:plate_stack_round': 'kubejs:plate_round',
+  'kubejs:wooden_bucket_stack': 'kubejs:wooden_bucket',
+  'kubejs:plate_stack': 'kubejs:plate_square'  // 旧皿束は四角皿
+}
+const VESSEL_STACK_MAX = 4
+function registerVesselStack(blockId, vesselId) {
   BlockEvents.rightClicked(blockId, event => {
-    const { player, hand } = event
-    if (hand !== 'main_hand') return
+    const { player, hand, block } = event
+    if (hand !== 'main_hand') { event.cancel(); return }
     const found = findPlate(player)
-    if (player.isCrouching() && found && found.item.id === vesselId) {
-      const st = readState(found.item)
-      const returnable = st.dishes.length === 0 && !st.meat && !(st.condiments && st.condiments.length)
-        && (initialRice ? true : !st.rice)
-      if (returnable) {
+    const stock = blockLevel(block, 'stock')
+    if (player.isCrouching() && found && VESSELS[found.item.id].kind === VESSELS[vesselId].kind) {
+      let st = readState(found.item)
+      if (!st.rice && st.dishes.length === 0 && !st.meat) {
+        if (stock >= VESSEL_STACK_MAX) {
+          player.tell('束はいっぱい（' + VESSEL_STACK_MAX + 'つ）')
+          event.cancel(); return
+        }
         if (found.hand === 'main') player.setMainHandItem(Item.of('minecraft:air'))
         else player.setOffHandItem(Item.of('minecraft:air'))
-        player.tell(VESSELS[vesselId].name + 'を束に戻した')
+        setBlockLevel(block, 'stock', stock + 1)
+        player.tell(VESSELS[vesselId].name + 'を束に戻した（残り' + (stock + 1) + '）')
         event.cancel(); return
       }
     }
     if (found) { player.tell('もう器を持ってるよ'); event.cancel(); return }
-    player.give(makePlate({ rice: initialRice, dishes: [], meat: '', condiments: [] }, vesselId))
-    player.tell(initialRice
-      ? '木桶飯を1つ取った（米入り大盛り）。ヘラで菜をのせよう'
-      : VESSELS[vesselId].name + 'を1枚取った。次は米飯保温桶へ')
+    if (stock <= 0) {
+      player.tell(VESSELS[vesselId].name + 'がもう無い。空の器を持ってスニーク＋右クリックで戻せる')
+      event.cancel(); return
+    }
+    setBlockLevel(block, 'stock', stock - 1)
+    player.give(makePlate({ rice: 0, dishes: [], meat: '', condiments: [] }, vesselId))
+    player.tell(VESSELS[vesselId].name + 'を1つ取った（残り' + (stock - 1) + '）。次は米飯保温桶へ')
     event.cancel()
   })
 }
-registerVesselStack('kubejs:plate_stack_square', 'kubejs:plate_square', 0)
-registerVesselStack('kubejs:plate_stack_round', 'kubejs:plate_round', 0)
-registerVesselStack('kubejs:wooden_bucket_stack', 'kubejs:wooden_bucket', 2)
-registerVesselStack('kubejs:plate_stack', 'kubejs:plate_square', 0)  // 旧皿束は四角皿
+Object.keys(VESSEL_STACKS).forEach(blockId => { registerVesselStack(blockId, VESSEL_STACKS[blockId]) })
+ServerEvents.highPriorityData(event => {
+  Object.keys(VESSEL_STACKS).forEach(blockId => {
+    // 残り枚数ごとに1プール。器は重ねられないので set_count ではなく rolls で数を出す
+    let pools = []
+    for (let n = 1; n <= VESSEL_STACK_MAX; n++) {
+      let full = n === VESSEL_STACK_MAX
+      pools.push({
+        rolls: full ? 1 : n,
+        entries: [{ type: 'minecraft:item', name: full ? blockId : VESSEL_STACKS[blockId] }],
+        conditions: [
+          { condition: 'minecraft:block_state_property', block: blockId, properties: { stock: String(n) } },
+          { condition: 'minecraft:survives_explosion' }
+        ]
+      })
+    }
+    event.addJson(blockId.replace(':', ':loot_tables/blocks/'), { type: 'minecraft:block', pools: pools })
+  })
+})
 
-// 2. 米飯保温桶
+// 2. 米飯保温桶。中に入れた米饭1個＝1膳。米饭を持って右クリックで補充、
+// 素手で右クリックすると中身の画面が開く。
+const RICE_TAG = 'kubejs:stock_rice'
 BlockEvents.rightClicked('kubejs:rice_warmer', event => {
-  const { player, hand } = event
-  if (hand !== 'main_hand') return
+  const { player, hand, block } = event
+  if (hand !== 'main_hand') { event.cancel(); return }
+  const inv = stockOf(block)
+  if (!inv) { event.cancel(); return }
+  if (player.mainHandItem.hasTag(RICE_TAG)) {
+    let added = stockInsertHeld(player, inv)
+    player.tell(added > 0 ? '米饭を' + added + '個入れた（桶に' + stockCount(inv) + '膳）' : '桶がいっぱい')
+    event.cancel(); return
+  }
   const found = findPlate(player)
-  if (!found) { player.tell('器を持ってきて（四角皿/丸皿/木桶の束から取る）'); event.cancel(); return }
+  if (!found) {
+    if (player.mainHandItem.id === 'minecraft:air') return  // 中身の画面を開く
+    player.tell('器を持ってきて（桶に' + stockCount(inv) + '膳）。米饭を持って右クリックで補充')
+    event.cancel(); return
+  }
   const state = readState(found.item)
   if (state.rice) { player.tell('もう米は盛ってある'); event.cancel(); return }
+  const scooped = stockTake(inv)
+  if (!scooped) { player.tell('桶が空っぽ。米饭を持って右クリックで補充して'); event.cancel(); return }
   state.rice = player.isCrouching() ? 1 : 2
   setPlate(player, found, state)
-  player.tell(state.rice >= 2 ? '米饭、大盛り！' : '米饭、少なめ')
+  player.tell((state.rice >= 2 ? '米饭、大盛り！' : '米饭、少なめ') + '（桶に残り' + stockCount(inv) + '膳）')
   event.cancel()
 })
 
@@ -657,6 +741,9 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
     let x = block.x + 0.5 + slot * 0.34
     let y = block.y + trayKind.floatY  // 湯面（10.8/16）に浮かぶ高さ（底が少し沈む）
     let z = block.z + 0.5
+    // 同じ場所に既にトレイがあれば重ねて置かず、補充として扱う
+    let existing = counterTrayAt(player.level, block, x, z, 0.2)
+    if (existing) { useTray(event, player, existing); return }
     spawnTray(player.level, x, y, z, dish, SERVINGS_PER_COOK, trayKind.kind)
     consumeOne(player, cooked.hand)
     if (tray) consumeOne(player, tray.hand)
@@ -677,6 +764,12 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
         block.y - 2.6, block.y + 2.6, 2.6, true)) {
       event.cancel(); return
     }
+  }
+  // 盛る: ヘラを持って湯煎台をクリックすると、その上のトレイから盛る
+  if (player.mainHandItem.id === 'kubejs:serving_spatula'
+      || player.offHandItem.id === 'kubejs:serving_spatula') {
+    let serveFrom = pickServingTray(player, block)
+    if (serveFrom) { useTray(event, player, serveFrom); return }
   }
   // 通常クリックでは、上の旧トレイの判定・表示の高さを直しておく
   // （次からトレイ自体をクリックできるようになる）。
@@ -708,19 +801,26 @@ BlockEvents.rightClicked(event => { recoverTrayByBlockClick(event) })
 BlockEvents.leftClicked(event => { recoverTrayByBlockClick(event) })
 
 // 4. トレイエンティティへの右クリック: 盛る / 補充 / 空トレイ回収
+// 重要: 人間のクライアントはアーマースタンドへの右クリックを INTERACT_AT だけ送って
+// 終える（ArmorStand.interactAt がクライアント側で CONSUME を返す）ため、
+// entityInteracted は人間のクリックでは発火しない（bot は INTERACT も送るので動く）。
+// 人間の操作は湯煎台ブロックの右クリックから useTray を呼ぶ（2026-12-30）。
 ItemEvents.entityInteracted(event => {
-  const { player, target, hand } = event
-  if (!target || target.type !== 'minecraft:armor_stand') return
-  const data = trayData(target)
-  if (!data.dish) return
-  if (hand !== 'main_hand') return
+  if (!event.target || event.target.type !== 'minecraft:armor_stand') return
+  if (event.hand !== 'main_hand') return
+  if (!trayData(event.target).dish) return
+  useTray(event, event.player, event.target)
+})
+function useTray(event, player, target) {
   repairTrayHeight(player, target)
+  const data = trayData(target)
 
   // 補充: 調理結果を持って右クリック（空なら別の菜にも入れ替え可）
   const cooked = findHeld(player, item => !!COOKED_SOURCES[item.id])
   if (cooked) {
-    const dish = COOKED_SOURCES[cooked.item.id]
-    if (data.servings > 0 && dish !== data.dish) {
+    // 変数名は呼び出し元の湯煎台処理（dish）と重ねない。Rhinoが再宣言エラーを投げる（実測）
+    let refillDish = COOKED_SOURCES[cooked.item.id]
+    if (data.servings > 0 && refillDish !== data.dish) {
       player.tell('このトレイは' + dishName(data.dish) + '用。空になってから入れ替えて')
       event.cancel(); return
     }
@@ -728,11 +828,11 @@ ItemEvents.entityInteracted(event => {
       player.tell('トレイは満杯（' + MAX_SERVINGS + '人前）')
       event.cancel(); return
     }
-    const next = Math.min(MAX_SERVINGS, data.servings + SERVINGS_PER_COOK)
-    setTrayData(target, dish, next)
+    let refillNext = Math.min(MAX_SERVINGS, data.servings + SERVINGS_PER_COOK)
+    setTrayData(target, refillDish, refillNext)
     updateTrayVisual(target)
     consumeOne(player, cooked.hand)
-    player.tell(dishName(dish) + 'を補充した（残り' + next + '人前）')
+    player.tell(dishName(refillDish) + 'を補充した（残り' + refillNext + '人前）')
     event.cancel(); return
   }
 
@@ -794,7 +894,43 @@ ItemEvents.entityInteracted(event => {
     player.tell(dishName(data.dish) + 'を盛った（トレイ残り' + (data.servings - 1) + '人前）合計 ' + priceOf(state) + '元')
   }
   event.cancel()
-})
+}
+// 湯煎台の上で、(x,z) に一番近いトレイの判定スタンド。無ければ null
+function counterTrayAt(level, block, x, z, maxDist) {
+  var best = null
+  trayStandsNear(level, block.x + 0.5, block.z + 0.5,
+    block.y - 0.5, block.y + 1.6, 0.55).forEach(function (t) {
+    var p = entityPos(t.stand)
+    if (!p) return
+    var d = horizontalDistance(p, { x: x, z: z })
+    if (d <= maxDist && (!best || d < best.dist)) best = { stand: t.stand, dist: d }
+  })
+  return best ? best.stand : null
+}
+// 盛る対象のトレイ。旧版では同じ湯煎台の中央に複数のトレイが重なって置かれている
+// ことがあるので、残りがあってまだ器に載っていない菜を優先する。無ければ一番近いもの
+function pickServingTray(player, block) {
+  var near = trayStandsNear(player.level, block.x + 0.5, block.z + 0.5,
+    block.y - 0.5, block.y + 1.6, 0.55)
+  if (!near.length) return null
+  var held = findPlate(player)
+  var plateState = held ? readState(held.item) : null
+  for (var i = 0; i < near.length; i++) {
+    var td = trayData(near[i].stand)
+    if (td.servings <= 0) continue
+    if (plateState && (isMeat(td.dish) ? plateState.meat : plateState.dishes.indexOf(td.dish) >= 0)) continue
+    return near[i].stand
+  }
+  return near[0].stand
+}
+// 判定スタンドを Marker（当たり判定なし）にして、人間のクリックを下の湯煎台へ通す。
+// スタンドに当たると INTERACT_AT で終わり、何も起きないため（上の注意参照）。
+const TRAY_MARKED = {}
+function markTray(stand) {
+  var key = entityKey(stand)
+  if (TRAY_MARKED[key]) return
+  try { stand.mergeNbt({ Marker: 1 }); TRAY_MARKED[key] = true } catch (e) {}
+}
 
 
 // 5b. 卓上飾り: 調味料を皿にかける / 王老吉を取る / その他は一言
@@ -875,13 +1011,34 @@ const HAO_STALLS = {
   'kubejs:tea_egg_pot': ['kaleidoscope_cookery:tea_egg', '茶叶蛋を1個取った（2元）'],
   'kubejs:sweet_potato_barrel': ['croptopia:sweet_potato_fries', '烤红薯を1個取った（5元）']
 }
-Object.keys(HAO_STALLS).forEach(blockId => {
+// 屋台・冷蔵庫は入れた分だけ取れる（2026-12-30。以前は無限に取れた）。
+// 売り物を持って右クリック=補充、それ以外=1つ取る、スニーク＋素手=中身の画面
+function registerStockBlock(blockId, tag, emptyName, takenMessage) {
   BlockEvents.rightClicked(blockId, event => {
-    if (event.hand !== 'main_hand') return
-    event.player.give(Item.of(HAO_STALLS[blockId][0]))
-    event.player.tell(HAO_STALLS[blockId][1])
+    const { player, hand, block } = event
+    if (hand !== 'main_hand') { event.cancel(); return }
+    const inv = stockOf(block)
+    if (!inv) { event.cancel(); return }
+    if (player.mainHandItem.hasTag(tag)) {
+      let added = stockInsertHeld(player, inv)
+      player.tell(added > 0 ? added + '個入れた（在庫' + stockCount(inv) + '）' : 'いっぱいで入らない')
+      event.cancel(); return
+    }
+    if (player.isCrouching() && player.mainHandItem.id === 'minecraft:air') return  // 中身の画面を開く
+    const taken = stockTake(inv)
+    if (!taken) { player.tell(emptyName + 'は売り切れ。持って右クリックで補充して'); event.cancel(); return }
+    player.give(taken)
+    player.tell(takenMessage(taken) + '（残り' + stockCount(inv) + '）')
     event.cancel()
   })
+}
+const STALL_TAGS = {
+  'kubejs:sausage_grill': ['kubejs:stock_sausage', '烤肠'],
+  'kubejs:tea_egg_pot': ['kubejs:stock_tea_egg', '茶叶蛋'],
+  'kubejs:sweet_potato_barrel': ['kubejs:stock_sweet_potato', '烤红薯']
+}
+Object.keys(HAO_STALLS).forEach(blockId => {
+  registerStockBlock(blockId, STALL_TAGS[blockId][0], STALL_TAGS[blockId][1], taken => HAO_STALLS[blockId][1])
 })
 // 飲み物の価格表示（支払い処理はなし。2026-12-23追加）
 const DRINK_PRICES = {
@@ -936,15 +1093,12 @@ Object.keys(DRINK_NAMES).forEach(drinkId => {
     event.player.tell(DRINK_MESSAGES[drinkId] + '（' + DRINK_PRICES[drinkId] + '元）')
   })
 })
-// 王老吉: 冷蔵庫/ケースを右クリックで1缶取る（飲める。赤缶の凉茶）
-;['kubejs:drink_fridge', 'kubejs:wanglaoji_case'].forEach(blockId => {
-  BlockEvents.rightClicked(blockId, event => {
-    if (event.hand !== 'main_hand') return
-    event.player.give(Item.of('kubejs:wanglaoji_can'))
-    event.player.tell('王老吉（凉茶・赤缶）を1缶取った。冷えてる')
-    event.cancel()
-  })
-})
+// 王老吉ケースと冷蔵庫。冷蔵庫には飲み物なら何でも入る
+function drinkTaken(taken) {
+  return (DRINK_NAMES[taken.id] || '王老吉（凉茶・赤缶）') + 'を1つ取った（' + DRINK_PRICES[taken.id] + '元）'
+}
+registerStockBlock('kubejs:drink_fridge', 'kubejs:stock_drinks', '飲み物', drinkTaken)
+registerStockBlock('kubejs:wanglaoji_case', 'kubejs:stock_wanglaoji', '王老吉', drinkTaken)
 ItemEvents.foodEaten('kubejs:wanglaoji_can', event => {
   // 涼茶らしく火照りを下げる: 火耐性30秒＋再生5秒（控えめ）
   try {
@@ -973,18 +1127,36 @@ Object.keys(SHUIJIAO).forEach(id => {
   })
 })
 
-// 5. 湯の大桶
+// 5. 湯の大桶。水バケツ＋骨1つ（両手に持って右クリック）で例汤8杯を仕込む。
+// 飲む人には無料だが、仕込んだ分だけ（2026-12-30。以前は無限）
+const SOUP_MAX = 8
 BlockEvents.rightClicked('kubejs:soup_pot', event => {
-  const { player, hand } = event
-  if (hand !== 'main_hand') return
-  if (player.mainHandItem.id === 'kubejs:bowl') {
-    player.setMainHandItem(Item.of('kubejs:soup_bowl'))
-    player.tell('例汤を盛った（無料）')
-  } else if (player.offHandItem.id === 'kubejs:bowl') {
-    player.setOffHandItem(Item.of('kubejs:soup_bowl'))
-    player.tell('例汤を盛った（無料）')
-  } else {
-    player.tell('湯椀を持ってきて')
+  const { player, hand, block } = event
+  if (hand !== 'main_hand') { event.cancel(); return }
+  const soup = blockLevel(block, 'soup')
+  const water = findHeld(player, item => item.id === 'minecraft:water_bucket')
+  if (water) {
+    let bone = findHeld(player, item => item.id === 'minecraft:bone')
+    if (soup > 0) player.tell('まだ例汤が' + soup + '杯ある')
+    else if (!bone) player.tell('もう片方の手に骨を持って。水バケツ＋骨で例汤' + SOUP_MAX + '杯')
+    else {
+      consumeOne(player, bone.hand)
+      if (water.hand === 'main') player.setMainHandItem(Item.of('minecraft:bucket'))
+      else player.setOffHandItem(Item.of('minecraft:bucket'))
+      setBlockLevel(block, 'soup', SOUP_MAX)
+      player.tell('例汤を仕込んだ（' + SOUP_MAX + '杯）')
+    }
+    event.cancel(); return
+  }
+  const bowl = findHeld(player, item => item.id === 'kubejs:bowl')
+  if (!bowl) player.tell('湯椀を持ってきて（残り' + soup + '杯）。水バケツ＋骨で仕込める')
+  else if (soup <= 0) player.tell('例汤は空っぽ。水バケツと骨を両手に持って右クリックで仕込んで')
+  else {
+    setBlockLevel(block, 'soup', soup - 1)
+    // 湯椀は重ねて持てるので1つだけ減らす（以前は束ごと1杯に化けていた）
+    consumeOne(player, bowl.hand)
+    player.give(Item.of('kubejs:soup_bowl'))
+    player.tell('例汤を盛った（無料、残り' + (soup - 1) + '杯）')
   }
   event.cancel()
 })
@@ -1051,6 +1223,7 @@ ServerEvents.tick(event => {
               || orphanTrayDisplayNear(player.level, epos.x, epos.z,
                    epos.y - 1.0, epos.y + 1.6, 0.35)) {
             repairTrayHeight(player, e)
+            if (trayData(e).dish) markTray(e)
           }
         })
       })
@@ -1189,7 +1362,7 @@ ServerEvents.recipes(event => {
     { I: 'minecraft:iron_ingot', P: 'industrialforegoing:plastic', L: 'minecraft:light_blue_dye', B: 'minecraft:black_wool' })
   event.shaped('kubejs:delivery_locker', ['PPP', 'PIR', 'PPP'],
     { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', R: 'minecraft:redstone_block' })  // 塑料柜体+铁锁框 (2026-12-27)
-  event.shaped('kubejs:trash_sorting_bins', ['BGRO', 'PPPP'],
+  event.shaped('kubejs:trash_sorting_bins', ['BGR', 'POP', 'PPP'],
     { B: 'minecraft:blue_wool', G: 'minecraft:green_wool', R: 'minecraft:red_wool',
       O: 'minecraft:gray_wool', P: 'industrialforegoing:plastic' })  // 塑料垃圾桶 (2026-12-27)
   event.shaped('kubejs:bus_stop_sign', ['GGG', ' I ', ' I '],
@@ -1224,7 +1397,7 @@ ServerEvents.recipes(event => {
   event.shapeless('kubejs:ganzhe_zhi',
     ['minecraft:sugar_cane', 'minecraft:sugar_cane', 'minecraft:sugar_cane',
      'minecraft:ice', 'croptopia:water_bottle']).id('kubejs:liangcai_hao_ganzhe_zhi')
-  event.shapeless('kubejs:wanglaoji_case', ['6x kubejs:wanglaoji_can', 'minecraft:oak_planks'])
+  event.shapeless('kubejs:wanglaoji_case', ['kubejs:wanglaoji_can', '2x minecraft:oak_planks'])  // 中身は別に入れる (2026-12-30)
   event.shapeless('minecraft:iron_nugget', ['kubejs:empty_can'])  // 空き缶は鉄ナゲットに潰せる
   event.shaped('kubejs:drink_fridge', ['PGP', 'PCP', 'PIP'],
     { P: 'industrialforegoing:plastic', I: 'minecraft:iron_ingot', G: 'minecraft:glass', C: 'kubejs:wanglaoji_can' })  // 塑料柜体+压缩机 (2026-12-27)
@@ -1430,6 +1603,15 @@ ServerEvents.tags('item', event => {
   event.add('kaleidoscope_cookery:oil', 'tofucraft:bottle_soyoil')
   // 炒鍋・湯鍋の盛り付け容器: ステンレス盆・青花皿どちらでも取れる
   event.add('kubejs:liangcai_tray_carrier', 'kubejs:empty_tray_steel')
+  // 収納ブロックに入れられる品（startup の lcStorage が参照）
+  event.add('kubejs:stock_rice', '#forge:cooked_rice')
+  event.add('kubejs:stock_sausage', 'kubejs:kao_chang')
+  event.add('kubejs:stock_tea_egg', 'kaleidoscope_cookery:tea_egg')
+  event.add('kubejs:stock_sweet_potato', 'croptopia:sweet_potato_fries')
+  event.add('kubejs:stock_wanglaoji', 'kubejs:wanglaoji_can')
+  Object.keys(DRINK_PRICES).forEach(id => {
+    if (['kubejs:kao_chang', 'kubejs:guilinggao', 'kubejs:doufuhua'].indexOf(id) < 0) event.add('kubejs:stock_drinks', id)
+  })
   event.add('kubejs:liangcai_tray_carrier', 'kubejs:empty_tray_ceramic')
 })
 

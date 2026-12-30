@@ -1,6 +1,18 @@
 {
   "variants": {
-    "": {
+    "stock=0": {
+      "model": "kubejs:block/wooden_bucket_stack_0"
+    },
+    "stock=1": {
+      "model": "kubejs:block/wooden_bucket_stack_1"
+    },
+    "stock=2": {
+      "model": "kubejs:block/wooden_bucket_stack_2"
+    },
+    "stock=3": {
+      "model": "kubejs:block/wooden_bucket_stack_3"
+    },
+    "stock=4": {
       "model": "kubejs:block/wooden_bucket_stack"
     }
   }

@@ -2,26 +2,42 @@
 // 菜トレイは固定ブロックではない。調理結果を載せたトレイエンティティ
 // （不可視アーマースタンド＋item_display）として server_scripts が生成する。
 // ここでは空トレイ・調理済み料理・トレイ見た目アイテムだけ登録する。
+// 在庫制（2026-12-30 本人「無限になっちゃう」）。
+//   器の束: 段階つきブロック stock=0〜4（クラフトの4枚と同じ）。既存設置物は満杯扱い
+//   米飯保温桶・屋台・冷蔵庫: 本物の収納（9枠）。壊すと中身が落ちる
+//   湯の大桶: soup=0〜8杯
+// rightClick の空処理は、クライアント側でもクリックを成立させるため。これが無いと
+// サーバーが取り消しても、続けて手に持った器を食べ始めてしまう。
+const LC_IntegerProperty = Java.loadClass('net.minecraft.world.level.block.state.properties.IntegerProperty')
+const LC_STOCK = LC_IntegerProperty.create('stock', 0, 4)
+const LC_SOUP = LC_IntegerProperty.create('soup', 0, 8)
+function lcVesselStack(builder) {
+  return builder.property(LC_STOCK).defaultState(state => { state.set(LC_STOCK, 4) }).rightClick(e => {})
+}
+function lcStorage(builder, tag) {
+  return builder.blockEntity(be => { be.inventory(9, 1, '#' + tag); be.rightClickOpensInventory() })
+}
 StartupEvents.registry('block', event => {
-  event.create('plate_stack').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5)
+  lcVesselStack(event.create('plate_stack').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5))
   // 器3種の束: 四角いメラミン皿 / 丸いメラミン皿 / 木桶（木桶飯用）
-  event.create('plate_stack_square').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5)
-  event.create('plate_stack_round').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5)
-  event.create('wooden_bucket_stack').soundType('wood').hardness(0.6).box(2, 0, 2, 14, 12, 14)
+  lcVesselStack(event.create('plate_stack_square').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5))
+  lcVesselStack(event.create('plate_stack_round').soundType('stone').hardness(0.4).box(2.5, 0, 2.5, 13.5, 10.2, 13.5))
+  lcVesselStack(event.create('wooden_bucket_stack').soundType('wood').hardness(0.6).box(2, 0, 2, 14, 12, 14))
   // 正面/長軸のあるプロップはcardinal型（HORIZONTAL_FACING）で置く人の向きに
   // 合わせる（2026-12-29 本人「他のプロップも向き直して」。保温售饭台と同じ方式、
   // モデル正面は既存の見た目=facing=northが基準。既存設置物はそのまま残る）
-  event.create('rice_warmer', 'cardinal').soundType('metal').hardness(1.2).box(2, 0, 2, 14, 13, 14)
-    .tagBlock('minecraft:mineable/pickaxe')
+  lcStorage(event.create('rice_warmer', 'cardinal').soundType('metal').hardness(1.2).box(2, 0, 2, 14, 13, 14)
+    .tagBlock('minecraft:mineable/pickaxe'), 'kubejs:stock_rice')
   // 保温カウンターは湯煎台: 下に湯を張り（水面 y=10.8/16、半透明）、
   // トレイエンティティが湯に浮かぶ。湯気は server 側 tick で出す。
   // cardinal型 = HORIZONTAL_FACING付き。置いた人の向きで正面（ガラス側）が
   // 決まり、当たり判定も自動で回る（2026-12-29 本人「どの向き向いて置いても
   // 同じ方向になっちゃう」の修正。モデル正面は北向きが基準）
   event.create('warming_counter', 'cardinal').soundType('metal').hardness(1.2).box(0, 0, 1, 16, 11.6, 15)
-    .tagBlock('minecraft:mineable/pickaxe').renderType('translucent')
+    .tagBlock('minecraft:mineable/pickaxe').renderType('translucent').rightClick(e => {})
   event.create('soup_pot').soundType('metal').hardness(1.2).box(1.5, 0, 1.5, 14.5, 13.6, 14.5)
     .tagBlock('minecraft:mineable/pickaxe')
+    .property(LC_SOUP).defaultState(state => { state.set(LC_SOUP, 0) }).rightClick(e => {})
   event.create('price_board', 'cardinal').soundType('wood').hardness(0.5).box(1, 2, 7.4, 15, 14, 8.6)
   // 卓上飾り（2026-12-22 本人「あとは卓上飾りかな 辣椒酱とか」）
   // 実物の快餐店の卓上/小料台: 辣椒酱の瓶・醋瓶・酱油瓶・蒜蓉の小鉢・
@@ -36,9 +52,9 @@ StartupEvents.registry('block', event => {
     .tagBlock('minecraft:mineable/pickaxe')
   event.create('condiment_tray', 'cardinal').soundType('metal').hardness(0.4).box(1, 0, 3, 15, 3.5, 13)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('wanglaoji_case', 'cardinal').soundType('wood').hardness(0.6).box(1, 0, 2, 15, 8, 14)
-  event.create('drink_fridge', 'cardinal').soundType('metal').hardness(1.0).box(1, 0, 2, 15, 16, 14)
-    .tagBlock('minecraft:mineable/pickaxe').renderType('translucent')
+  lcStorage(event.create('wanglaoji_case', 'cardinal').soundType('wood').hardness(0.6).box(1, 0, 2, 15, 8, 14), 'kubejs:stock_wanglaoji')
+  lcStorage(event.create('drink_fridge', 'cardinal').soundType('metal').hardness(1.0).box(1, 0, 2, 15, 16, 14)
+    .tagBlock('minecraft:mineable/pickaxe').renderType('translucent'), 'kubejs:stock_drinks')
   // 蜜雪冰城風の店構え（2026-12-23 本人「蜜雪冰城」）。白＋赤の配色で示唆し、
   // ロゴや雪王の絵は描き写さない。看板は白地に赤帯、カウンターは白い箱に赤い前帯
   event.create('mixue_sign', 'cardinal').soundType('wood').hardness(0.5).box(1, 3, 7.2, 15, 14, 8.8)
@@ -62,12 +78,12 @@ StartupEvents.registry('block', event => {
   event.create('stone_bollard').soundType('stone').hardness(1.2).box(4, 0, 4, 12, 10, 12)
   event.create('fire_hydrant').soundType('metal').hardness(0.8).box(5, 0, 5, 11, 11, 11)
     .tagBlock('minecraft:mineable/pickaxe')
-  event.create('sausage_grill', 'cardinal').soundType('metal').hardness(0.8).box(1, 0, 2, 15, 12, 14)
-    .tagBlock('minecraft:mineable/pickaxe')
-  event.create('tea_egg_pot').soundType('metal').hardness(0.8).box(2, 0, 2, 14, 11, 14)
-    .tagBlock('minecraft:mineable/pickaxe')
-  event.create('sweet_potato_barrel').soundType('metal').hardness(0.8).box(2, 0, 2, 14, 14, 14)
-    .tagBlock('minecraft:mineable/pickaxe')
+  lcStorage(event.create('sausage_grill', 'cardinal').soundType('metal').hardness(0.8).box(1, 0, 2, 15, 12, 14)
+    .tagBlock('minecraft:mineable/pickaxe'), 'kubejs:stock_sausage')
+  lcStorage(event.create('tea_egg_pot').soundType('metal').hardness(0.8).box(2, 0, 2, 14, 11, 14)
+    .tagBlock('minecraft:mineable/pickaxe'), 'kubejs:stock_tea_egg')
+  lcStorage(event.create('sweet_potato_barrel').soundType('metal').hardness(0.8).box(2, 0, 2, 14, 14, 14)
+    .tagBlock('minecraft:mineable/pickaxe'), 'kubejs:stock_sweet_potato')
   event.create('red_lantern').soundType('wood').hardness(0.4).box(3, 1, 3, 13, 15, 13).lightLevel(12)
   event.create('red_plastic_basin').soundType('bamboo').hardness(0.4).box(1, 0, 1, 15, 6, 15)
   event.create('thermos_flask').soundType('metal').hardness(0.5).box(5, 0, 5, 11, 13, 11)
