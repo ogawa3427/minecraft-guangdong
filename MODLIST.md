@@ -9,6 +9,7 @@ Forge: 1.20.1-47.4.32（公式maven.minecraftforge.net）
 | ae2 | 15.4.12 | appliedenergistics2-forge-15.4.12.jar | 8.1MB |
 | mekanism | 10.4.16.80 | Mekanism-1.20.1-10.4.16.80.jar | 12.0MB |
 | mekanism-generators | 10.4.16.80 | MekanismGenerators-1.20.1-10.4.16.80.jar | 1.0MB |
+| mekanism-covers | 1.3-BETA+1.20 | mekanismcovers-1.3-BETA+1.20.jar | 0.1MB |
 | thermal-expansion | 11.0.1 | thermal_expansion-1.20.1-11.0.1.29.jar | 0.5MB |
 | thermal-foundation | 11.0.6 | thermal_foundation-1.20.1-11.0.6.70.jar | 4.3MB |
 | cofh-core | 11.0.2 | cofh_core-1.20.1-11.0.2.56.jar | 1.4MB |
