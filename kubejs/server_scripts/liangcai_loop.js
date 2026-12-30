@@ -10,8 +10,9 @@
 //   スニーク＋素手でトレイを回収（残量があっても可。湯煎台自体をクリックしても
 //   上のトレイを回収できるので、旧版で湯煎台に埋まってクリック判定に届かない
 //   トレイや、見た目（item_display）だけ残ったトレイも撤去できる。
-//   湯煎台なしで単独設置された旧トレイも、近くのブロックをスニーク＋素手で
-//   クリックすれば回収でき、判定スタンドは定期走査で見た目まで浮かせ直される）。
+//   湯煎台なしで単独設置された旧トレイも、近くのブロック（半径2.6以内で
+//   一番近いトレイ）をスニーク＋素手で右/左クリックすれば回収でき、
+//   判定スタンドは定期走査で見た目まで浮かせ直される）。
 //   料理を持って右クリックで補充もできる
 // 流れ: 器の束（四角皿/丸皿/木桶）→米→ヘラで菜→湯（無料）→食べて空の器。
 // 木桶は木桶飯として米入り（大盛り）で渡す。価格 1菜8/2菜11/3菜14/肉+6。
@@ -462,14 +463,17 @@ function orphanTrayDisplayNear(level, cx, cz, yMin, yMax, radius) {
 // 旧版で湯煎台の中に埋まったトレイ（表示Yが低すぎる／判定が湯煎台の中）を、
 // クリック時に直下の湯煎台へ合わせて浮かせ直す。再起動で対応表が消えた表示も、
 // 近くの item_display を探して拾い直す（見つからなければ見た目だけ旧位置）。
+// 注意: この関数は var のみで書く。const/let と var が同じ関数に混ざると
+// 実機Rhinoが「redeclaration of var pos」を投げ、try/catchに握り潰されて
+// 修復が一切効かなかった（2026-12-30 隔離サーバー実測。モックでは再現しない）。
 function repairTrayHeight(player, stand) {
   try {
-    const pos = entityPos(stand)
+    var pos = entityPos(stand)
     if (!pos) return
-    const bx = Math.floor(pos.x), bz = Math.floor(pos.z)
-    let counterY = null
-    for (let dy = 1; dy >= -2; dy--) {
-      const b = player.level.getBlock(bx, Math.floor(pos.y) + dy, bz)
+    var bx = Math.floor(pos.x), bz = Math.floor(pos.z)
+    var counterY = null
+    for (var dy = 1; dy >= -2; dy--) {
+      var b = player.level.getBlock(bx, Math.floor(pos.y) + dy, bz)
       if (b && b.id === 'kubejs:warming_counter') { counterY = Math.floor(pos.y) + dy; break }
     }
     if (counterY === null) {
@@ -490,11 +494,11 @@ function repairTrayHeight(player, stand) {
       }
       return
     }
-    const kind = trayData(stand).kind
-    const displayY = counterY + TRAY_KIND_BY_ID[kind].floatY
-    const standY = displayY - TRAY_STAND_DROP
+    var kind = trayData(stand).kind
+    var displayY = counterY + TRAY_KIND_BY_ID[kind].floatY
+    var standY = displayY - TRAY_STAND_DROP
     if (Math.abs(pos.y - standY) > 0.01) stand.setPosition(pos.x, standY, pos.z)
-    let display = TRAY_DISPLAYS[entityKey(stand)]
+    var display = TRAY_DISPLAYS[entityKey(stand)]
     if (!display) {
       // 対応表が消えている（再起動後）。真上近くのトレイ表示を拾い直す。
       // スロット間隔0.34より狭い0.2で探すので隣のトレイの表示は掴まない。
@@ -503,7 +507,7 @@ function repairTrayHeight(player, stand) {
       if (orphan) { display = orphan.display; TRAY_DISPLAYS[entityKey(stand)] = display }
     }
     if (display) {
-      const dp = entityPos(display)
+      var dp = entityPos(display)
       if (!dp || Math.abs(dp.y - displayY) > 0.01) display.setPosition(pos.x, displayY, pos.z)
       updateTrayVisual(stand)
     }
@@ -521,6 +525,64 @@ function removeTray(level, stand) {
     }
   } catch (e) {}
   try { stand.kill() } catch (e) {}
+}
+// 中心 (cx,cz) から radius 以内で一番近いトレイを回収して器を返す。回収できたら true。
+// 判定スタンドが無い／データが読めない旧トレイは見た目（item_display）から回収し、
+// 近くに残った不可視スタンドも一緒に消す（見た目だけ消えて判定が残るのを防ぐ）。
+// var のみで書く（repairTrayHeight の Rhino 再宣言エラー参照）。
+function hasCounterBelow(level, x, y, z) {
+  var bx = Math.floor(x), bz = Math.floor(z)
+  for (var dy = 1; dy >= -2; dy--) {
+    var b = level.getBlock(bx, Math.floor(y) + dy, bz)
+    if (b && b.id === 'kubejs:warming_counter') return true
+  }
+  return false
+}
+// soloOnly: 湯煎台の上に載っているトレイは対象外（広い半径で隣の湯煎台の
+// トレイを掴まないため。単独で浮いた旧トレイだけを拾う）
+function recoverTrayNear(player, cx, cz, yMin, yMax, radius, soloOnly) {
+  var near = trayStandsNear(player.level, cx, cz, yMin, yMax, radius)
+  if (soloOnly) {
+    near = near.filter(function (t) {
+      var p = entityPos(t.stand)
+      return p && !hasCounterBelow(player.level, p.x, p.y, p.z)
+    })
+  }
+  if (near.length) {
+    var data = trayData(near[0].stand)
+    removeTray(player.level, near[0].stand)
+    player.give(Item.of('kubejs:empty_tray_' + data.kind))
+    player.tell((data.servings > 0
+      ? dishName(data.dish) + '（残り' + data.servings + '人前）ごと'
+      : '空の') + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
+    return true
+  }
+  var orphan = orphanTrayDisplayNear(player.level, cx, cz, yMin, yMax, radius)
+  if (orphan && soloOnly) {
+    var op0 = entityPos(orphan.display)
+    if (op0 && hasCounterBelow(player.level, op0.x, op0.y, op0.z)) orphan = null
+  }
+  if (orphan) {
+    var kind = displayItemId(orphan.display).indexOf('kubejs:tray_visual_ceramic') === 0
+      ? 'ceramic' : 'steel'
+    var opos = entityPos(orphan.display)
+    try { orphan.display.kill() } catch (e) {}
+    // データの読めない判定スタンドが表示の近くに残っていたら一緒に消す
+    if (opos) {
+      levelEntities(player.level).forEach(function (e) {
+        if (!e || e.type !== 'minecraft:armor_stand') return
+        var p = entityPos(e)
+        if (p && Math.abs(p.y - opos.y) <= 1.6
+            && horizontalDistance(p, opos) <= 0.35) {
+          try { e.kill() } catch (err) {}
+        }
+      })
+    }
+    player.give(Item.of('kubejs:empty_tray_' + kind))
+    player.tell('見た目だけ残っていた' + TRAY_KIND_BY_ID[kind].name + 'を回収した')
+    return true
+  }
+  return false
 }
 
 // 1. 器の束（四角皿 / 丸皿 / 木桶）。木桶は木桶飯として米入り大盛りで渡す。
@@ -606,24 +668,13 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
   // クリックできないため、湯煎台経由でも撤去できるようにする（2026-12-30）。
   // 判定スタンドが消えて見た目だけ残った表示もここで撤去できる。
   if (player.isCrouching() && player.mainHandItem.id === 'minecraft:air') {
-    let cx = block.x + 0.5, cz = block.z + 0.5
-    let near = trayStandsNear(player.level, cx, cz, block.y - 0.5, block.y + 1.6, 0.55)
-    if (near.length) {
-      let data = trayData(near[0].stand)
-      removeTray(player.level, near[0].stand)
-      player.give(Item.of('kubejs:empty_tray_' + data.kind))
-      player.tell((data.servings > 0
-        ? dishName(data.dish) + '（残り' + data.servings + '人前）ごと'
-        : '空の') + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
-      event.cancel(); return
-    }
-    let orphan = orphanTrayDisplayNear(player.level, cx, cz, block.y - 0.5, block.y + 1.6, 0.55)
-    if (orphan) {
-      let kind = displayItemId(orphan.display).indexOf('kubejs:tray_visual_ceramic') === 0
-        ? 'ceramic' : 'steel'
-      try { orphan.display.kill() } catch (e) {}
-      player.give(Item.of('kubejs:empty_tray_' + kind))
-      player.tell('見た目だけ残っていた' + TRAY_KIND_BY_ID[kind].name + 'を回収した')
+    // まず自分の上のトレイ（半径0.55、隣の湯煎台のトレイを掴まない）。
+    // 無ければ隣の床に単独で浮いた旧トレイも拾う（半径2.6。2026-12-30 本人写真:
+    // 湯煎台の横の床にトレイが浮いていて、湯煎台クリックでも取れなかった）。
+    if (recoverTrayNear(player, block.x + 0.5, block.z + 0.5,
+        block.y - 0.5, block.y + 1.6, 0.55)
+        || recoverTrayNear(player, block.x + 0.5, block.z + 0.5,
+        block.y - 2.6, block.y + 2.6, 2.6, true)) {
       event.cancel(); return
     }
   }
@@ -639,33 +690,22 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
 
 // 3b. 湯煎台なしで単独設置されたトレイの回収（2026-12-30 本人報告）。
 // 旧版の単独トレイは判定スタンドが床に埋まってトレイ自体をクリックできない
-// ことがあるため、近くのブロックをスニーク＋素手でクリックしても回収できる。
+// ことがあるため、近くのブロックをスニーク＋素手で右/左クリックしても回収できる。
+// 半径は2.6（クリックしたブロック中心から一番近いトレイ）。旧半径0.85では
+// トレイ中心から1ブロック離れた床を押すと届かず「とれねえ」になった（本人写真）。
 // 湯煎台は上の専用処理があるので除く。通常クリック・アイテム持ちでは何もしない。
-BlockEvents.rightClicked(event => {
-  const { player, hand, block } = event
-  if (hand !== 'main_hand' || !block || block.id === 'kubejs:warming_counter') return
+function recoverTrayByBlockClick(event) {
+  var player = event.player, hand = event.hand, block = event.block
+  // 左クリックイベントは hand が undefined（実機確認 2026-12-30）
+  if ((hand && hand !== 'main_hand') || !block || block.id === 'kubejs:warming_counter') return
   if (!player.isCrouching() || player.mainHandItem.id !== 'minecraft:air') return
-  let cx = block.x + 0.5, cz = block.z + 0.5
-  let near = trayStandsNear(player.level, cx, cz, block.y - 1.2, block.y + 2.2, 0.85)
-  if (near.length) {
-    let data = trayData(near[0].stand)
-    removeTray(player.level, near[0].stand)
-    player.give(Item.of('kubejs:empty_tray_' + data.kind))
-    player.tell((data.servings > 0
-      ? dishName(data.dish) + '（残り' + data.servings + '人前）ごと'
-      : '空の') + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
-    event.cancel(); return
-  }
-  let orphan = orphanTrayDisplayNear(player.level, cx, cz, block.y - 1.2, block.y + 2.2, 0.85)
-  if (orphan) {
-    let kind = displayItemId(orphan.display).indexOf('kubejs:tray_visual_ceramic') === 0
-      ? 'ceramic' : 'steel'
-    try { orphan.display.kill() } catch (e) {}
-    player.give(Item.of('kubejs:empty_tray_' + kind))
-    player.tell('見た目だけ残っていた' + TRAY_KIND_BY_ID[kind].name + 'を回収した')
+  if (recoverTrayNear(player, block.x + 0.5, block.z + 0.5,
+      block.y - 2.6, block.y + 2.6, 2.6, true)) {
     event.cancel()
   }
-})
+}
+BlockEvents.rightClicked(event => { recoverTrayByBlockClick(event) })
+BlockEvents.leftClicked(event => { recoverTrayByBlockClick(event) })
 
 // 4. トレイエンティティへの右クリック: 盛る / 補充 / 空トレイ回収
 ItemEvents.entityInteracted(event => {
@@ -998,13 +1038,20 @@ ServerEvents.tick(event => {
   if (steamTick % 100 === 0) {
     try {
       event.server.players.forEach(player => {
-        const ppos = entityPos(player)
+        var ppos = entityPos(player)
         if (!ppos) return
         levelEntities(player.level).forEach(function (e) {
-          if (!e || e.type !== 'minecraft:armor_stand' || !trayData(e).dish) return
-          const epos = entityPos(e)
+          if (!e || e.type !== 'minecraft:armor_stand') return
+          var epos = entityPos(e)
           if (!epos || Math.abs(epos.y - ppos.y) > 8) return
-          if (horizontalDistance(epos, ppos) <= 24) repairTrayHeight(player, e)
+          if (horizontalDistance(epos, ppos) > 24) return
+          // データの読めるトレイ、またはトレイ表示の真近くにあるスタンドだけ直す
+          // （飾りのアーマースタンドを勝手に動かさない）
+          if (trayData(e).dish
+              || orphanTrayDisplayNear(player.level, epos.x, epos.z,
+                   epos.y - 1.0, epos.y + 1.6, 0.35)) {
+            repairTrayHeight(player, e)
+          }
         })
       })
     } catch (e) { /* 修復は best effort。本編を止めない */ }
