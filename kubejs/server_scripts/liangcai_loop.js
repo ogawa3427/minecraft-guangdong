@@ -7,7 +7,10 @@
 //   ヘラ＋皿でトレイを右クリック → 1人前盛れて残りが減る（見た目も低くなる）
 //   ヘラだけ持った店員がトレイを右クリック → 近くで器を持つ客の器へ盛る
 //     （客はトレイから4ブロック以内。店員の視線方向を優先し、次にトレイへの近さ）
-//   空になったらスニーク＋素手で空トレイを回収。料理を持って右クリックで補充もできる
+//   スニーク＋素手でトレイを回収（残量があっても可。湯煎台自体をクリックしても
+//   上のトレイを回収できるので、旧版で湯煎台に埋まってクリック判定に届かない
+//   トレイや、見た目（item_display）だけ残ったトレイも撤去できる）。
+//   料理を持って右クリックで補充もできる
 // 流れ: 器の束（四角皿/丸皿/木桶）→米→ヘラで菜→湯（無料）→食べて空の器。
 // 木桶は木桶飯として米入り（大盛り）で渡す。価格 1菜8/2菜11/3菜14/肉+6。
 // bot（Joushi）も同じ右クリックの集合で、調理→トレイを置く→盛る、ができる。
@@ -363,11 +366,16 @@ function updateTrayVisual(stand) {
     try { display.mergeNbt({ item: { id: visualItemId(data.kind, data.dish, data.servings), Count: 1 } }) } catch (e) {}
   }
 }
+// クリック判定のアーマースタンド（小: 幅0.25×高さ約0.99）の置き場所。
+// 表示Y-1.0だと判定の上端が湯煎台上面をわずかに超えるだけで、トレイの
+// 見た目をクリックしても湯煎台ブロックに当たってトレイに届かなかった
+// （2026-12-30 本人報告「直す前に設置したステンレス盆が撤去できない」）。
+// 表示Y-0.6なら判定が湯面〜トレイ上面に重なり、見た目クリックで届く。
+const TRAY_STAND_DROP = 0.6
 function spawnTray(level, x, y, z, dish, servings, kind) {
   const stand = level.createEntity('minecraft:armor_stand')
-  // y は item_display のY。クリック判定のアーマースタンド（小）は
-  // 湯煎台の上面付近に判定が来るよう1ブロック下に置く。
-  stand.setPosition(x, y - 1.0, z)
+  // y は item_display のY。クリック判定は見た目に重ねる（TRAY_STAND_DROP）。
+  stand.setPosition(x, y - TRAY_STAND_DROP, z)
   try {
     stand.mergeNbt({ Invisible: 1, Small: 1, NoGravity: 1, Invulnerable: 1, CustomNameVisible: 0 })
   } catch (e) {}
@@ -390,8 +398,67 @@ function spawnTray(level, x, y, z, dish, servings, kind) {
   updateTrayVisual(stand)
   return stand
 }
-// 旧版で湯煎台の中に埋まったトレイ（表示Yが低すぎる）を、クリック時に
-// 直下の湯煎台へ合わせて浮かせ直す。再起動で対応表が消えた表示も、
+// レベル内の全エンティティ（Java List / EntityArrayList / 配列のどれでも受ける）。
+// getEntitiesWithin は AABB 必須で (entity, radius) 形式は無い（jar実読 2026-12-30。
+// 旧 repairTrayHeight の呼び出しは常に失敗して best effort で握り潰されていた）。
+function levelEntities(level) {
+  var out = []
+  try {
+    var list = level && level.getEntities ? level.getEntities() : null
+    if (!list) return out
+    if (Array.isArray(list)) list.forEach(function (e) { out.push(e) })
+    else if (typeof list.size === 'function' && typeof list.get === 'function') {
+      for (var i = 0; i < list.size(); i++) out.push(list.get(i))
+    } else if (list.forEach) list.forEach(function (e) { out.push(e) })
+    else if (typeof list.length === 'number') for (var j = 0; j < list.length; j++) out.push(list[j])
+  } catch (e) {}
+  return out
+}
+// item_display が表示しているアイテムID（実機は CompoundTag、モックは素のオブジェクト）
+function displayItemId(entity) {
+  try {
+    var nbt = entity.nbt
+    if (!nbt) return ''
+    if (nbt.getCompound) return String(nbt.getCompound('item').getString('id') || '')
+    if (nbt.item && nbt.item.id) return String(nbt.item.id)
+  } catch (e) {}
+  return ''
+}
+function isTrayDisplay(entity) {
+  return !!entity && entity.type === 'minecraft:item_display'
+    && displayItemId(entity).indexOf('kubejs:tray_visual_') === 0
+}
+// 中心 (cx,cz) から水平 radius 以内・Y が [yMin,yMax] のトレイ判定スタンドを近い順に。
+// 湯煎台クリックからの回収用（スロットは中心±0.34、隣の湯煎台の最寄りスロットは
+// 中心から0.66離れるので radius=0.55 なら隣のトレイを掴まない）。
+function trayStandsNear(level, cx, cz, yMin, yMax, radius) {
+  var found = []
+  levelEntities(level).forEach(function (e) {
+    if (!e || e.type !== 'minecraft:armor_stand') return
+    if (!trayData(e).dish) return
+    var p = entityPos(e)
+    if (!p || p.y < yMin || p.y > yMax) return
+    var d = horizontalDistance(p, { x: cx, z: cz })
+    if (d <= radius) found.push({ stand: e, dist: d })
+  })
+  found.sort(function (a, b) { return a.dist - b.dist })
+  return found
+}
+// 判定スタンドが消えて見た目だけ残った item_display（再起動で対応表が消えた後に
+// スタンドだけ消えた等）。中心近くで一番近いものを返す。
+function orphanTrayDisplayNear(level, cx, cz, yMin, yMax, radius) {
+  var best = null
+  levelEntities(level).forEach(function (e) {
+    if (!isTrayDisplay(e)) return
+    var p = entityPos(e)
+    if (!p || p.y < yMin || p.y > yMax) return
+    var d = horizontalDistance(p, { x: cx, z: cz })
+    if (d <= radius && (!best || d < best.dist)) best = { display: e, dist: d }
+  })
+  return best
+}
+// 旧版で湯煎台の中に埋まったトレイ（表示Yが低すぎる／判定が湯煎台の中）を、
+// クリック時に直下の湯煎台へ合わせて浮かせ直す。再起動で対応表が消えた表示も、
 // 近くの item_display を探して拾い直す（見つからなければ見た目だけ旧位置）。
 function repairTrayHeight(player, stand) {
   try {
@@ -406,21 +473,15 @@ function repairTrayHeight(player, stand) {
     if (counterY === null) return
     const kind = trayData(stand).kind
     const displayY = counterY + TRAY_KIND_BY_ID[kind].floatY
-    if (Math.abs(pos.y - (displayY - 1.0)) > 0.01) stand.setPosition(pos.x, displayY - 1.0, pos.z)
+    const standY = displayY - TRAY_STAND_DROP
+    if (Math.abs(pos.y - standY) > 0.01) stand.setPosition(pos.x, standY, pos.z)
     let display = TRAY_DISPLAYS[entityKey(stand)]
     if (!display) {
-      try {
-        const near = player.level.getEntitiesWithin
-          ? player.level.getEntitiesWithin(stand, 2) : null
-        if (near) {
-          const list = []
-          if (Array.isArray(near)) near.forEach(e => list.push(e))
-          else if (near.size && near.get) for (let i = 0; i < near.size(); i++) list.push(near.get(i))
-          else if (near.forEach) near.forEach(e => list.push(e))
-          display = list.filter(e => e && e.type === 'minecraft:item_display')[0] || null
-          if (display) TRAY_DISPLAYS[entityKey(stand)] = display
-        }
-      } catch (e) {}
+      // 対応表が消えている（再起動後）。真上近くのトレイ表示を拾い直す。
+      // スロット間隔0.34より狭い0.2で探すので隣のトレイの表示は掴まない。
+      var orphan = orphanTrayDisplayNear(player.level, pos.x, pos.z,
+        counterY - 0.5, counterY + 1.6, 0.2)
+      if (orphan) { display = orphan.display; TRAY_DISPLAYS[entityKey(stand)] = display }
     }
     if (display) {
       const dp = entityPos(display)
@@ -429,9 +490,17 @@ function repairTrayHeight(player, stand) {
     }
   } catch (e) { /* 修復は best effort。本編を止めない */ }
 }
-function removeTray(stand) {
+function removeTray(level, stand) {
   const display = TRAY_DISPLAYS[entityKey(stand)]
   if (display) { try { display.kill() } catch (e) {} delete TRAY_DISPLAYS[entityKey(stand)] }
+  // 対応表に無い表示（再起動後）も一緒に消す。残すと見た目だけ浮いて撤去できない。
+  try {
+    const pos = entityPos(stand)
+    if (pos && level) {
+      const orphan = orphanTrayDisplayNear(level, pos.x, pos.z, pos.y - 1.0, pos.y + 1.6, 0.2)
+      if (orphan && orphan.display !== display) orphan.display.kill()
+    }
+  } catch (e) {}
   try { stand.kill() } catch (e) {}
 }
 
@@ -513,6 +582,36 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
     player.tell(dishName(dish) + 'の' + trayKind.name + 'を湯に浮かべた（' + SERVINGS_PER_COOK + '人前）')
     event.cancel(); return
   }
+  // 回収: スニーク＋素手で湯煎台をクリックすると、上のトレイを1つ回収する。
+  // 旧版で湯煎台に埋まったトレイは判定がブロックの中にあり、トレイ自体を
+  // クリックできないため、湯煎台経由でも撤去できるようにする（2026-12-30）。
+  // 判定スタンドが消えて見た目だけ残った表示もここで撤去できる。
+  if (player.isCrouching() && player.mainHandItem.id === 'minecraft:air') {
+    let cx = block.x + 0.5, cz = block.z + 0.5
+    let near = trayStandsNear(player.level, cx, cz, block.y - 0.5, block.y + 1.6, 0.55)
+    if (near.length) {
+      let data = trayData(near[0].stand)
+      removeTray(player.level, near[0].stand)
+      player.give(Item.of('kubejs:empty_tray_' + data.kind))
+      player.tell((data.servings > 0
+        ? dishName(data.dish) + '（残り' + data.servings + '人前）ごと'
+        : '空の') + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
+      event.cancel(); return
+    }
+    let orphan = orphanTrayDisplayNear(player.level, cx, cz, block.y - 0.5, block.y + 1.6, 0.55)
+    if (orphan) {
+      let kind = displayItemId(orphan.display).indexOf('kubejs:tray_visual_ceramic') === 0
+        ? 'ceramic' : 'steel'
+      try { orphan.display.kill() } catch (e) {}
+      player.give(Item.of('kubejs:empty_tray_' + kind))
+      player.tell('見た目だけ残っていた' + TRAY_KIND_BY_ID[kind].name + 'を回収した')
+      event.cancel(); return
+    }
+  }
+  // 通常クリックでは、上の旧トレイの判定・表示の高さを直しておく
+  // （次からトレイ自体をクリックできるようになる）。
+  trayStandsNear(player.level, block.x + 0.5, block.z + 0.5,
+    block.y - 0.5, block.y + 1.6, 0.55).forEach(function (t) { repairTrayHeight(player, t.stand) })
   player.tell('自选快餐：1菜8元 / 2菜11元 / 3菜14元 / 肉+6元 / 例汤無料')
   player.tell('特別メニュー：隆江猪脚饭 ' + LONGJIANG_PRICE + '元（卤猪脚＋米饭＋酸菜＋卤蛋＋青菜）')
   player.tell('調理した料理＋空の菜盆/菜鉢で湯煎台に菜を浮かべる。皿→米→ヘラで菜→湯')
@@ -548,12 +647,14 @@ ItemEvents.entityInteracted(event => {
     event.cancel(); return
   }
 
-  // 回収: 空トレイをスニーク＋素手で取る
-  if (data.servings <= 0 && player.isCrouching()
-      && player.mainHandItem.id === 'minecraft:air') {
-    removeTray(target)
+  // 回収: スニーク＋素手で取る。残量があっても撤去できる
+  // （空でないと取れず、置き直し・片付けができなかった。2026-12-30）。
+  if (player.isCrouching() && player.mainHandItem.id === 'minecraft:air') {
+    removeTray(player.level, target)
     player.give(Item.of('kubejs:empty_tray_' + data.kind))
-    player.tell('空の' + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
+    player.tell((data.servings > 0
+      ? dishName(data.dish) + '（残り' + data.servings + '人前）ごと'
+      : '空の') + TRAY_KIND_BY_ID[data.kind].name + 'を回収した')
     event.cancel(); return
   }
 
