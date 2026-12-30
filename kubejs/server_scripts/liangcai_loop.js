@@ -5,6 +5,9 @@
 // 保温カウンターは湯煎台（下に湯、水面 y=10.8/16）。トレイは底が少し沈む高さに浮かび、
 // 湯気パーティクルが立つ（ServerEvents.tick）。菜は中央の山で、残量で小さくなる。
 //   ヘラ＋皿でトレイを右クリック → 1人前盛れて残りが減る（見た目も低くなる）
+//   （器メイン＋ヘラオフハンドでも可。トレイの見た目は判定スタンドより広いため、
+//   見た目の端を押して判定を外しても、湯煎台クリック／食べ始めの救済で盛れる。
+//   2026-12-30 本人「ヘラオフハンド、米入り、それでも載せられない」）
 //   ヘラだけ持った店員がトレイを右クリック → 近くで器を持つ客の器へ盛る
 //     （客はトレイから4ブロック以内。店員の視線方向を優先し、次にトレイへの近さ）
 //   スニーク＋素手でトレイを回収（残量があっても可。湯煎台自体をクリックしても
@@ -278,35 +281,46 @@ function lookDirection(player) {
       if (len > 0.01) return { x: v.x / len, z: v.z / len }
     }
   } catch (e) {}
+  // 実機KubeJSでは Vec3 の .x/.z が読めず null になっていた（2026-12-30
+  // 隔離サーバー実測）。yaw（度）から水平方向を求める。
+  try {
+    var yaw = Number(player.yaw)
+    if (!isNaN(yaw)) {
+      var rad = yaw * Math.PI / 180
+      return { x: -Math.sin(rad), z: Math.cos(rad) }
+    }
+  } catch (e) {}
   return null
 }
 // 客候補: トレイから CUSTOMER_RANGE 以内で器を持つ別プレイヤー。
 // 店員の視線方向にいる人を優先し（カウンター越しの客はトレイの向こう側にいる）、
 // 同条件ではトレイに近い順。視線が取れない環境ではトレイへの近さだけで選ぶ。
 function findCustomer(server, tray) {
-  const trayPos = entityPos(tray)
-  const serverPos = entityPos(server)
-  const look = lookDirection(server)
-  const candidates = []
-  levelPlayers(server).forEach(p => {
+  // var のみで書く。視線が取れるようになると const dx の分岐で Rhino が
+  // 「redeclaration of var dx」を投げた（2026-12-30 隔離サーバー実測）
+  var trayPos = entityPos(tray)
+  var serverPos = entityPos(server)
+  var look = lookDirection(server)
+  var candidates = []
+  levelPlayers(server).forEach(function (p) {
     if (samePlayer(p, server)) return
     try { if (p.isSpectator && p.isSpectator()) return } catch (e) {}
-    const found = findPlate(p)
+    var found = findPlate(p)
     if (!found) return
-    const pos = entityPos(p)
-    const distTray = horizontalDistance(pos, trayPos)
+    var pos = entityPos(p)
+    var distTray = horizontalDistance(pos, trayPos)
     if (distTray > CUSTOMER_RANGE) return
-    let facing = -1
+    var facing = -1
     if (look && pos && serverPos) {
-      const dx = pos.x - serverPos.x, dz = pos.z - serverPos.z
-      const len = Math.sqrt(dx * dx + dz * dz)
+      var dx = pos.x - serverPos.x, dz = pos.z - serverPos.z
+      var len = Math.sqrt(dx * dx + dz * dz)
       if (len > 0.01) facing = (dx / len) * look.x + (dz / len) * look.z
     }
     candidates.push({ player: p, found: found, distTray: distTray, facing: facing })
   })
-  candidates.sort((a, b) => {
-    const aFront = a.facing > 0.2 ? 0 : 1
-    const bFront = b.facing > 0.2 ? 0 : 1
+  candidates.sort(function (a, b) {
+    var aFront = a.facing > 0.2 ? 0 : 1
+    var bFront = b.facing > 0.2 ? 0 : 1
     if (aFront !== bFront) return aFront - bFront
     if (aFront === 0 && Math.abs(a.facing - b.facing) > 0.05) return b.facing - a.facing
     return a.distTray - b.distTray
@@ -678,6 +692,21 @@ BlockEvents.rightClicked('kubejs:warming_counter', event => {
       event.cancel(); return
     }
   }
+  // 盛る救済: ヘラを持って湯煎台をクリックしたら、上のトレイから盛る。
+  // トレイの見た目（幅約0.95）に対して判定スタンドは小さい（幅0.25）ため、
+  // 見た目の端を押すと判定を外して湯煎台ブロックに当たり、メニュー表示に
+  // なって盛れなかった（2026-12-30 本人報告）。クリック位置に一番近い
+  // スロットのトレイを選ぶ（左/中/右）。
+  if (hasSpatula(player)) {
+    var serveTray = trayOnCounter(player, block, event)
+    if (serveTray) {
+      repairTrayHeight(player, serveTray)
+      serveFromTray(player, serveTray)
+      event.cancel(); return
+    }
+    player.tell('この湯煎台に菜トレイが無いよ。調理した料理を持ってクリックすると浮かべられる')
+    event.cancel(); return
+  }
   // 通常クリックでは、上の旧トレイの判定・表示の高さを直しておく
   // （次からトレイ自体をクリックできるようになる）。
   trayStandsNear(player.level, block.x + 0.5, block.z + 0.5,
@@ -706,6 +735,97 @@ function recoverTrayByBlockClick(event) {
 }
 BlockEvents.rightClicked(event => { recoverTrayByBlockClick(event) })
 BlockEvents.leftClicked(event => { recoverTrayByBlockClick(event) })
+
+// ヘラを持っているか（どちらの手でもよい。器メイン＋ヘラオフハンドも可）
+function hasSpatula(player) {
+  return player.mainHandItem.id === 'kubejs:serving_spatula'
+    || player.offHandItem.id === 'kubejs:serving_spatula'
+}
+// 湯煎台の上にあるトレイ（クリック位置に一番近いスロット）。無ければ null。
+// var のみで書く（repairTrayHeight の Rhino 再宣言エラー参照）。
+function trayOnCounter(player, block, event) {
+  var near = trayStandsNear(player.level, block.x + 0.5, block.z + 0.5,
+    block.y - 0.5, block.y + 1.6, 0.55)
+  if (!near.length) return null
+  var hx = block.x + 0.5, hz = block.z + 0.5
+  try {
+    var loc = event && event.hitResult && event.hitResult.location
+    if (loc) { hx = loc.x; hz = loc.z }
+  } catch (e) {}
+  near.sort(function (a, b) {
+    var pa = entityPos(a.stand), pb = entityPos(b.stand)
+    return horizontalDistance(pa, { x: hx, z: hz }) - horizontalDistance(pb, { x: hx, z: hz })
+  })
+  return near[0].stand
+}
+// 視線の先・近くにあるトレイ（判定を外して食べ始めそうな時の救済用）。
+// var のみで書く（同上）。
+function trayInFront(player) {
+  var ppos = entityPos(player)
+  var look = lookDirection(player)
+  if (!ppos || !look) return null
+  var best = null
+  levelEntities(player.level).forEach(function (e) {
+    if (!e || e.type !== 'minecraft:armor_stand' || !trayData(e).dish) return
+    var pos = entityPos(e)
+    if (!pos || Math.abs(pos.y - ppos.y) > 2.5) return
+    var dist = horizontalDistance(pos, ppos)
+    if (dist > 4.5 || dist < 0.01) return
+    var facing = ((pos.x - ppos.x) / dist) * look.x + ((pos.z - ppos.z) / dist) * look.z
+    if (facing < 0.5) return
+    if (!best || dist < best.dist) best = { stand: e, dist: dist }
+  })
+  return best ? best.stand : null
+}
+// 盛る: ヘラ＋皿（両手）で自分の器へ。ヘラだけなら店員として、
+// 近くで器を持つ客の器へ盛る（ヘラ持つ人と皿持つ人が別でもいける）。
+// トレイ自体のクリック・湯煎台クリック・食べ始め救済の共通処理。
+function serveFromTray(player, target) {
+  var data = trayData(target)
+  if (!data.dish) return
+  if (!hasSpatula(player)) { player.tell('ヘラを持ってすくって'); return }
+  var owner = player
+  var found = findPlate(player)
+  var customer = null
+  if (!found) {
+    customer = findCustomer(player, target)
+    if (!customer) {
+      player.tell('近くで器を持ってる客がいない（トレイから' + CUSTOMER_RANGE
+        + 'ブロック以内で器を持ってもらって。自分の器ならヘラと両手で）')
+      return
+    }
+    owner = customer.player
+    found = customer.found
+  }
+  var tellBoth = function (msg) {
+    player.tell(msg)
+    if (customer) owner.tell(msg)
+  }
+  if (data.servings <= 0) {
+    tellBoth(dishName(data.dish) + 'は売り切れ。空トレイはスニーク＋素手で回収できる')
+    return
+  }
+  var state = readState(found.item)
+  if (!state.rice) { tellBoth('先に米を盛って'); return }
+  if (isMeat(data.dish)) {
+    if (state.meat) { tellBoth('肉はもう乗ってる（' + dishName(state.meat) + '）'); return }
+    state.meat = data.dish
+  } else {
+    if (state.dishes.indexOf(data.dish) >= 0) { tellBoth('その菜はもう盛ってある'); return }
+    state.dishes.push(data.dish)
+  }
+  setTrayData(target, data.dish, data.servings - 1)
+  updateTrayVisual(target)
+  setPlate(owner, found, state)
+  if (customer) {
+    player.tell(playerDisplayName(owner) + 'の器に' + dishName(data.dish)
+      + 'を盛った（トレイ残り' + (data.servings - 1) + '人前）合計 ' + priceOf(state) + '元')
+    owner.tell(playerDisplayName(player) + 'が' + dishName(data.dish)
+      + 'を盛ってくれた。合計 ' + priceOf(state) + '元')
+  } else {
+    player.tell(dishName(data.dish) + 'を盛った（トレイ残り' + (data.servings - 1) + '人前）合計 ' + priceOf(state) + '元')
+  }
+}
 
 // 4. トレイエンティティへの右クリック: 盛る / 補充 / 空トレイ回収
 ItemEvents.entityInteracted(event => {
@@ -747,55 +867,9 @@ ItemEvents.entityInteracted(event => {
     event.cancel(); return
   }
 
-  // 盛る: ヘラ＋皿（両手）で自分の器へ。ヘラだけなら店員として、
-  // 近くで器を持つ客の器へ盛る（ヘラ持つ人と皿持つ人が別でもいける）。
-  const hasSpatula = player.mainHandItem.id === 'kubejs:serving_spatula'
-    || player.offHandItem.id === 'kubejs:serving_spatula'
-  if (!hasSpatula) { player.tell('ヘラを持ってすくって'); event.cancel(); return }
-  let owner = player
-  let found = findPlate(player)
-  let customer = null
-  if (!found) {
-    customer = findCustomer(player, target)
-    if (!customer) {
-      player.tell('近くで器を持ってる客がいない（トレイから' + CUSTOMER_RANGE
-        + 'ブロック以内で器を持ってもらって。自分の器ならヘラと両手で）')
-      event.cancel(); return
-    }
-    owner = customer.player
-    found = customer.found
-  }
-  const tellBoth = msg => {
-    player.tell(msg)
-    if (customer) owner.tell(msg)
-  }
-  if (data.servings <= 0) {
-    tellBoth(dishName(data.dish) + 'は売り切れ。空トレイはスニーク＋素手で回収できる')
-    event.cancel(); return
-  }
-  const state = readState(found.item)
-  if (!state.rice) { tellBoth('先に米を盛って'); event.cancel(); return }
-  if (isMeat(data.dish)) {
-    if (state.meat) { tellBoth('肉はもう乗ってる（' + dishName(state.meat) + '）'); event.cancel(); return }
-    state.meat = data.dish
-  } else {
-    if (state.dishes.indexOf(data.dish) >= 0) { tellBoth('その菜はもう盛ってある'); event.cancel(); return }
-    state.dishes.push(data.dish)
-  }
-  setTrayData(target, data.dish, data.servings - 1)
-  updateTrayVisual(target)
-  setPlate(owner, found, state)
-  if (customer) {
-    player.tell(playerDisplayName(owner) + 'の器に' + dishName(data.dish)
-      + 'を盛った（トレイ残り' + (data.servings - 1) + '人前）合計 ' + priceOf(state) + '元')
-    owner.tell(playerDisplayName(player) + 'が' + dishName(data.dish)
-      + 'を盛ってくれた。合計 ' + priceOf(state) + '元')
-  } else {
-    player.tell(dishName(data.dish) + 'を盛った（トレイ残り' + (data.servings - 1) + '人前）合計 ' + priceOf(state) + '元')
-  }
+  serveFromTray(player, target)
   event.cancel()
 })
-
 
 // 5b. 卓上飾り: 調味料を皿にかける / 王老吉を取る / その他は一言
 const TABLETOP_CONDIMENTS = {
@@ -1004,6 +1078,17 @@ BlockEvents.rightClicked('kubejs:price_board', event => {
 // 6. 食べる（器3種共通。食べ終わると同じ器の空が残る）
 Object.keys(VESSELS).forEach(vesselId => {
   ItemEvents.rightClicked(vesselId, event => {
+    // 盛る救済: ヘラを持ってトレイの見た目の端を押すと判定を外し、
+    // 器を食べ始めそうになる。視線の先にトレイがあれば食べずに盛る
+    // （2026-12-30 本人報告）。食べたい時はヘラをしまうかトレイから離れる。
+    if (hasSpatula(event.player)) {
+      var rescueTray = trayInFront(event.player)
+      if (rescueTray) {
+        repairTrayHeight(event.player, rescueTray)
+        serveFromTray(event.player, rescueTray)
+        event.cancel(); return
+      }
+    }
     const state = readState(event.item)
     if (!state.rice && state.dishes.length === 0 && !state.meat) {
       event.player.tell('空の器は食べられない。まず盛って')
@@ -1022,6 +1107,16 @@ Object.keys(VESSELS).forEach(vesselId => {
     player.tell('ごちそうさま。お会計 ' + priceOf(state) + '元（支払いは次段階）空の'
       + VESSELS[vesselId].name.replace('木桶飯', '木桶') + 'が残った')
   })
+})
+// ヘラをメインに持って判定を外した時も同じ救済（器はオフハンド）。
+ItemEvents.rightClicked('kubejs:serving_spatula', event => {
+  if (!findPlate(event.player)) return
+  var rescueTray = trayInFront(event.player)
+  if (rescueTray) {
+    repairTrayHeight(event.player, rescueTray)
+    serveFromTray(event.player, rescueTray)
+    event.cancel()
+  }
 })
 ItemEvents.foodEaten('kubejs:soup_bowl', event => {
   event.player.give(Item.of('kubejs:bowl'))
