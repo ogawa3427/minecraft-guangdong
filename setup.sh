@@ -319,7 +319,7 @@ gamemode=survival
 difficulty=easy
 view-distance=6
 simulation-distance=5
-max-players=4
+max-players=8
 motd=BecomingCantonese (latest 2026-12-23)
 level-name=world
 online-mode=false
@@ -332,7 +332,7 @@ elif command -v python3 >/dev/null 2>&1; then
 import re
 latest = {
  'server-port':'25565','gamemode':'survival','difficulty':'easy',
- 'view-distance':'6','simulation-distance':'5','max-players':'4',
+ 'view-distance':'6','simulation-distance':'5','max-players':'8',
  'motd':'BecomingCantonese (latest 2026-12-23)','level-name':'world',
  'online-mode':'false','white-list':'false','spawn-protection':'0',
 }

@@ -45,7 +45,7 @@ git pull   # できなければ再cloneして world 等をコピー
 `server/mods`・`client/mods` が最新版と完全一致する（丸ごと入れ替え相当）。
 `kubejs/config/common.properties` の `allowAsyncStreams=false`（赤文字警告対策）と
 `server.properties` の最新値（easy / online-mode=false / view-distance=6 /
-simulation-distance=5 / max-players=4）も揃える。既存の server.properties は
+simulation-distance=5 / max-players=8）も揃える。既存の server.properties は
 バックアップしてからキー更新し、差分を表示する。
 online-mode=false のまま公開アドレスに出さないこと（Tailscale等の閉じた経路のみ）。
 
