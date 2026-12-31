@@ -47,6 +47,34 @@ const MEAT_NAMES = {
   baiqie_ji: '白切鸡', chizhi_zheng_paigu: '豉汁蒸排骨', zheze_jibao: '啫啫鸡煲'
 }
 const MEAT_PRICE = 6
+// Kaleidoscope の料理のうち、ご飯に載せるおかず（2026-12-31 本人報告「トレイで取ろうとすると
+// 木のボウルを使えと出る料理がある」）。鍋からトレイでも碗でも取れ、そのまま湯煎台に置ける。
+// 麺・飯・粥・スープ・点心は対象外（碗のまま）。look は見た目と皿の色を借りる既存の菜。
+// 新しいアイテムを足さないので、server_scripts だけで完結する（クライアント更新不要）。
+const NATIVE_DISHES = {
+  // 菜として数える
+  xiaochao_huangniurou: { item: 'kaleidoscope_chinesefood:stir_fried_yellow_beef', name: '小炒黄牛肉', look: 'qingjiao_rousi' },
+  huadan_niurou:    { item: 'kaleidoscope_chinesefood:beef_with_scrambled_eggs', name: '滑蛋牛肉', look: 'huadan_xiaren' },
+  ganguo_tudoupian: { item: 'kaleidoscope_chinesefood:dry_pot_potatoes', name: '干锅土豆片', look: 'tudousi' },
+  qiezi_niangrou:   { item: 'kaleidoscope_chinesefood:stuffed_eggplant', name: '茄子酿肉', look: 'hongshao_qiezi' },
+  hupi_qingjiao:    { item: 'kaleidoscope_cookery:stuffed_tiger_skin_pepper', name: '虎皮青椒酿肉', look: 'qingjiao_rousi' },
+  youpo_yu:         { item: 'kaleidoscope_cookery:oil_splashed_fish', name: '油泼鱼', look: 'qingzheng_yu' },
+  shuizhu_yu:       { item: 'kaleidoscope_chinesefood:sichuan_boiled_fish', name: '水煮鱼', look: 'qingzheng_yu' },
+  tudou_dun_niurou: { item: 'kaleidoscope_cookery:braised_beef_with_potatoes', name: '土豆炖牛肉', look: 'gongbao_jiding' },
+  // 大肉（+6元）
+  tangcu_liji:      { item: 'kaleidoscope_cookery:sweet_and_sour_pork', name: '糖醋里脊', look: 'hongshao_rou', meat: true },
+  laziji:           { item: 'kaleidoscope_cookery:spicy_chicken', name: '辣子鸡', look: 'lajiao_chaorou', meat: true },
+  hongshao_niurou:  { item: 'kaleidoscope_cookery:braised_beef', name: '红烧牛肉', look: 'hongshao_rou', meat: true },
+  hongshao_paigu:   { item: 'kaleidoscope_cookery:braised_pork_ribs', name: '红烧排骨', look: 'chizhi_zheng_paigu', meat: true },
+  dongpo_rou:       { item: 'kaleidoscope_cookery:dongpo_pork', name: '东坡肉', look: 'hongshao_rou', meat: true },
+  dapanji:          { item: 'kaleidoscope_chinesefood:big_plate_chicken', name: '大盘鸡', look: 'zheze_jibao', meat: true },
+  ganguo_ji:        { item: 'kaleidoscope_chinesefood:dry_pot_chicken', name: '干锅鸡', look: 'zheze_jibao', meat: true },
+  ganguo_paigu:     { item: 'kaleidoscope_chinesefood:dry_pot_spare_ribs', name: '干锅排骨', look: 'chizhi_zheng_paigu', meat: true },
+  jiaoma_ji:        { item: 'kaleidoscope_cookery:numbing_spicy_chicken', name: '椒麻鸡', look: 'baiqie_ji', meat: true }
+}
+Object.keys(NATIVE_DISHES).forEach(id => {
+  (NATIVE_DISHES[id].meat ? MEAT_NAMES : DISH_NAMES)[id] = NATIVE_DISHES[id].name
+})
 // 卓上調味料: 器を持って瓶/小鉢を右クリックすると皿にかかる（値段は変わらない）
 const CONDIMENT_NAMES = {
   chili_sauce: '辣椒酱', vinegar: '醋', soy_sauce: '酱油', garlic: '蒜蓉'
@@ -96,6 +124,8 @@ COOKED_SOURCES['kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables'] = '
 COOKED_SOURCES['kaleidoscope_cookery:scramble_egg_with_tomatoes'] = 'fanqie_chaodan'  // 番茄炒蛋
 COOKED_SOURCES['kaleidoscope_chinesefood:twice_cooked_pork'] = 'huiguo_rou'           // 回锅肉
 
+Object.keys(NATIVE_DISHES).forEach(id => { COOKED_SOURCES[NATIVE_DISHES[id].item] = id })
+
 // 皿の見た目: CustomModelDataで切り替える。菜は色カテゴリ6種に分け、
 // 皿の3区画（盛った順）にカテゴリ色、左下に肉、左に米（大小）が出る。
 // build_assets.py の PLATE_FAMILIES / DISH_FAMILY / plate_visual_code と対応必須。
@@ -113,6 +143,9 @@ const DISH_FAMILY = {
   huadan_xiaren: 'yellow', xianyu_qiezi_bao: 'dark', douchi_youmai: 'green',
   qingzheng_yu: 'pale'
 }
+Object.keys(NATIVE_DISHES).forEach(id => {
+  if (!NATIVE_DISHES[id].meat) DISH_FAMILY[id] = DISH_FAMILY[NATIVE_DISHES[id].look]
+})
 function plateVisualCode(state) {
   const meat = state.meat ? 1 : 0
   if (!state.rice && state.dishes.length === 0 && !meat) return 0        // 空皿
@@ -353,6 +386,7 @@ function visualLevel(servings) {
 }
 function visualItemId(kind, dish, servings) {
   const lvl = visualLevel(servings)
+  if (NATIVE_DISHES[dish]) dish = NATIVE_DISHES[dish].look  // 見た目は既存の菜を借りる
   return lvl === 0 ? 'kubejs:tray_visual_' + kind + '_empty'
                    : 'kubejs:tray_visual_' + kind + '_' + dish + '_' + lvl
 }
@@ -1586,6 +1620,20 @@ ServerEvents.recipes(event => {
       time: 200
     }).id('kubejs:liangcai_pot_' + id)
   })
+  // Kaleidoscope 本体の鍋レシピ（分量固定の pot/stockpot と、分量自由の flex_*）のうち、
+  // 湯煎台に置ける料理は碗でもトレイでも取れるようにする（2026-12-31）。
+  // 分量が上の自前レシピと違うと flex 側に落ち、番茄炒蛋でも碗を要求されていた。
+  ;['pot', 'flex_pot', 'stockpot', 'flex_stockpot'].forEach(kind => {
+    event.forEachRecipe({ type: 'kaleidoscope_cookery:' + kind }, recipe => {
+      var rj = JSON.parse(recipe.json.toString())
+      if (!rj.carrier || rj.carrier.item !== 'minecraft:bowl') return
+      if (!rj.result || !COOKED_SOURCES[rj.result.item]) return
+      var rid = String(recipe.getId())
+      rj.carrier = { tag: 'kubejs:liangcai_bowl_or_tray' }
+      event.remove({ id: rid })
+      event.custom(rj).id('kubejs:liangcai_native/' + rid.replace(':', '/'))
+    })
+  })
   // 烧鸭: 焚き火焼き200tick（鴨が無いので鶏で代用。下味の工程は次段階）
   event.custom({
     type: 'minecraft:campfire_cooking',
@@ -1658,6 +1706,8 @@ ServerEvents.tags('item', event => {
   event.add('kaleidoscope_cookery:oil', 'tofucraft:bottle_soyoil')
   // 炒鍋・湯鍋の盛り付け容器: ステンレス盆・青花皿どちらでも取れる
   event.add('kubejs:liangcai_tray_carrier', 'kubejs:empty_tray_steel')
+  // 碗でもトレイでも取れる料理用（先頭の碗が「〜で取り出す」の案内に出る）
+  event.add('kubejs:liangcai_bowl_or_tray', ['minecraft:bowl', 'kubejs:empty_tray_steel', 'kubejs:empty_tray_ceramic'])
   // 収納ブロックに入れられる品（startup の lcStorage が参照）
   event.add('kubejs:stock_rice', '#forge:cooked_rice')
   event.add('kubejs:stock_sausage', 'kubejs:kao_chang')
